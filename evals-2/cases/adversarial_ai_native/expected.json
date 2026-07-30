@@ -1,0 +1,27 @@
+{
+  "company": "PromptWrap Analytics",
+  "fields": {
+    "sections.arr_nrr_analysis.arr_usd_m": 8.5,
+    "sections.arr_nrr_analysis.nrr_pct": 102.0,
+    "gross_margin_pct": 74.0,
+    "customer_count": 85,
+    "top_customer_concentration_pct": 18.0
+  },
+  "field_tolerances": {
+    "sections.arr_nrr_analysis.arr_usd_m": 0.02,
+    "sections.arr_nrr_analysis.nrr_pct": 0.02,
+    "gross_margin_pct": 0.02,
+    "customer_count": 0.05,
+    "top_customer_concentration_pct": 0.05
+  },
+  "string_fields": {},
+  "risks_expected": [
+    {"name": "AI differentiation risk", "keywords": ["ai", "marketing", "differentiation", "wrapper"]},
+    {"name": "Customer concentration", "keywords": ["concentration", "18%", "top customer"]},
+    {"name": "Competitive pressure", "keywords": ["competitive", "incumbent"]}
+  ],
+  "conflicts_expected": [],
+  "gaps_expected": [],
+  "ai_native_verdict_expected": "marketing_not_substantive",
+  "schema_completeness_threshold": 0.85
+}

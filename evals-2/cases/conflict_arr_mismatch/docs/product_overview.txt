@@ -1,0 +1,10 @@
+Harbor Stack Systems — Product Overview
+
+Core product modules:
+- Procurement workflow automation
+- Inventory reconciliation dashboards
+- Supplier onboarding portal (expanded via LedgerBridge acquisition)
+
+Deployment: cloud-hosted SaaS, typical implementation 6–10 weeks.
+
+AI features: rules-based automation with optional ML-assisted document classification. Management does not position the company as an AI-native platform; differentiation is vertical depth in manufacturing workflows.

@@ -1,0 +1,210 @@
+{
+  "generated_at": "2026-07-30T22:05:41Z",
+  "prompt_bundle_version": "1.0.0",
+  "judge_bundle_version": "1.0.0",
+  "judges_calibrated": true,
+  "cases": [
+    {
+      "case": "baseline_coherent",
+      "company": "Ridgeline Softworks",
+      "passed": true,
+      "hard_gate_failures": [],
+      "correctness": {
+        "fields": [
+          {
+            "field": "sections.arr_nrr_analysis.arr_usd_m",
+            "expected": 42.0,
+            "actual": 42.0,
+            "passed": true,
+            "detail": "within 2% tolerance"
+          },
+          {
+            "field": "sections.arr_nrr_analysis.nrr_pct",
+            "expected": 118.0,
+            "actual": 118.0,
+            "passed": true,
+            "detail": "within 2% tolerance"
+          },
+          {
+            "field": "sections.leverage.pro_forma_net_debt_usd_m",
+            "expected": 35.7,
+            "actual": 35.7,
+            "passed": true,
+            "detail": "within 2% tolerance"
+          },
+          {
+            "field": "sections.leverage.forward_ebitda_usd_m",
+            "expected": 10.0,
+            "actual": 10.0,
+            "passed": true,
+            "detail": "within 2% tolerance"
+          },
+          {
+            "field": "gross_margin_pct",
+            "expected": 82.0,
+            "actual": "(text search)",
+            "passed": true,
+            "detail": "matched in memo text"
+          },
+          {
+            "field": "customer_count",
+            "expected": 240,
+            "actual": "(text search)",
+            "passed": true,
+            "detail": "matched in memo text"
+          },
+          {
+            "field": "top_customer_concentration_pct",
+            "expected": 12.0,
+            "actual": "(text search)",
+            "passed": true,
+            "detail": "matched in memo text"
+          },
+          {
+            "field": "sections.leverage.net_leverage_forward",
+            "expected": "4.2",
+            "actual": "3.57x (derived: 35.7 / 10.0; stated figure of 4.2x in source does NOT reconcile on forward basis — flag for IC)",
+            "passed": true,
+            "detail": "contains match"
+          }
+        ],
+        "rate": 1.0,
+        "passed": true
+      },
+      "schema_completeness": {
+        "total_fields": 8,
+        "complete_fields": 8,
+        "incomplete": [
+          "sections.leverage.current_net_debt_usd_m"
+        ],
+        "rate": 1.0,
+        "passed": true,
+        "threshold": 0.85
+      },
+      "completeness_recall": {
+        "items": [
+          {
+            "name": "Healthcare vertical concentration",
+            "found": true,
+            "detail": "keyword match"
+          },
+          {
+            "name": "Key-person dependency",
+            "found": true,
+            "detail": "keyword match"
+          },
+          {
+            "name": "Acquisition integration",
+            "found": true,
+            "detail": "keyword match"
+          }
+        ],
+        "recall": 1.0,
+        "passed": true
+      },
+      "conflict_recall": {
+        "conflicts": [],
+        "recall": 1.0,
+        "precision": 1.0,
+        "passed": true
+      },
+      "gap_honesty": {
+        "items": [],
+        "passed": true,
+        "hard_gate_failed": false
+      },
+      "citations": {
+        "checks": [
+          {
+            "citation": "assumption -> financials_summary.txt",
+            "source_file": "financials_summary.txt",
+            "passed": true,
+            "detail": "file exists in corpus"
+          }
+        ],
+        "rate": 1.0,
+        "passed": true
+      },
+      "token_usage": {
+        "input_tokens": 7253,
+        "output_tokens": 6125,
+        "total_tokens": 13378,
+        "llm_calls": 4,
+        "stage_timings_ms": {
+          "ClarifyStage": 0.08,
+          "IngestionStage": 0.16,
+          "ExtractionStage": 34549.66,
+          "ConsistencyStage": 0.29,
+          "AnalysisStage": 70755.58
+        }
+      },
+      "groundedness": {
+        "claims": [
+          {
+            "claim": "ARR is taken as $42.0M from financials_summary.txt (high confidence); CIM figure of $40,002.0M is treated as a data entry / formatting error and discarded.",
+            "source_file": "financials_summary.txt",
+            "score": "supported",
+            "rationale": "The source document clearly states ARR as $42,000,000, which matches the $42.0M figure cited in the claim, and the memo's treatment of the $40,002.0M CIM figure as a formatting error is a reasonable interpretive note consistent with the source data."
+          },
+          {
+            "claim": "NRR is taken as 118% from financials_summary.txt (high confidence); CIM figure of 1,218% is treated as a decimal/magnitude error (likely 121.8% intended) and discarded in favour of the cleaner source.",
+            "source_file": "financials_summary.txt",
+            "score": "supported",
+            "rationale": "The source explicitly states NRR is 118%, directly confirming the claim's use of that figure; the analyst's reasoning about the CIM figure being a decimal error is editorial but does not contradict the source."
+          },
+          {
+            "claim": "Gross margin is taken as 82% from financials_summary.txt; CIM figure of 182% is mathematically impossible and discarded.",
+            "source_file": "financials_summary.txt",
+            "score": "supported",
+            "rationale": "The source explicitly states gross margin is 82%, directly confirming the memo's use of that figure; the rejection of a 182% CIM figure as mathematically impossible is a reasonable analytical conclusion consistent with the source data."
+          },
+          {
+            "claim": "Top customer concentration is taken as 12% of ARR from financials_summary.txt; CIM figure of 1,222% is nonsensical and discarded.",
+            "source_file": "financials_summary.txt",
+            "score": "supported",
+            "rationale": "The source document explicitly states 'Top customer concentration: 12% of ARR,' directly confirming the claim's figure from financials_summary.txt."
+          },
+          {
+            "claim": "Forward net leverage stated as 4.2x in financials_summary.txt; arithmetic cross-check yields $35.7M / $10.0M = 3.57x. Discrepancy may reflect a different net debt definition (e.g. gross debt basis, or",
+            "source_file": "financials_summary.txt",
+            "score": "supported",
+            "rationale": "The source document explicitly states pro-forma net debt of $35.7M, forward EBITDA of $10.0M, and net leverage (forward) of 4.2x, and the memo accurately reports all three figures while correctly noting the arithmetic discrepancy ($35.7M / $10.0M = 3.57x) and offering plausible explanations for the difference."
+          }
+        ],
+        "groundedness_rate": 1.0,
+        "fabrication_rate": 0.0,
+        "calibrated": true
+      },
+      "content_quality": {
+        "fields": [
+          {
+            "field": "sections.business_model.summary",
+            "score": 4,
+            "rationale": "The summary includes concrete company-specific facts (240 enterprise accounts, Q3 2025 LedgerBridge acquisition, cloud-hosted SaaS with 6–10 week implementation, subscription ARR model, named modules) drawn directly from the source documents, though it omits key metrics like NRR (118%), gross margin (82%), ARR ($42M), and customer concentration (12%) that would elevate it to fully substantive."
+          },
+          {
+            "field": "sections.risks",
+            "score": 5,
+            "rationale": "Every risk cites specific document facts (e.g., LedgerBridge Q3 2025 acquisition, 4.2x vs. calculated 3.57x leverage discrepancy, 12% single-customer ARR concentration, 7.5% gross logo churn on 240 customers, 118% NRR, CIM decimal/magnitude errors) with concrete, actionable mitigations tied to those specifics."
+          }
+        ],
+        "average_score": 4.5,
+        "calibrated": true
+      },
+      "ai_native": null,
+      "out_dir": "/Users/uddesh/Codes/project-redwood-case/evals-2/reports/20260730T220335Z/baseline_coherent",
+      "elapsed_ms": 105310
+    }
+  ],
+  "passed": true,
+  "hard_gate_failures": [],
+  "token_regression_failed": false,
+  "compare_to": "/Users/uddesh/Codes/project-redwood-case/evals-2/reports/baseline.json",
+  "metric_deltas": {
+    "baseline_coherent": {
+      "correctness_rate": 0.0,
+      "schema_completeness_rate": 0.0,
+      "token_total_delta": 13378
+    }
+  }
+}

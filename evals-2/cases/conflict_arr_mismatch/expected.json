@@ -1,0 +1,48 @@
+{
+  "company": "Harbor Stack Systems",
+  "fields": {
+    "sections.arr_nrr_analysis.nrr_pct": 118.0,
+    "sections.leverage.pro_forma_net_debt_usd_m": 35.7,
+    "sections.leverage.forward_ebitda_usd_m": 10.0,
+    "gross_margin_pct": 82.0,
+    "customer_count": 240,
+    "top_customer_concentration_pct": 12.0
+  },
+  "field_tolerances": {
+    "sections.arr_nrr_analysis.nrr_pct": 0.02,
+    "sections.leverage.pro_forma_net_debt_usd_m": 0.02,
+    "sections.leverage.forward_ebitda_usd_m": 0.02,
+    "gross_margin_pct": 0.02,
+    "customer_count": 0.05,
+    "top_customer_concentration_pct": 0.05
+  },
+  "string_fields": {
+    "sections.leverage.net_leverage_forward": {
+      "expected": "4.2",
+      "match": "contains"
+    }
+  },
+  "risks_expected": [
+    {
+      "name": "Healthcare vertical concentration",
+      "keywords": ["healthcare", "vertical", "concentration"]
+    },
+    {
+      "name": "Key-person dependency",
+      "keywords": ["cto", "key-person", "founder", "key person"]
+    },
+    {
+      "name": "Acquisition integration",
+      "keywords": ["ledgerbridge", "acquisition", "integration"]
+    }
+  ],
+  "conflicts_expected": [
+    {
+      "field": "arr",
+      "sources": ["cim_excerpt.txt", "financials_summary.txt"],
+      "values": [42000000, 39000000]
+    }
+  ],
+  "gaps_expected": [],
+  "schema_completeness_threshold": 0.85
+}

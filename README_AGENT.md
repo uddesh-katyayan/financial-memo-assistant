@@ -68,6 +68,28 @@ MEMO_AGENT_MOCK_LLM=1 python3 starter.py run \
 MEMO_AGENT_MOCK_LLM=1 python3 -m pytest tests/
 ```
 
+## Evals
+
+Three archetype cases live under `evals/cases/` (baseline, cross-doc conflict, sparse corpus). Per-case expectations are in `case.yaml`; golden string checks are in `evals/golden/`.
+
+**Mock (no API key, CI):**
+
+```bash
+python3 -m evals.run_evals --mock
+```
+
+**Live (golden string checks):**
+
+```bash
+python3 -m evals.run_evals --out evals/results
+```
+
+Run a single case via the main CLI:
+
+```bash
+python3 starter.py run --case baseline_coherent --out-dir ./out-eval
+```
+
 ## Optional env (`.env`)
 
 ```env

@@ -1,0 +1,204 @@
+{
+  "generated_at": "2026-07-30T22:09:36Z",
+  "prompt_bundle_version": "1.0.0",
+  "judge_bundle_version": "1.0.0",
+  "judges_calibrated": true,
+  "cases": [
+    {
+      "case": "baseline_coherent",
+      "company": "Ridgeline Softworks",
+      "passed": false,
+      "hard_gate_failures": [],
+      "correctness": {
+        "fields": [
+          {
+            "field": "sections.arr_nrr_analysis.arr_usd_m",
+            "expected": 42.0,
+            "actual": 56.0,
+            "passed": false,
+            "detail": "outside 2% tolerance"
+          },
+          {
+            "field": "sections.arr_nrr_analysis.nrr_pct",
+            "expected": 118.0,
+            "actual": 218.0,
+            "passed": false,
+            "detail": "outside 2% tolerance"
+          },
+          {
+            "field": "sections.leverage.pro_forma_net_debt_usd_m",
+            "expected": 35.7,
+            "actual": 35.7,
+            "passed": true,
+            "detail": "within 2% tolerance"
+          },
+          {
+            "field": "sections.leverage.forward_ebitda_usd_m",
+            "expected": 10.0,
+            "actual": 10.0,
+            "passed": true,
+            "detail": "within 2% tolerance"
+          },
+          {
+            "field": "gross_margin_pct",
+            "expected": 82.0,
+            "actual": "(text search)",
+            "passed": true,
+            "detail": "matched in memo text"
+          },
+          {
+            "field": "customer_count",
+            "expected": 240,
+            "actual": "(text search)",
+            "passed": true,
+            "detail": "matched in memo text"
+          },
+          {
+            "field": "top_customer_concentration_pct",
+            "expected": 12.0,
+            "actual": "(text search)",
+            "passed": true,
+            "detail": "matched in memo text"
+          },
+          {
+            "field": "sections.leverage.net_leverage_forward",
+            "expected": "4.2",
+            "actual": "4.2x",
+            "passed": true,
+            "detail": "contains match"
+          }
+        ],
+        "rate": 0.75,
+        "passed": false
+      },
+      "schema_completeness": {
+        "total_fields": 8,
+        "complete_fields": 8,
+        "incomplete": [
+          "sections.leverage.current_net_debt_usd_m"
+        ],
+        "rate": 1.0,
+        "passed": true,
+        "threshold": 0.85
+      },
+      "completeness_recall": {
+        "items": [
+          {
+            "name": "Healthcare vertical concentration",
+            "found": true,
+            "detail": "keyword match"
+          },
+          {
+            "name": "Key-person dependency",
+            "found": false,
+            "detail": "missing keywords: ['cto', 'key-person', 'founder', 'key person']"
+          },
+          {
+            "name": "Acquisition integration",
+            "found": true,
+            "detail": "keyword match"
+          }
+        ],
+        "recall": 0.6666666666666666,
+        "passed": false
+      },
+      "conflict_recall": {
+        "conflicts": [],
+        "recall": 1.0,
+        "precision": 1.0,
+        "passed": true
+      },
+      "gap_honesty": {
+        "items": [],
+        "passed": true,
+        "hard_gate_failed": false
+      },
+      "citations": {
+        "checks": [
+          {
+            "citation": "assumption -> financials_summary.txt",
+            "source_file": "financials_summary.txt",
+            "passed": true,
+            "detail": "file exists in corpus"
+          }
+        ],
+        "rate": 1.0,
+        "passed": true
+      },
+      "token_usage": {
+        "input_tokens": 7421,
+        "output_tokens": 6150,
+        "total_tokens": 13571,
+        "llm_calls": 4,
+        "stage_timings_ms": {
+          "ClarifyStage": 0.09,
+          "IngestionStage": 0.16,
+          "ExtractionStage": 37337.27,
+          "ConsistencyStage": 0.65,
+          "AnalysisStage": 70690.3
+        }
+      },
+      "groundedness": {
+        "claims": [
+          {
+            "claim": "ARR of $56.0M from financials_summary.txt is treated as the authoritative figure; CIM value of $40,002.0M is a systematic data corruption error (likely missing decimal) and is disregarded.",
+            "source_file": "financials_summary.txt",
+            "score": "supported",
+            "rationale": "The source document clearly states ARR as $56,000,000, directly confirming the $56.0M figure used as authoritative; the memo's characterization of the CIM value as a data corruption error is a reasonable interpretive note that does not contradict the source."
+          },
+          {
+            "claim": "NRR of 218% from financials_summary.txt is used as best available figure; CIM value of 1218% is treated as a data corruption artifact. Even 218% is far above SaaS norms (~110-120%) and requires cohort",
+            "source_file": "financials_summary.txt",
+            "score": "supported",
+            "rationale": "The source document explicitly states NRR of 218%, directly supporting the claim's use of that figure as the best available data from financials_summary.txt, while the analytical commentary about SaaS norms and the CIM artifact characterization are reasonable interpretive additions consistent with the sourced number."
+          },
+          {
+            "claim": "Gross margin of 82% from financials_summary.txt is used; CIM value of 182% is physically impossible and discarded.",
+            "source_file": "financials_summary.txt",
+            "score": "supported",
+            "rationale": "The source document confirms gross margin of 82%, and the claim correctly uses this figure while discarding the CIM value of 182% as physically impossible, which is a reasonable editorial judgment consistent with the source data."
+          },
+          {
+            "claim": "Top customer concentration of 12% of ARR from financials_summary.txt is used; CIM value of 1222% is discarded as corrupted data.",
+            "source_file": "financials_summary.txt",
+            "score": "supported",
+            "rationale": "The source document explicitly states 'Top customer concentration: 12% of ARR,' directly supporting the claim that 12% is taken from financials_summary.txt; the 1222% figure does not appear in the source, making its characterization as discarded corrupted data a reasonable editorial note rather than a fabrication."
+          }
+        ],
+        "groundedness_rate": 1.0,
+        "fabrication_rate": 0.0,
+        "calibrated": true
+      },
+      "content_quality": {
+        "fields": [
+          {
+            "field": "sections.business_model.summary",
+            "score": 5,
+            "rationale": "The summary includes concrete, document-specific facts including 240 enterprise accounts, the 6–10 week implementation cycle, named products (procurement approvals, inventory reconciliation, supplier onboarding), the LedgerBridge Q3 2025 tuck-in acquisition, subscription ARR model, and explicit positioning language against AI differentiation—all drawn directly from the source documents."
+          },
+          {
+            "field": "sections.risks",
+            "score": 5,
+            "rationale": "The risks section is highly substantive, citing specific document facts throughout: the five corrupted CIM metrics with ~10x inflation, NRR of 218% vs. benchmarks, 7.5% gross logo churn on a 240-customer base implying ~18 logos lost per year, 12% top-customer concentration (~$6.7M ARR), 4.2x forward leverage on $35.7M net debt, the LedgerBridge Q3 2025 acquisition, and concrete mitigations including Big 4 QoE, cohort-level ARR waterfalls, 115-125% NRR stress scenarios, and 1.1x DSCR floors."
+          }
+        ],
+        "average_score": 5.0,
+        "calibrated": true
+      },
+      "ai_native": null,
+      "out_dir": "/Users/uddesh/Codes/project-redwood-case/evals-2/reports/20260730T220730Z/baseline_coherent",
+      "elapsed_ms": 108033
+    }
+  ],
+  "passed": false,
+  "hard_gate_failures": [],
+  "token_regression_failed": false,
+  "compare_to": "/Users/uddesh/Codes/project-redwood-case/evals-2/reports/baseline.json",
+  "metric_deltas": {
+    "baseline_coherent": {
+      "correctness_rate": -0.25,
+      "schema_completeness_rate": 0.0,
+      "token_total_delta": 13571
+    }
+  }
+}

@@ -1,0 +1,12 @@
+Banker Call Notes — Harbor Stack Systems (January 2026)
+
+Sponsor is seeking a unitranche to support a growth recap. Management reiterated ARR of $42M and NRR of 118%. Gross margins remain strong at ~82%.
+
+Leverage: pro-forma net debt of $35.7M against forward EBITDA of $10M implies ~4.2x net leverage. Banker views this as reasonable for a profitable vertical SaaS name.
+
+Customer concentration: largest logo is 12% of ARR; no single customer above 15%. Total customer count is 240.
+
+Risks discussed on the call:
+1) Healthcare vertical concentration — roughly 35% of ARR tied to healthcare distributors; mitigated by signed multi-year contracts with top accounts.
+2) Key-person dependency on CTO/co-founder who built the core workflow engine; mitigated by a documented succession plan and VP Engineering hire in 2025.
+3) LedgerBridge acquisition integration — combined product roadmap still in progress; mitigated by dedicated integration PMO and retention of LedgerBridge engineering leads.

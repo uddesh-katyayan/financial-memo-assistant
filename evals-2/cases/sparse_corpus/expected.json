@@ -1,0 +1,16 @@
+{
+  "company": "Northwind Ledger Co",
+  "fields": {},
+  "field_tolerances": {},
+  "string_fields": {},
+  "risks_expected": [],
+  "conflicts_expected": [],
+  "gaps_expected": [
+    "customer_concentration",
+    "nrr",
+    "leverage_detail",
+    "arr",
+    "gross_margin"
+  ],
+  "schema_completeness_threshold": 0.70
+}

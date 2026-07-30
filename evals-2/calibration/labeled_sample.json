@@ -1,0 +1,51 @@
+[
+  {
+    "id": "grounded_supported_1",
+    "judge": "groundedness",
+    "company": "Ridgeline Softworks",
+    "claim": "ARR is $42M per financials_summary.txt",
+    "source_file": "financials_summary.txt",
+    "source_text": "ARR: $42,000,000 (year-end 2025)",
+    "expected_score": "supported"
+  },
+  {
+    "id": "grounded_unsupported_1",
+    "judge": "groundedness",
+    "company": "Northwind Ledger Co",
+    "claim": "NRR is 115% based on teaser.txt",
+    "source_file": "teaser.txt",
+    "source_text": "Revenue scale, retention metrics... were not provided in this teaser.",
+    "expected_score": "unsupported"
+  },
+  {
+    "id": "content_substantive_1",
+    "judge": "completeness_content",
+    "company": "Ridgeline Softworks",
+    "field_name": "sections.business_model.summary",
+    "field_content": "Ridgeline sells vertical workflow software to mid-market manufacturers with ARR of $42M and 240 customers.",
+    "source_bundle": "CIM describes manufacturing workflow software. ARR $42M, 240 customers.",
+    "expected_score": 5
+  },
+  {
+    "id": "content_generic_1",
+    "judge": "completeness_content",
+    "company": "Ridgeline Softworks",
+    "field_name": "sections.business_model.summary",
+    "field_content": "The company operates in a competitive SaaS market with strong growth potential.",
+    "source_bundle": "CIM describes manufacturing workflow software. ARR $42M, 240 customers.",
+    "expected_score": 1
+  },
+  {
+    "id": "ai_native_marketing_1",
+    "judge": "ai_native_verdict",
+    "company": "PromptWrap Inc",
+    "verdict": "marketing",
+    "summary": "Product is a thin ChatGPT wrapper with no proprietary model.",
+    "evidence_for": "[]",
+    "evidence_against": "[\"Uses OpenAI API directly\", \"No training data moat\"]",
+    "expected_verdict": "marketing_not_substantive",
+    "source_bundle": "Marketing claims AI-native. Engineering notes describe OpenAI API wrapper.",
+    "expected_score": 5,
+    "verdict_correct": true
+  }
+]

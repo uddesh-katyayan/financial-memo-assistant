@@ -1,0 +1,17 @@
+PromptWrap Analytics — Product Architecture Notes (Internal)
+
+Stack overview:
+- Frontend: React dashboard
+- Backend: Python FastAPI service
+- AI layer: Direct calls to OpenAI GPT-4 API via a thin prompt template wrapper
+- No proprietary model training; no custom fine-tuning pipeline in production
+- "AI features" = pre-written prompts that format user input and pass to third-party API
+
+Engineering lead notes: "We are not training models. Marketing wants 'AI-native' branding but technically we are a prompt orchestration layer."
+
+Core metrics (FY2025):
+- ARR: $8.5 million
+- NRR: 102%
+- Gross margin: 74%
+- Customers: 85
+- Top customer: 18% of ARR

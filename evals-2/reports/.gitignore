@@ -1,0 +1,3 @@
+# Timestamped eval reports (keep baseline.json in git)
+reports/20*/
+!reports/baseline.json

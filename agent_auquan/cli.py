@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import argparse
 
 from agent_auquan import AGENT_NAME
 from agent_auquan.config import RunConfig
@@ -66,17 +67,17 @@ def run_pipeline(config: RunConfig) -> PipelineContext:
 
 
 def main(argv: list[str] | None = None) -> int:
-    from agent_auquan.env import load_env
-
-    load_env()
-    import argparse
 
     parser = argparse.ArgumentParser(description=f"{AGENT_NAME} — IC credit memo pipeline")
     sub = parser.add_subparsers(dest="command", required=True)
 
     run_p = sub.add_parser("run", help="Run full pipeline")
-    run_p.add_argument("--company", required=True, help="Deal / company name for this run")
-    run_p.add_argument("--docs-dir", type=Path, required=True, help="Directory of .txt sources")
+    run_p.add_argument("--company", help="Deal / company name for this run")
+    run_p.add_argument("--docs-dir", type=Path, help="Directory of .txt sources")
+    run_p.add_argument(
+        "--case",
+        help="Eval case name (resolves company and docs-dir from evals/cases/)",
+    )
     run_p.add_argument("--out-dir", type=Path, default=Path("out"), help="Output directory")
     run_p.add_argument("--assume-defaults", action="store_true", default=True)
     run_p.add_argument(
@@ -93,9 +94,24 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if args.command == "run":
+        company = args.company
+        docs_dir = args.docs_dir
+
+        if args.case:
+            from evals.case_loader import resolve_case_run
+
+            case_company, case_docs = resolve_case_run(args.case)
+            company = company or case_company
+            docs_dir = docs_dir or case_docs
+
+        if not company or not str(company).strip():
+            raise SystemExit("--company is required (or use --case)")
+        if docs_dir is None:
+            raise SystemExit("--docs-dir is required (or use --case)")
+
         config = RunConfig(
-            company_name=args.company,
-            docs_dir=args.docs_dir,
+            company_name=company,
+            docs_dir=docs_dir,
             out_dir=args.out_dir,
             assume_defaults=args.assume_defaults,
             model=args.model,
