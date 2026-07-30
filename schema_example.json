@@ -6,7 +6,7 @@
     "ARR figure from CIM ($18.0M) used as primary; financials pack shows $18.2M — flagged as inconsistency"
   ],
   "sections": {
-    "business_model": {
+    "business_model": [{
       "summary": "string — 2-4 sentences on what the business does and how it makes money",
       "growth_drivers": ["string", "string"],
       "one_off_flags": ["string"]

@@ -1,6 +1,11 @@
-import os, json
-from anthropic import Anthropic
+#!/usr/bin/env python3
+"""Entry point for AGENT_AUQUAN (see agent_auquan/cli.py)."""
 
-client = Anthropic()  # reads ANTHROPIC_API_KEY from env
+from agent_auquan.env import load_env
 
-# --- your code below ---
+load_env()
+
+from agent_auquan.cli import main
+
+if __name__ == "__main__":
+    raise SystemExit(main())

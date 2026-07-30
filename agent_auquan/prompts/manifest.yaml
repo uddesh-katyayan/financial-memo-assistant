@@ -1,0 +1,28 @@
+bundle_id: memo-agent-prompts
+bundle_version: "1.0.0"
+
+prompts:
+  extract_document:
+    default_version: v1
+    versions:
+      v1:
+        system: extract_document/v1/system.md
+        user: extract_document/v1/user.md
+  analyze:
+    default_version: v1
+    versions:
+      v1:
+        system: analyze/v1/system.md
+        user: analyze/v1/user.md
+  repair_json:
+    default_version: v1
+    versions:
+      v1:
+        system: repair_json/v1/system.md
+        user: repair_json/v1/user.md
+
+shared:
+  analyst_brief:
+    default_version: v1
+    versions:
+      v1: shared/analyst_brief/v1.md

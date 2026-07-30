@@ -1,0 +1,103 @@
+IC CREDIT MEMO — Project Redwood
+Generated: 2025-07-15T00:00:00Z
+Agent: AGENT_AUQUAN
+
+ASSUMPTIONS
+  • Best-estimate ARR is $18.2M per internal financials.txt; CIM states $18.0M — $0.2M gap unreconciled; using $18.2M as most granular source
+  • Best-estimate LTM Adjusted EBITDA is ($1.7M) per financials.txt; CIM states ($1.2M) — $0.5M gap attributed to stock-comp add-back methodology; using ($1.7M) as more conservative figure
+  • Forward EBITDA of $1.6M per financials.txt management case; assumes Q3 2026 breakeven + H2 ramp — unverified; treating as management estimate only
+  • Net debt of $48M per financials.txt used as primary source; CIM states no funded debt pre-deal, consistent with this being a new unitranche raised at close
+  • Pro-forma net debt assumed to be $48M post-close (i.e. $52M gross debt less ~$4M estimated cash); no pro-forma cash balance explicitly provided
+  • Gross logo churn of 6.3% per financials.txt (explicitly annualised); banker's ~6% figure treated as consistent approximation
+  • GAAP revenue of $16.1M per financials.txt used as recognized revenue; banker's $13M 'run-rate revenue' appears to be a stale or different basis — $3.1M gap flagged as material inconsistency
+  • Implied EV of ~$110M per financials.txt used for valuation; no explicit purchase price stated in CIM
+  • ARR multiple computed as $110M EV / $18.2M ARR = ~6.0x; consistent with financials.txt commentary of ~6.1x
+  • Comp ARR multiple range of 6–9x sourced from financials.txt reference to comparable vertical SaaS transactions ($10–30M ARR, 2024–2025)
+  • Net leverage on forward EBITDA computed as $48M net debt / $1.6M forward EBITDA = 30x; banker's '4x' claim appears to use an alternative undisclosed EBITDA figure or a revenue-based metric — 30x used as base case
+  • No external data used; all extractions sourced exclusively from banker_call.txt, cim_excerpt.txt, and financials.txt
+
+BUSINESS MODEL
+  Project Redwood is a vertical SaaS platform serving mid-market commercial real estate (CRE) operators. Core product is an AI-assisted lease abstraction and portfolio management engine. Revenue is primarily ARR-based with annual contracts; 90-day implementation cycles create a modest revenue recognition lag vs. ARR. Average ACV of $128k and 142 customers as of Dec 2025 imply a mid-market, multi-seat land-and-expand motion. CAC payback of ~22 months is acceptable but not exceptional. Gross margin of 70.8% is typical for vertical SaaS at this scale.
+  Growth drivers:
+    - New logo ARR: $3.1M added in FY2025 (104→142 customers, ~37% logo growth YoY)
+    - Net expansion: $2.6M expansion ARR in FY2025, driven by multi-site upsells and AI feature adoption; NRR of 118% confirms healthy land-and-expand
+    - AI feature monetisation: AI-related features contributed ~40% of new ACV in FY2025 per CIM; cited as primary retention and upsell lever
+    - Underpenetrated vertical: Mid-market CRE remains fragmented; low digital adoption among target operators implies durable TAM runway
+  One-off flags:
+    - ~$2M of Q4 2025 expansion ARR came from two enterprise clients via multi-site add-ons; banker explicitly flagged these as potentially non-recurring and 'not yet fully recurring in the traditional sense' — represents ~11% of total ARR base
+    - Banker's $13M run-rate revenue figure is materially lower than GAAP revenue of $16.1M and ARR of $18.2M; gap is unexplained and may reflect a stale estimate, a different revenue definition, or deferred recognition — requires clarification before IC
+    - Customer count growth (37% YoY) slightly outpaces ARR growth (34% YoY), suggesting marginal ACV compression in new cohorts or smaller-than-average new logos — inconsistent with 118% NRR if expansion is the primary driver
+
+LEVERAGE
+  Pro-forma net debt (USDm): 48.0
+  LTM EBITDA (USDm): -1.7
+  Forward EBITDA (USDm): 1.6
+  Net leverage (LTM): NM (LTM EBITDA negative at -$1.7M)
+  Net leverage (forward): ~30x ($48M net debt / $1.6M forward EBITDA — management case)
+  CRITICAL INCONSISTENCY: Banker and CIM both cite '4x on forward EBITDA' or '4.2x EBITDA' as the pro-forma leverage ratio. However, banker's own disclosed inputs ($13M run-rate revenue × 12% margin = $1.6M EBITDA; ~$52M debt) mathematically imply ~30–32x net leverage on forward EBITDA — not 4x. The 4x claim cannot be reconciled without a materially different (and undisclosed) EBITDA assumption. Management further obscures this by framing leverage as '4x on run-rate revenue' ($52M / $13M), which is a non-standard and misleading metric. LTM EBITDA is negative (-$1.7M per financials; -$1.2M per CIM — $0.5M unreconciled gap likely from stock-comp treatment), rendering LTM leverage non-meaningful. The entire credit case rests on the $1.6M forward EBITDA materialising by H2 2026 — a single-point assumption with no detailed bridge provided. Pre-close net debt is $0 (pre-existing); post-close net debt is ~$48M on $52M unitranche at L+550.
+
+ARR / NRR
+  ARR (USDm): 18.2
+  NRR (%): 118.0
+  Gross logo churn (%): 6.3
+  Red flags:
+    - ~$2M (~11% of ARR) from two Q4 enterprise add-ons flagged as potentially non-recurring by banker; included in $18M ARR underwriting base without adjustment
+    - ARR ($18.2M) vs. GAAP revenue ($16.1M) gap of ~$2.1M is explained by implementation lag; however banker's $13M run-rate revenue figure creates a second, larger $5M+ ARR-to-revenue gap that is unexplained and unaddressed
+    - Customer logo growth (37%) exceeds ARR growth (34%) YoY — implies modest ACV compression in new cohort vintages, which is a mild tension with 118% NRR; smaller new logos could dilute blended NRR over time
+    - One notable churn event was a 15-property CRE operator citing product complexity — potential signal of fit issues at the lower end of mid-market or onboarding friction
+  Data inconsistencies:
+    - ARR: financials.txt = $18.2M; CIM = $18.0M; banker_call = $18M — $0.2M gap between financials and CIM unreconciled
+    - LTM Adjusted EBITDA: financials.txt = ($1.7M); CIM = ($1.2M) — $0.5M gap attributed to stock-comp add-back but not formally reconciled
+    - Gross logo churn: financials.txt = 6.3% (explicitly annualised); banker_call = ~6% (annualisation unconfirmed) — directionally consistent but the annualisation ambiguity is a flag
+    - Gross logo churn annualisation: if banker's ~6% is not annualised, true annualised rate could be materially higher; at 118% NRR and $128k ACV, a higher gross churn rate would require even larger expansion to offset — internal tension unresolved
+    - Total debt: CIM states 'no funded debt' (pre-transaction framing); banker_call and financials.txt show $52M unitranche — documents are talking about different points in time (pre- vs. post-close), but CIM language is potentially misleading
+
+RISKS
+  1. Leverage is materially higher than represented (~30x forward EBITDA vs. banker's 4x claim)
+     Pro-forma net leverage of ~30x on $1.6M forward EBITDA ($48M net debt) is extreme for a pre-profitability SaaS business. The 4x figure cited by banker and CIM cannot be reconciled with disclosed inputs and appears to use an undisclosed and much higher EBITDA assumption or a non-standard revenue-based metric. If forward EBITDA of $1.6M is not achieved on schedule, the company is uninvestable from a credit perspective.
+     Mitigation: Require banker to provide a detailed EBITDA bridge to $1.6M with quarterly milestones; stress-test debt serviceability at 0x, 0.5x, and 1.0x EBITDA scenarios; negotiate covenant package with ARR-based maintenance covenants (e.g., minimum ARR of $17M) as an alternative anchor given EBITDA trajectory uncertainty
+  2. ARR quality: ~$2M (~11%) of the $18M base may be non-recurring
+     Two enterprise clients drove ~$2M of Q4 2025 expansion ARR via multi-site add-ons; banker flagged these as 'not yet fully recurring in the traditional sense.' If this ARR does not renew at close, effective underwriting ARR drops to ~$16.2M, widening the ARR multiple to ~6.8x and reducing the forward EBITDA bridge assumptions.
+     Mitigation: Obtain signed order forms and MSAs for both clients; confirm contractual term, renewal mechanics, and auto-renewal clauses; request cohort-level churn data for expansion vs. new-logo ARR separately; consider ARR quality haircut in base-case underwriting
+  3. Forward EBITDA profitability path is unsubstantiated
+     LTM EBITDA is negative (-$1.7M). Management targets Q3 2026 breakeven with $1.6M forward EBITDA, but no operating expense bridge, headcount plan, or sensitivity analysis has been provided. The entire credit case is predicated on this single management assumption. No CIM disclosure of the forward EBITDA figure in absolute terms was made.
+     Mitigation: Demand a fully itemised operating model with monthly P&L through FY2026; pressure-test key assumptions (S&M spend, R&D leverage, gross margin stability); require financial covenant with minimum EBITDA improvement milestones; consider PIK or deferred interest structure to reduce near-term cash debt service while profitability ramps
+  4. Customer concentration and product complexity churn risk
+     A 15-property operator churned citing product complexity — a qualitative signal that the product may have onboarding friction for the lower end of the mid-market. With 142 customers and $128k ACV, the top decile (~14 customers) likely represents a disproportionate share of ARR; loss of 1–2 enterprise accounts could materially impair ARR and EBITDA path. No customer concentration data (e.g., top-10 customer % of ARR) was provided.
+     Mitigation: Request customer concentration schedule (top 10 customers as % of ARR); confirm no single customer >10% of ARR; review product NPS / CSAT data and onboarding success rates; assess whether complexity-driven churn is isolated or systemic
+  5. AI differentiation is partially unverified; key benchmarks not yet provided
+     Management claims the lease abstraction engine is fine-tuned on proprietary CRE data and is 'not just a ChatGPT wrapper.' AI features drove ~40% of new ACV in FY2025. However, accuracy benchmarks vs. manual extraction were referenced on the banker call but not delivered; no third-party validation exists in the corpus. Risk that AI positioning is primarily marketing, which would weaken the competitive moat and NRR durability if large language model commoditisation narrows the gap.
+     Mitigation: Require delivery of AI accuracy benchmarking one-pager before IC; conduct technical diligence on model architecture, training data ownership, and reproducibility; assess switching costs embedded in proprietary data layer; reference check 3–5 customers specifically on AI feature value
+
+VALUATION
+  Implied ARR multiple: 6.0
+  Comp range: 6–9x ARR (comparable vertical SaaS, $10–30M ARR, 2024–2025 transactions)
+  Implied EV (USDm): 110.0
+  Implied EV of ~$110M represents ~6.0x ARR ($18.2M, financials.txt basis) or ~6.1x on the CIM's $18.0M figure. This sits at the low end of the 6–9x comp range for vertical SaaS peers at similar scale, which is consistent with a pre-profitability discount. On GAAP revenue of $16.1M, the implied revenue multiple is ~6.8x. No EBITDA multiple is meaningful given negative LTM EBITDA. Key valuation risks: (1) if the $2M Q4 ARR is haircut as non-recurring, clean ARR is ~$16.2M and the multiple re-rates to ~6.8x — still within range but less compelling; (2) achieving the high end of the comp range (9x) would imply ~$164M EV, suggesting ~49% upside if profitability is demonstrated and growth sustains; (3) the 6x entry point provides limited downside buffer if ARR growth decelerates or churn worsens. No purchase price multiple was disclosed in the CIM; $110M EV is sourced from financials.txt and treated as medium-confidence.
+
+AI DIFFERENTIATION
+  Verdict: mixed
+  The AI-native positioning shows genuine signal (40% of new ACV, 118% NRR, described proprietary fine-tuning) but lacks the evidentiary support needed to confirm it as a durable technical moat. Benchmarks are promised but not delivered; the training data advantage is asserted but unquantified. Verdict is MIXED: real enough to support current NRR and pricing, but not yet validated as a defensible differentiation vs. commoditising foundation models. Technical diligence on the model architecture and a delivered accuracy benchmark one-pager are pre-conditions for underwriting AI as a moat.
+  Evidence for:
+    - Core product is described as a fine-tuned LLM trained on proprietary CRE lease data — not a generic API wrapper, per management
+    - AI features contributed ~40% of new ACV in FY2025, indicating customers are actively paying for and attributing value to AI capabilities
+    - NRR of 118% is cited as primarily driven by AI feature upsells, suggesting customers are expanding usage as AI functionality matures
+    - CIM describes the lease abstraction engine as a distinct, trained model with proprietary data advantage — if true, this creates a compounding data moat that is difficult to replicate quickly
+  Evidence against:
+    - Accuracy benchmarks vs. manual extraction were referenced on the banker call but not delivered to investors — absence of verifiable performance data undermines the differentiation claim
+    - No third-party validation or independent audit of AI accuracy exists in the document corpus
+    - LLM commoditisation risk is real: frontier model improvements (GPT-5, Claude 4, etc.) could narrow the accuracy gap for generic lease abstraction, eroding proprietary model advantage over a 2–3 year horizon
+    - Product complexity cited as the reason for one notable churn event — if the AI layer is adding complexity rather than simplifying workflows, it may be a UX liability rather than a moat
+    - No details on training data size, model update cadence, or proprietary data licensing arrangements provided — claims of data moat are unsubstantiated in the corpus
+
+DATA GAPS
+  • AI accuracy benchmarking one-pager: referenced on banker call but not provided — required before IC to validate AI differentiation claims
+  • Detailed EBITDA bridge to $1.6M forward: no quarterly P&L or opex breakdown provided; profitability path is a single unsubstantiated management assertion
+  • Customer concentration schedule: top-10 customer % of ARR not disclosed; concentration risk cannot be assessed
+  • Reconciliation of banker's $13M run-rate revenue vs. $16.1M GAAP revenue and $18.2M ARR: three different revenue figures across sources with no formal bridge
+  • Formal reconciliation of LTM Adjusted EBITDA: ($1.7M) per financials vs. ($1.2M) per CIM — $0.5M stock-comp add-back methodology not documented
+  • Cohort-level churn and expansion data by vintage: needed to assess whether 118% NRR is durable or driven by a small number of large-expansion events
+  • Q4 enterprise add-on contracts: signed order forms and renewal terms for the two clients driving ~$2M of potentially non-recurring ARR
+  • Forward EBITDA anchor used by banker/CIM for the '4x leverage' claim: the absolute EBITDA figure implying 4x on $52M debt (~$13M EBITDA) has never been disclosed and is irreconcilable with any disclosed metric
+  • Gross logo churn annualisation confirmation: banker's ~6% figure was explicitly described as ambiguous on annualisation — needs formal confirmation
+  • Pro-forma cash balance post-close: needed to confirm net debt of $48M; no cash figure explicitly stated

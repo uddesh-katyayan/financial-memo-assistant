@@ -1,0 +1,115 @@
+{
+  "company": "Project Redwood",
+  "generated_at": "2025-01-15T09:00:00Z",
+  "assumptions": [
+    "ARR of $18.2M (Dec 2025, financials.txt) used as primary metric; CIM figure of $18.0M treated as rounding variance.",
+    "Gross logo churn annualized at 6.3% per financials.txt; banker's 'around 6%' treated as directional only.",
+    "LTM EBITDA negative (-$1.2M to -$1.7M depending on stock comp treatment); forward EBITDA case of $1.6M based on management Q3 2026 breakeven assumption.",
+    "Net debt ~$48M based on $52M total debt less cash; no adjustment for post-close debt paydown assumed.",
+    "Deal EV of ~$110M imputed from debt + equity structure; no explicit acquisition price provided.",
+    "$2M of Q4 2025 ARR expansion (two enterprise multi-site addons) flagged as potentially non-recurring; retained in ARR pending cohort validation.",
+    "Revenue growth of 34% YoY (CIM) and 16.1M GAAP FY25 revenue imply revenue recognition/cash timing lag; run-rate revenue of $13M cited by banker treated as separate from ARR.",
+    "AI differentiation claims rest on 'fine-tuned LLM' and 40% new ACV attribution; no independent accuracy benchmarks provided to date.",
+    "Forward leverage math (4x) assumes $13M run-rate at 12% EBITDA margin achievable by H2 2026; not yet demonstrated."
+  ],
+  "sections": {
+    "business_model": {
+      "summary": "Project Redwood is a pre-profitability SaaS platform providing AI-native lease abstraction and commercial real estate data extraction. Subscriptions priced per user/location; expansion via multi-site addons. Business model is subscription-driven with strong expansion motion (118% NRR) but hampered by modest customer base (142 total, up 36% YoY from 104) and high gross logo churn (6.3% annualized).",
+      "growth_drivers": [
+        "New logo acquisition: $3.1M ARR added in FY25 (36% of total ARR growth); customer count +38 YoY.",
+        "Net expansion within existing base: $2.6M expansion ARR, 118% NRR driven by multi-site deployment and upsell to larger property operators.",
+        "Product positioning on AI/automation: Management cites lease abstraction AI features as 40% of new ACV; claims differentiation vs. manual extraction and competitors.",
+        "Market tailwind: Real estate and lease management remain fragmented, large TAM; vertical SaaS penetration still low."
+      ],
+      "one_off_flags": [
+        "Q4 2025 spike: ~$2M of expansion ARR from two enterprise clients signing multi-site addons; banker flagged as potentially non-recurring and requiring cohort validation to confirm sustainability.",
+        "Revenue recognition timing: GAAP revenue of $16.1M trails ARR of $18.2M by ~$2.1M, suggesting implementation delays or deferred revenue; could mask underlying cash churn risk.",
+        "One churn event cited: 15-property operator departed citing product complexity; unclear if isolated or indicative of broader UX/adoption friction."
+      ]
+    },
+    "leverage": {
+      "current_net_debt_usd_m": 48.0,
+      "pro_forma_net_debt_usd_m": 48.0,
+      "ltm_ebitda_usd_m": -1.2,
+      "forward_ebitda_usd_m": 1.6,
+      "net_leverage_ltm": null,
+      "net_leverage_forward": "30.0x",
+      "commentary": "LTM leverage ratio not calculable; FY25 EBITDA negative at -$1.2M to -$1.7M (depending on stock comp treatment). Banker and CIM cite 'roughly 4x forward leverage' based on $13M run-rate revenue at assumed 12% EBITDA margin ($1.6M EBITDA). However, this is aspirational: actual FY25 revenue was $16.1M GAAP and ARR $18.2M, neither of which justify 12% EBITDA margin at current cost structure. Forward case assumes Q3 2026 breakeven and H2 2026 ramp; path unvalidated. On actual LTM basis, net leverage is ~30x, well beyond comfort zone. Deal-sized debt at 4x forward assumes near-zero execution risk on profitability roadmap."
+    },
+    "arr_nrr_analysis": {
+      "arr_usd_m": 18.2,
+      "nrr_pct": 118.0,
+      "gross_logo_churn_pct": 6.3,
+      "red_flags": [
+        "Q4 expansion revenue concentration: $2M of $2.6M total FY25 expansion ARR (77%) came from two enterprise clients in final quarter; if these are one-time multi-site promotions or pilot upsells, NRR sustainability is at risk.",
+        "Small base and cohort noise: Only 142 customers; 6.3% churn on small base is 8–9 customers annually. Single large logo loss (e.g., the 15-property operator that departed) can swing metrics materially.",
+        "Revenue lag: $16.1M GAAP revenue vs. $18.2M ARR implies ~$2.1M in deferred or unrecognized ARR; if implementation delays continue, cash conversion may underperform.",
+        "Gross vs. net retention: Strong 118% NRR offsets 6.3% gross churn, but cohort data not provided; unclear whether expansion is driven by price increases, addon attach, or true multi-tenant consolidation."
+      ],
+      "data_inconsistencies": [
+        "ARR variance: Financials cite $18.2M ending ARR; CIM and banker both state $18.0M. Difference likely rounding or timing of final large deals.",
+        "Churn annualization: Banker stated 'around 6%' with vague annualization; financials cite 6.3% annualized. Medium confidence that quoted rate is full-year; early-year data may have seasonal noise.",
+        "Revenue split: Banker cited $13M run-rate revenue (implies ~$1.6M monthly run-rate); GAAP FY25 was $16.1M. Difference suggests either a recent acceleration or a restatement between call and final close."
+      ]
+    },
+    "risks": [
+      {
+        "risk": "Profitability roadmap is aspirational and unvalidated",
+        "detail": "Management targets Q3 2026 breakeven and 12% forward EBITDA margin; however, current LTM EBITDA is -$1.2M to -$1.7M on $16.1M revenue (~10% negative margin). To reach 12% margin on $13M run-rate would require aggressive OpEx cuts (~$3.1M cost reduction) or revenue acceleration to $21M+ at current burn rate. No detailed spending plan or unit economics by product line provided.",
+        "mitigation": "Obtain detailed management P&L model with headcount and spend plan through Q4 2026; validate via benchmarking against comparable pre-profitability SaaS (Okta, Datadog, etc. at similar stage). Stress-test breakeven assumption with conservative revenue growth (8–10% vs. management's 34% YoY). Tie debt covenants to quarterly EBITDA milestones with materiality (e.g., -$300k max burn in Q1 2026, -$100k in Q2, breakeven Q3)."
+      },
+      {
+        "risk": "Q4 ARR expansion concentration and potential non-recurrence",
+        "detail": "$2M of $2.6M total expansion ARR (77%) from two enterprise multi-site deals in Q4. Banker flagged as 'potentially one-time'; no cohort data provided to validate whether this is a new selling motion or a catch-up of delayed pilots. If $2M does not recur, forward NRR would drop to ~112% and organic growth outlook materially weaker.",
+        "mitigation": "Request customer cohort and CAC payback analysis for these two clients; assess whether multi-site pricing is part of standard playbook or one-off negotiation. Obtain pipeline detail for similar multi-site expansion opportunities in H1 2026 (target: >$2M visible). If weak, assume conservative NRR of 112% in forward models."
+      },
+      {
+        "risk": "AI differentiation is claimed but not independently validated",
+        "detail": "Management positions as 'AI-native' with fine-tuned LLM lease abstraction engine; cites 40% of new ACV driven by AI features. However, no independent accuracy benchmarks vs. manual extraction or competitors (e.g., DocuBank, property-tech incumbents) provided. Banker committed to one-pager on accuracy metrics but none yet received. Risk: differentiation is shallow (ChatGPT wrapper) or accuracy lags, commoditizing TAM and enabling pricing pressure from larger players.",
+        "mitigation": "Require before close: (1) Accuracy validation report (precision/recall) vs. manual extraction and 2–3 named competitors, (2) customer reference calls with top 3 AI-adopting accounts on retention drivers and switching costs, (3) technical architecture overview confirming proprietary data training vs. off-shelf LLM. If accuracy <95% on common lease elements or customer references cite ease-of-switching, deprioritize or discount AI IP value."
+      },
+      {
+        "risk": "Small customer base and concentration risk",
+        "detail": "142 customers is modest base; no customer concentration metrics provided. 6.3% gross churn on this base is 8–9 logos annually. Known loss: one 15-property operator cited product complexity as reason. Unclear whether this is an outlier (UX issue isolated to one use case) or systemic adoption friction. Large customer loss or cohort churn event could materially impact NRR and growth outlook.",
+        "mitigation": "Request top 10 customer list by ARR and retention history; assess concentration (likely >20% of ARR in top 5). Conduct 3–4 customer reference calls focused on product fit, onboarding friction, and switching cost perception. If top 5 customers show <80% NRR or product complexity concerns, increase churn assumption to 8–10% and reassess valuation."
+      },
+      {
+        "risk": "Revenue recognition and cash flow timing risk",
+        "detail": "GAAP revenue of $16.1M lags ARR of $18.2M by ~$2.1M (~13% gap), attributed to implementation delays. This suggests either: (a) long implementation cycles creating cash timing risk, or (b) ASC 606 deferral of certain revenue streams. If implementation delays persist or worsen, cash conversion cycles will extend, creating working capital pressure on a capital-constrained balance sheet ($48M net debt).",
+        "mitigation": "Request detailed revenue bridge and implementation timeline analysis; identify which customers are driving the $2.1M gap and expected recognition timing. Model cash collection vs. GAAP revenue for 2026 with conservative assumptions (30–45 day lag). Covenant package should include cash sweep or DSO caps (target <45 days). If DSO >60 days, require weekly cash forecasting."
+      }
+    ],
+    "valuation": {
+      "arr_multiple_implied": 6.1,
+      "comp_range_arr_multiple": "6.0–8.5x (vertical SaaS, post-profitability or near-term path)",
+      "ev_usd_m_implied": 110.0,
+      "commentary": "Deal EV of ~$110M implies 6.1x trailing ARR ($18.2M), at the low end of vertical SaaS comps (Procore, Datadog, Okta traded 6–9x ARR at similar growth/profitability stage). Discount from high-end comps (8–9x) likely reflects: (1) pre-profitability (-$1.2M LTM EBITDA), (2) small customer base (142 logos), (3) unvalidated AI differentiation, and (4) gross churn (6.3%) vs. best-in-class peers (3–4%). If forward profitability case ($1.6M EBITDA, 4x leverage) is achieved, multiple re-rating to 7–8x ARR is plausible; however, downside risk to 5x if profitability roadmap slips or customer churn accelerates. Valuation is fair relative to risk profile given pre-profitability status, but offers limited margin of safety at 6.1x multiple."
+    },
+    "ai_differentiation": {
+      "verdict": "mixed",
+      "evidence_for": [
+        "Management claims fine-tuned LLM trained on proprietary lease data (not off-shelf ChatGPT); implies custom model capability.",
+        "40% of new ACV attributed to AI/automation features suggests material customer willingness-to-pay for AI functionality.",
+        "CIM positioning as 'AI-native' and lease abstraction engine as primary retention driver; multiple customer references likely exist.",
+        "Vertical SaaS opportunity: lease extraction remains a high-touch, manual process at most real estate operators; AI abstraction, if accurate, is genuinely valuable."
+      ],
+      "evidence_against": [
+        "No independent accuracy benchmarks provided to date; banker promised follow-up one-pager but none received (suggests either weak results or incomplete testing).",
+        "Management did not detail proprietary training data volume or refresh cadence; unclear whether 'proprietary' is material or cosmetic.",
+        "Customer complexity churn (15-property operator departure) cited as reason; raises question whether AI features may overcomplicate UX for smaller-use-case customers.",
+        "Vertical SaaS market has seen numerous 'AI-native' claims collapse on accuracy and integration friction; due diligence gap on independent validation is material risk.",
+        "No reference to patents, published research, or third-party benchmarking; competitive moat unclear."
+      ],
+      "summary": "AI differentiation is plausible but unproven. Core thesis (fine-tuned LLM for lease abstraction) is sound and addresses a real workflow pain; however, lack of independent accuracy validation, patent portfolio, and one known churn event citing complexity suggests the moat is still nascent. Recommend treating AI as a 'nice-to-have' for valuation purposes rather than a primary driver; do not award premium multiple on AI positioning alone. Before close, require third-party accuracy audit and customer win/loss analysis focused on AI adoption correlation."
+    },
+    "data_gaps": [
+      "Customer concentration and retention by cohort: Request top 10 customer list, ARR by customer, and NRR by vintage cohort (monthly, quarterly) to validate sustainability of 118% NRR and assess concentration risk.",
+      "Detailed P&L model and profitability roadmap: Provide monthly P&L projections through Q4 2026 with headcount, spend plan, and departmental cost drivers to validate Q3 2026 breakeven assumption.",
+      "AI accuracy benchmarking and competitive positioning: Require independent validation of lease abstraction accuracy (precision/recall) vs. manual extraction and named competitors (e.g., DocuBank, property tech incumbents); provide test dataset and results.",
+      "Customer win/loss analysis and AI feature adoption: Provide detailed win/loss report for FY 2025 and early 2026; segment by AI adoption, use case, and reason for loss (15-property operator departure cited; unclear if isolated or trend).",
+      "Revenue bridge and cash conversion analysis: Detail the $2.1M gap between GAAP revenue ($16.1M) and ARR ($18.2M); identify implementation timelines and expected recognition schedule for Q1–Q2 2026.",
+      "Leverage covenant path and forward EBITDA case sensitivity: Provide detailed sensitivity analysis on forward EBITDA assumptions (revenue growth, gross margin, OpEx reduction) and quarterly covenant targets to de-risk 4x forward leverage claim.",
+      "Patent and IP portfolio: Confirm whether any patents exist on lease abstraction model or training methodology; assess freedom-to-operate risks and defensibility."
+    ]
+  }
+}

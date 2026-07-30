@@ -1,0 +1,62 @@
+{
+  "company": "Project Redwood",
+  "generated_at": "2026-01-01T00:00:00Z",
+  "assumptions": [
+    "Mock run"
+  ],
+  "sections": {
+    "business_model": {
+      "summary": "Mock business.",
+      "growth_drivers": [
+        "SaaS"
+      ],
+      "one_off_flags": []
+    },
+    "leverage": {
+      "current_net_debt_usd_m": null,
+      "pro_forma_net_debt_usd_m": 48.0,
+      "ltm_ebitda_usd_m": -1.7,
+      "forward_ebitda_usd_m": 1.6,
+      "net_leverage_ltm": "N/M",
+      "net_leverage_forward": "~30x",
+      "commentary": "Mock"
+    },
+    "arr_nrr_analysis": {
+      "arr_usd_m": 18.0,
+      "nrr_pct": 118.0,
+      "gross_logo_churn_pct": 6.3,
+      "red_flags": [],
+      "data_inconsistencies": []
+    },
+    "risks": [
+      {
+        "risk": "Mock risk 1",
+        "detail": "Detail",
+        "mitigation": "Mitigation"
+      },
+      {
+        "risk": "Mock risk 2",
+        "detail": "Detail",
+        "mitigation": "Mitigation"
+      },
+      {
+        "risk": "Mock risk 3",
+        "detail": "Detail",
+        "mitigation": "Mitigation"
+      }
+    ],
+    "valuation": {
+      "arr_multiple_implied": 6.1,
+      "comp_range_arr_multiple": "6-9x",
+      "ev_usd_m_implied": 110.0,
+      "commentary": "Mock"
+    },
+    "ai_differentiation": {
+      "verdict": "mixed",
+      "evidence_for": [],
+      "evidence_against": [],
+      "summary": "Mock"
+    },
+    "data_gaps": []
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "agent": "AGENT_AUQUAN",
+  "company_name": "Project Redwood",
+  "model": "claude-haiku-4-5-20251001",
+  "prompt_bundle_id": "memo-agent-prompts",
+  "prompt_bundle_version": "1.0.0",
+  "prompt_versions": {
+    "extract_document": "v1",
+    "analyze": "v1",
+    "repair_json": "v1"
+  },
+  "stage_timings_ms": {
+    "ClarifyStage": 0.09,
+    "IngestionStage": 0.21,
+    "ExtractionStage": 20826.55,
+    "ConsistencyStage": 0.28,
+    "AnalysisStage": 88839.62
+  },
+  "llm_calls": null,
+  "llm_usage": null,
+  "truncated": false,
+  "files_ingested": [
+    "banker_call.txt",
+    "cim_excerpt.txt",
+    "financials.txt"
+  ],
+  "logs": [
+    "agent=AGENT_AUQUAN",
+    "company=Project Redwood",
+    "docs_dir=/Users/uddesh/Codes/project-redwood-case/docs",
+    "model=claude-haiku-4-5-20251001",
+    "prompt_bundle=memo-agent-prompts@1.0.0",
+    "clarify: discovered 3 file(s): banker_call.txt, cim_excerpt.txt, financials.txt",
+    "ClarifyStage completed in 0ms",
+    "ingestion: loaded 3 document(s)",
+    "IngestionStage completed in 0ms",
+    "extraction: LLM call for banker_call.txt",
+    "extraction: LLM call for cim_excerpt.txt",
+    "extraction: LLM call for financials.txt",
+    "extraction: merged 22 metric(s), 18 claim(s)",
+    "ExtractionStage completed in 20827ms",
+    "consistency: 9 issue(s) flagged",
+    "ConsistencyStage completed in 0ms",
+    "analysis: memo JSON validated",
+    "AnalysisStage completed in 88840ms"
+  ]
+}

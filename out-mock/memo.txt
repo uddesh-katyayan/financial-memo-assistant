@@ -1,0 +1,52 @@
+IC CREDIT MEMO — Project Redwood
+Generated: 2026-01-01T00:00:00Z
+Agent: AGENT_AUQUAN
+
+ASSUMPTIONS
+  • Mock run
+
+BUSINESS MODEL
+  Mock business.
+  Growth drivers:
+    - SaaS
+  One-off flags:
+
+LEVERAGE
+  Pro-forma net debt (USDm): 48.0
+  LTM EBITDA (USDm): -1.7
+  Forward EBITDA (USDm): 1.6
+  Net leverage (LTM): N/M
+  Net leverage (forward): ~30x
+  Mock
+
+ARR / NRR
+  ARR (USDm): 18.0
+  NRR (%): 118.0
+  Gross logo churn (%): 6.3
+  Red flags:
+  Data inconsistencies:
+
+RISKS
+  1. Mock risk 1
+     Detail
+     Mitigation: Mitigation
+  2. Mock risk 2
+     Detail
+     Mitigation: Mitigation
+  3. Mock risk 3
+     Detail
+     Mitigation: Mitigation
+
+VALUATION
+  Implied ARR multiple: 6.1
+  Comp range: 6-9x
+  Implied EV (USDm): 110.0
+  Mock
+
+AI DIFFERENTIATION
+  Verdict: mixed
+  Mock
+  Evidence for:
+  Evidence against:
+
+DATA GAPS
