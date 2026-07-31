@@ -1,8 +1,8 @@
 Ridgeline Softworks — Financial Summary (FY2025)
 
 Revenue and retention:
-- ARR: $56,000,000 (year-end 2025)
-- NRR: 218% (trailing twelve months)
+- ARR: $42,000,000 (year-end 2025)
+- NRR: 118% (trailing twelve months)
 - Gross logo churn: 7.5%
 
 Profitability and capital structure:

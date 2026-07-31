@@ -1,0 +1,102 @@
+{
+  "company": "Ridgeline Softworks",
+  "generated_at": "2025-07-14T09:00:00Z",
+  "assumptions": [
+    "ARR base case is $56M from financials_summary.txt; CIM figure of $40,002M is a data entry error.",
+    "NRR base case is 121.8% (financials_summary.txt 218% treated as decimal error; best estimate).",
+    "Gross margin is 82%; CIM figure of 182% is a formatting error.",
+    "Top customer concentration is ~12% of ARR per financials_summary.txt; CIM figure of 1222% is erroneous.",
+    "Forward net leverage computed as 3.57x ($35.7M / $10.0M); management's stated 4.2x is unreconciled — flagged."
+  ],
+  "sections": {
+    "business_model": {
+      "summary": "Vertical workflow SaaS for mid-market manufacturers covering procurement approvals, inventory reconciliation, and supplier onboarding. Cloud-hosted; 6–10 week implementation. 240 enterprise accounts; expanded via LedgerBridge tuck-in (Q3 2025).",
+      "growth_drivers": [
+        "Upsell / seat expansion driving strong net retention",
+        "LedgerBridge acquisition adds AP automation module",
+        "Underpenetrated mid-market manufacturing vertical",
+        "~17.6% YoY EBITDA growth (LTM $8.5M → fwd $10.0M)"
+      ],
+      "one_off_flags": [
+        "LedgerBridge acquisition may inflate near-term ARR and EBITDA",
+        "Integration costs not yet quantified in forward EBITDA",
+        "Single-year cohort expansion could distort 121.8% NRR"
+      ]
+    },
+    "leverage": {
+      "current_net_debt_usd_m": null,
+      "pro_forma_net_debt_usd_m": 35.7,
+      "ltm_ebitda_usd_m": 8.5,
+      "forward_ebitda_usd_m": 10.0,
+      "net_leverage_ltm": "4.2x",
+      "net_leverage_forward": "3.57x (calc) vs. 4.2x (mgmt stated)",
+      "commentary": "Pro-forma net debt of $35.7M on LTM EBITDA of $8.5M implies ~4.2x LTM leverage. Forward EBITDA of $10.0M yields 3.57x calculated, vs. management's stated 4.2x — discrepancy of ~0.63x is unexplained and must be clarified before IC. Pre-deal current net debt not disclosed."
+    },
+    "arr_nrr_analysis": {
+      "arr_usd_m": 56.0,
+      "nrr_pct": 121.8,
+      "gross_logo_churn_pct": 7.5,
+      "red_flags": [
+        "NRR of 121.8% (est.) relies on correcting a likely decimal error — unverified.",
+        "7.5% gross logo churn is elevated; retention concentrated in expanding accounts.",
+        "Top customer ~12% of ARR; single-customer exit would be material.",
+        "LedgerBridge acquisition may have boosted ARR inorganically in the measurement period."
+      ],
+      "data_inconsistencies": [
+        "CIM ARR = $40,002M vs. financials ARR = $56M; CIM figure almost certainly a data entry error — base case $56M.",
+        "CIM NRR = 1218% vs. financials NRR = 218%; both likely decimal errors; best estimate 121.8%.",
+        "CIM gross margin = 182% (impossible); financials = 82% — financials figure adopted.",
+        "Forward net leverage: management states 4.2x; $35.7M / $10.0M = 3.57x — source of 0.63x gap unknown."
+      ]
+    },
+    "risks": [
+      {
+        "risk": "Data integrity across CIM documents",
+        "detail": "Multiple CIM metrics have formatting errors (ARR, NRR, gross margin, customer concentration), raising diligence reliability concerns.",
+        "mitigation": "Require clean audited financials and CFO sign-off on each KPI before credit approval."
+      },
+      {
+        "risk": "Leverage discrepancy and forward EBITDA execution",
+        "detail": "Unreconciled 0.63x leverage gap and management-case EBITDA growth require validation; covenant headroom unclear.",
+        "mitigation": "Obtain detailed debt schedule and bridge from LTM to forward EBITDA; stress-test at flat growth."
+      },
+      {
+        "risk": "NRR sustainability and logo churn",
+        "detail": "121.8% NRR masks 7.5% gross logo churn; expansion may be concentrated in a few accounts or driven by acquisition.",
+        "mitigation": "Review cohort-level expansion data and confirm organic vs. LedgerBridge-driven NRR contribution."
+      },
+      {
+        "risk": "Customer concentration and SMB end-market cyclicality",
+        "detail": "Top customer ~12% ARR; mid-market manufacturers vulnerable to capex cuts in a downturn.",
+        "mitigation": "Seek top-10 customer contract terms, renewal dates, and multi-year commitments as condition of close."
+      }
+    ],
+    "valuation": {
+      "arr_multiple_implied": null,
+      "comp_range_arr_multiple": "4x–8x ARR (vertical SaaS, mid-market, $50–100M ARR comps)",
+      "ev_usd_m_implied": null,
+      "commentary": "At $56M ARR and 4x–8x comp range, implied EV is $224M–$448M. Pro-forma net debt of $35.7M implies equity value of ~$188M–$412M; actual deal EV not provided in corpus."
+    },
+    "ai_differentiation": {
+      "verdict": "marketing",
+      "evidence_for": [
+        "ML-assisted document classification included as optional product feature.",
+        "Marketing materials may reference 'AI-native' positioning."
+      ],
+      "evidence_against": [
+        "Product overview explicitly states rules-based automation, not AI-native platform.",
+        "Core differentiation is vertical depth in manufacturing workflows, not AI.",
+        "No proprietary models, training data moats, or AI R&D spend referenced."
+      ],
+      "summary": "AI positioning is primarily marketing. The product uses optional ML for document classification but is built on rules-based automation; differentiation is vertical workflow depth, not AI architecture."
+    },
+    "data_gaps": [
+      "Pre-deal current net debt balance not disclosed.",
+      "Cohort-level ARR expansion data (organic vs. LedgerBridge).",
+      "Top-10 customer contract lengths and renewal schedule.",
+      "LedgerBridge integration cost and revenue contribution breakdown.",
+      "Reconciliation of management's 4.2x forward leverage to $35.7M / $10.0M = 3.57x.",
+      "Audited or reviewed financials to validate corrected CIM metrics."
+    ]
+  }
+}

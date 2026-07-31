@@ -1,0 +1,157 @@
+{
+  "generated_at": "2026-07-31T13:46:07Z",
+  "prompt_bundle_version": "1.1.0",
+  "judge_bundle_version": "1.0.0",
+  "judges_calibrated": true,
+  "cases": [
+    {
+      "case": "conflict_arr_mismatch",
+      "company": "Harbor Stack Systems",
+      "passed": true,
+      "failures": [],
+      "correctness": {
+        "fields": [
+          {
+            "field": "company",
+            "expected": "Harbor Stack Systems",
+            "actual": "Harbor Stack Systems",
+            "passed": true,
+            "detail": "exact match"
+          },
+          {
+            "field": "sections.arr_nrr_analysis.nrr_pct",
+            "expected": 118.0,
+            "actual": 118.0,
+            "passed": true,
+            "detail": "within 2% tolerance"
+          },
+          {
+            "field": "sections.leverage.pro_forma_net_debt_usd_m",
+            "expected": 35.7,
+            "actual": 35.7,
+            "passed": true,
+            "detail": "within 2% tolerance"
+          },
+          {
+            "field": "sections.leverage.forward_ebitda_usd_m",
+            "expected": 10.0,
+            "actual": 10.0,
+            "passed": true,
+            "detail": "within 2% tolerance"
+          },
+          {
+            "field": "gross_margin_pct",
+            "expected": 82.0,
+            "actual": "(text search)",
+            "passed": true,
+            "detail": "matched in memo text"
+          },
+          {
+            "field": "customer_count",
+            "expected": 240,
+            "actual": "(text search)",
+            "passed": true,
+            "detail": "matched in memo text"
+          },
+          {
+            "field": "top_customer_concentration_pct",
+            "expected": 12.0,
+            "actual": "(text search)",
+            "passed": true,
+            "detail": "matched in memo text"
+          },
+          {
+            "field": "sections.leverage.net_leverage_forward",
+            "expected": "4.2",
+            "actual": "3.57x",
+            "passed": false,
+            "detail": "contains match"
+          }
+        ],
+        "rate": 0.875,
+        "passed": true
+      },
+      "completeness": {
+        "items": [
+          {
+            "name": "schema:company",
+            "passed": true,
+            "detail": "present"
+          },
+          {
+            "name": "schema:sections.business_model.summary",
+            "passed": true,
+            "detail": "present"
+          },
+          {
+            "name": "schema:sections.leverage.commentary",
+            "passed": true,
+            "detail": "present"
+          },
+          {
+            "name": "schema:sections.arr_nrr_analysis",
+            "passed": true,
+            "detail": "present"
+          },
+          {
+            "name": "schema:sections.valuation.commentary",
+            "passed": true,
+            "detail": "present"
+          },
+          {
+            "name": "schema:sections.ai_differentiation.verdict",
+            "passed": true,
+            "detail": "present"
+          },
+          {
+            "name": "schema:sections.ai_differentiation.summary",
+            "passed": true,
+            "detail": "present"
+          },
+          {
+            "name": "schema:sections.risks",
+            "passed": true,
+            "detail": "present"
+          }
+        ],
+        "rate": 1.0,
+        "passed": true,
+        "threshold": 0.85
+      },
+      "token_usage": {
+        "input_tokens": 8988,
+        "output_tokens": 5117,
+        "total_tokens": 14105,
+        "llm_calls": 5,
+        "stage_timings_ms": {
+          "ClarifyStage": 0.11,
+          "IngestionStage": 0.24,
+          "ExtractionStage": 45028.77,
+          "ConsistencyStage": 0.29,
+          "AnalysisStage": 35031.12
+        },
+        "min_tokens": 0,
+        "max_tokens": 200000,
+        "passed": true,
+        "detail": "total_tokens=14105 within (0, 200000]"
+      },
+      "groundedness": {
+        "claims": [
+          {
+            "claim": "Gross logo churn of 7.5% sourced solely from financials_summary.txt; no corroborating document available.",
+            "source_file": "financials_summary.txt",
+            "score": "supported",
+            "rationale": "The claim that gross logo churn is 7.5% is directly stated in financials_summary.txt, and the claim that this figure is sourced solely from that file with no corroborating document is a meta-observation about sourcing rather than a factual assertion contradicted by the document."
+          }
+        ],
+        "groundedness_rate": 1.0,
+        "fabrication_rate": 0.0,
+        "calibrated": true
+      },
+      "out_dir": "/Users/uddesh/Codes/project-redwood-case/evals-2/reports/20260731T134443Z/conflict_arr_mismatch",
+      "elapsed_ms": 80070
+    }
+  ],
+  "passed": true,
+  "failures": []
+}

@@ -1,0 +1,84 @@
+IC CREDIT MEMO — Ridgeline Softworks
+Generated: 2025-07-14T00:00:00Z
+Agent: AGENT_AUQUAN
+
+ASSUMPTIONS
+  • ARR of $42.0M treated as pro forma including LedgerBridge contribution.
+  • Forward net leverage of 4.2x taken from management disclosure; math on stated figures yields 3.57x — additional adjustments assumed.
+  • LTM net debt assumed equal to pro-forma net debt ($35.7M) absent a pre-deal figure.
+  • GAAP revenue assumed to approximate ARR; no material non-recurring services revenue assumed.
+  • Management forward EBITDA of $10.0M used as base case without haircut pending diligence.
+
+BUSINESS MODEL
+  Vertical SaaS for mid-market manufacturers automating procurement approvals, inventory reconciliation, and supplier onboarding. Cloud-hosted, 6–10 week implementation, 82% gross margin. LedgerBridge tuck-in (Q3 2025) added AP automation modules.
+  Growth drivers:
+    - Upsell/expansion driving 118% NRR within 240-customer base
+    - LedgerBridge AP automation module cross-sell opportunity
+    - Healthcare manufacturing sub-vertical penetration (~35% of ARR)
+    - Short implementation cycle enabling efficient new-logo motion
+  One-off flags:
+    - LedgerBridge acquisition may inflate ARR with non-recurring services revenue
+    - ARR pro-forma status unconfirmed — organic vs. acquired split unknown
+    - Any implementation/services revenue blended into ARR figure
+
+LEVERAGE
+  Pro-forma net debt (USDm): 35.7
+  LTM EBITDA (USDm): 8.5
+  Forward EBITDA (USDm): 10.0
+  Net leverage (LTM): 4.2x
+  Net leverage (forward): 4.2x (mgmt stated; calculated 3.57x on disclosed figures)
+  Pro-forma net debt of $35.7M against LTM EBITDA of $8.5M implies ~4.2x LTM leverage. Management quotes 4.2x forward leverage, but $35.7M / $10.0M = 3.57x — undisclosed adjustments likely. EBITDA growth to $10M is management-case only; independent sensitization required.
+
+ARR / NRR
+  ARR (USDm): 42.0
+  NRR (%): 118.0
+  Gross logo churn (%): 7.5
+  Red flags:
+    - 35% ARR concentration in healthcare manufacturing — regulatory or sector shock risk
+    - Top customer = 12% of ARR; meaningful single-account dependency
+    - LedgerBridge ARR contribution not isolated — organic NRR may be overstated
+    - Gross logo churn 7.5% acceptable but cohort vintage data absent
+  Data inconsistencies:
+    - Forward leverage stated 4.2x but $35.7M / $10.0M = 3.57x; undisclosed debt adjustments suspected — flagged once here.
+    - ARR $42.0M confirmed across CIM and financials; unclear if pro forma for LedgerBridge or organic only.
+    - GAAP revenue not broken out; LedgerBridge may have introduced non-recurring/services revenue.
+    - CIM lacks LTM EBITDA, total debt detail; financials_summary is sole source for leverage metrics.
+
+RISKS
+  1. Leverage & EBITDA execution risk
+     4.2x stated forward leverage relies entirely on management's $10M EBITDA case; any miss tightens headroom materially.
+     Mitigation: Stress-test to $8.5M EBITDA floor; require covenant cushion of ≥20% and cash sweep mechanism.
+  2. Vertical & customer concentration
+     Healthcare manufacturing ~35% of ARR; top logo 12% of ARR — dual concentration amplifies downside.
+     Mitigation: Confirm top-10 logo contract lengths and renewal dates; require revenue diversification milestones post-close.
+  3. LedgerBridge integration & ARR quality
+     Tuck-in closed Q3 2025; ARR organic/acquired split unknown and services revenue may be blended in.
+     Mitigation: Obtain carve-out ARR schedule and confirm recurring vs. one-time revenue split pre-IC approval.
+  4. Key-person / founder-CTO dependency
+     Product roadmap and engineering are founder-led; CTO departure would impair AI/ML and core platform development.
+     Mitigation: Require CTO retention package, vesting tie-in, and documented succession/knowledge-transfer plan at close.
+
+VALUATION
+  Implied ARR multiple: None
+  Comp range: 5x–9x ARR (vertical SaaS, mid-market, 80%+ GM comps)
+  Implied EV (USDm): None
+  No EV disclosed; at comp-range midpoint (~7x), $42M ARR implies ~$294M EV. At 4.2x forward leverage on $10M EBITDA, equity cushion is thin — EV must be confirmed before IC.
+
+AI DIFFERENTIATION
+  Verdict: marketing
+  AI is a lightweight, optional layer on a rules-based automation core. True moat is manufacturing vertical depth; 'AI-native' framing is not used internally and not supported by product architecture.
+  Evidence for:
+    - ML-assisted document classification deployed as optional product feature
+    - Rules-based automation reduces manual procurement touchpoints
+  Evidence against:
+    - Management explicitly does not position platform as AI-native
+    - Differentiation is vertical workflow depth, not AI capability
+    - AI features are optional add-ons, not core to the value proposition
+
+DATA GAPS
+  • EV and transaction purchase price not disclosed
+  • Organic vs. LedgerBridge ARR split
+  • Customer cohort / vintage retention schedules
+  • GAAP revenue vs. ARR reconciliation
+  • Total debt schedule and revolver availability
+  • CTO retention terms and contract status

@@ -1,0 +1,19 @@
+# AGENT_AUQUAN pipeline log — 2026-07-31T14:10:59Z
+agent=AGENT_AUQUAN
+company=Ridgeline Softworks
+docs_dir=/Users/uddesh/Codes/project-redwood-case/evals-2/cases/baseline_coherent/docs
+model=claude-sonnet-4-6
+prompt_bundle=memo-agent-prompts@1.1.0
+clarify: discovered 3 file(s): cim_excerpt.txt, financials_summary.txt, product_overview.txt
+ClarifyStage completed in 0ms
+ingestion: loaded 3 document(s)
+IngestionStage completed in 0ms
+extraction: LLM call for cim_excerpt.txt
+extraction: LLM call for financials_summary.txt
+extraction: LLM call for product_overview.txt
+extraction: merged 11 metric(s), 19 claim(s)
+ExtractionStage completed in 32532ms
+consistency: 5 issue(s) flagged
+ConsistencyStage completed in 0ms
+analysis: memo JSON validated
+AnalysisStage completed in 34716ms

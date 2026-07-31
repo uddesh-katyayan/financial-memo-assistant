@@ -1,0 +1,84 @@
+IC CREDIT MEMO — Harbor Stack Systems
+Generated: 2025-07-15T08:00:00Z
+Agent: AGENT_AUQUAN
+
+ASSUMPTIONS
+  • Base-case ARR of $42M used (CIM + banker consensus); $39M financials_summary figure treated as year-end point-in-time vs. current.
+  • 4.2x stated net leverage accepted as mgmt figure; mathematically implied 3.57x (net debt $35.7M / fwd EBITDA $10M) flagged as inconsistency — not re-reconciled elsewhere.
+  • No current (pre-deal) net debt provided; pro-forma net debt of $35.7M used as primary leverage basis.
+  • GAAP revenue assumed to approximate ARR given SaaS model; LedgerBridge stub-period revenue impact treated as immaterial for base case.
+  • No EV disclosed; implied EV estimated from comp-range midpoint applied to $42M ARR for valuation sanity check only.
+
+BUSINESS MODEL
+  Vertical SaaS for mid-market manufacturers covering procurement approvals, inventory reconciliation, and supplier onboarding. Revenue is subscription ARR at 82% gross margin. LedgerBridge (Q3 2025 tuck-in) added AP automation modules; integration still in progress.
+  Growth drivers:
+    - NRR of 118% — strong upsell/seat expansion within installed base
+    - LedgerBridge acquisition adds AP automation cross-sell surface
+    - Underpenetrated mid-market manufacturing vertical with vertical-depth moat
+    - 6–10 week implementation lowers friction for new logos
+  One-off flags:
+    - LedgerBridge ARR contribution inflates reported ARR vs. organic run-rate
+    - Combined product roadmap not finalized — integration execution risk
+    - GAAP revenue may differ from ARR due to mid-year acquisition stub period
+
+LEVERAGE
+  Pro-forma net debt (USDm): 35.7
+  LTM EBITDA (USDm): 8.5
+  Forward EBITDA (USDm): 10.0
+  Net leverage (LTM): 4.2x (stated; math implies 3.57x on net debt — see data_inconsistencies)
+  Net leverage (forward): 3.57x implied (net debt $35.7M / fwd EBITDA $10M); mgmt states 4.2x — likely total debt numerator or alt. EBITDA def.
+  Pro-forma net debt of $35.7M against forward EBITDA of $10M implies 3.57x on a net-debt basis; stated 4.2x suggests gross debt used or a tighter EBITDA definition. LTM EBITDA of $8.5M yields ~4.2x LTM gross-debt leverage. Clarification on debt quantum and EBITDA add-backs required before credit approval.
+
+ARR / NRR
+  ARR (USDm): 42.0
+  NRR (%): 118.0
+  Gross logo churn (%): 7.5
+  Red flags:
+    - ARR conflict: CIM/banker show $42M; financials_summary shows $39M year-end — $3M gap unexplained
+    - Top logo = 12% of ARR; moderate single-customer concentration
+    - LedgerBridge ARR not separately disclosed — organic vs. inorganic split unknown
+    - Gross logo churn 7.5% adequate but cohort-level retention data not provided
+  Data inconsistencies:
+    - ARR: $42M (CIM, banker) vs. $39M (financials_summary year-end 2025) — likely timing or LedgerBridge inclusion; base case uses $42M.
+    - Net leverage 4.2x stated vs. 3.57x mathematically implied (net debt $35.7M / fwd EBITDA $10M) — numerator or EBITDA def. mismatch.
+    - GAAP revenue not separately disclosed; ARR used as proxy but LedgerBridge stub period may cause divergence.
+    - Gross logo churn disclosed only in financials_summary; not corroborated by CIM or banker notes.
+
+RISKS
+  1. ARR gap / acquisition inflation
+     $3M ARR discrepancy across docs; LedgerBridge contribution not isolated, inflating organic growth optics.
+     Mitigation: Require management to provide organic vs. acquired ARR bridge and audited year-end ARR schedule.
+  2. Leverage math inconsistency / debt quantum
+     4.2x stated leverage cannot be reconciled to net debt / forward EBITDA; total debt and add-back schedule not provided.
+     Mitigation: Obtain full debt schedule, cash balance, and EBITDA bridge with add-backs prior to credit committee.
+  3. Healthcare vertical concentration
+     ~35% of ARR tied to healthcare distributors; regulatory or budget shifts could impair a material revenue segment.
+     Mitigation: Multi-year signed contracts with top accounts; confirm renewal cliff dates and auto-renewal provisions.
+  4. LedgerBridge integration execution
+     Combined product roadmap unfinalized; integration PMO in place but engineering and go-to-market risk remain.
+     Mitigation: Track integration milestones via lender reporting covenants; retention packages for LedgerBridge engineering leads already in place.
+
+VALUATION
+  Implied ARR multiple: None
+  Comp range: 4x–7x ARR (profitable vertical SaaS comps, sub-$100M ARR)
+  Implied EV (USDm): None
+  No EV disclosed in deal materials; at comp midpoint (~5.5x ARR) implied EV is ~$231M on $42M ARR. Leverage of ~3.6–4.2x on $10M forward EBITDA is at the high end but within range for profitable vertical SaaS.
+
+AI DIFFERENTIATION
+  Verdict: marketing
+  AI capability is an optional ML add-on atop a rules-based core; management itself does not claim AI-native status. Any AI-native marketing in the CIM overstates the current product architecture.
+  Evidence for:
+    - ML-assisted document classification present as an optional feature
+    - Workflow automation framing loosely aligns with AI-native market positioning
+  Evidence against:
+    - Product overview explicitly states rules-based automation as core engine
+    - Management does not self-position as AI-native platform per product_overview.txt
+    - Differentiation cited as vertical depth in manufacturing workflows, not AI
+
+DATA GAPS
+  • Organic vs. LedgerBridge ARR split / acquisition ARR bridge
+  • Full debt schedule and cash balance (gross vs. net debt)
+  • EBITDA add-back schedule supporting mgmt forward case
+  • Customer cohort retention data (logo and dollar by vintage)
+  • GAAP revenue reconciliation to ARR
+  • EV / transaction enterprise value not disclosed

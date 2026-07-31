@@ -1,0 +1,102 @@
+{
+  "company": "Harbor Stack Systems",
+  "generated_at": "2025-07-15T09:00:00Z",
+  "assumptions": [
+    "Base-case ARR is $42M (CIM/banker consensus); $39M financials_summary figure treated as year-end 2025 snapshot, likely pre-close ARR.",
+    "Forward net leverage taken as 3.57x ($35.7M / $10.0M); banker's 4.2x figure assumed to include undisclosed adjustments.",
+    "Gross logo churn of 7.5% sourced solely from financials_summary.txt; no corroborating document available.",
+    "GAAP revenue assumed to be substantially ARR-equivalent; non-recurring revenue assumed immaterial absent disclosure.",
+    "EV implied at ~$252M based on $42M ARR at 6.0x midpoint comp multiple (best estimate; no transaction EV disclosed)."
+  ],
+  "sections": {
+    "business_model": {
+      "summary": "Vertical SaaS for mid-market manufacturers automating procurement approvals, inventory reconciliation, and supplier onboarding. Revenue is subscription-based (ARR $42M, 82% gross margin). LedgerBridge tuck-in (Q3 2025) added AP automation module.",
+      "growth_drivers": [
+        "Net expansion within existing 240-customer base (NRR 118%)",
+        "LedgerBridge AP automation expanding platform TAM",
+        "New logo growth in manufacturing vertical",
+        "Upsell of additional workflow modules to existing accounts"
+      ],
+      "one_off_flags": [
+        "LedgerBridge acquisition ARR may inflate organic growth rate",
+        "Healthcare vertical (35% ARR) growth partly contract-locked, not market-driven",
+        "ARR step-up from $39M (YE2025) to $42M may include acquired ARR"
+      ]
+    },
+    "leverage": {
+      "current_net_debt_usd_m": null,
+      "pro_forma_net_debt_usd_m": 35.7,
+      "ltm_ebitda_usd_m": 8.5,
+      "forward_ebitda_usd_m": 10.0,
+      "net_leverage_ltm": "4.2x",
+      "net_leverage_forward": "3.57x",
+      "commentary": "Pro-forma net debt of $35.7M vs. LTM EBITDA of $8.5M = 4.2x LTM; vs. forward EBITDA of $10.0M = 3.57x (see data_inconsistencies for banker's conflicting 4.2x forward claim). Transaction is a growth recapitalization via unitranche. Deleveraging path depends on management EBITDA case holding."
+    },
+    "arr_nrr_analysis": {
+      "arr_usd_m": 42.0,
+      "nrr_pct": 118.0,
+      "gross_logo_churn_pct": 7.5,
+      "red_flags": [
+        "ARR discrepancy ($39M vs $42M) raises organic vs. acquired ARR question",
+        "Gross logo churn 7.5% not confirmed outside financials_summary; no cohort detail provided",
+        "Healthcare concentration (35% ARR) creates vertical churn cliff if sector softens",
+        "No GAAP revenue disclosure; non-recurring revenue mix unknown"
+      ],
+      "data_inconsistencies": [
+        "ARR: $42M (CIM, banker) vs $39M (financials_summary YE2025) — likely timing/acquisition gap; $42M used as base case.",
+        "Forward net leverage: banker states 4.2x, but $35.7M / $10.0M = 3.57x; possible undisclosed debt or add-backs — needs IC clarification.",
+        "Gross logo churn (7.5%) stated only in financials_summary; absent from CIM and banker notes.",
+        "Forward EBITDA $10M consistent across banker and financials_summary; no conflict, but LTM EBITDA only in financials_summary."
+      ]
+    },
+    "risks": [
+      {
+        "risk": "ARR / organic growth opacity post-acquisition",
+        "detail": "LedgerBridge acquisition inflates ARR to $42M; organic growth rate and standalone NRR pre-acquisition are undisclosed.",
+        "mitigation": "Request pre-acquisition ARR bridge and LedgerBridge standalone ARR schedule before IC approval."
+      },
+      {
+        "risk": "Healthcare vertical concentration",
+        "detail": "35% of ARR tied to healthcare distributors; regulatory or budget shifts could trigger simultaneous churn across segment.",
+        "mitigation": "Top accounts on multi-year contracts; confirm renewal schedule and concentration within sub-segment."
+      },
+      {
+        "risk": "Leverage math inconsistency / undisclosed debt",
+        "detail": "Banker's 4.2x forward leverage implies ~$42M net debt vs. stated $35.7M; gap of ~$6.3M unexplained.",
+        "mitigation": "Require full debt schedule and sources-and-uses table pre-close; reconcile with unitranche facility terms."
+      },
+      {
+        "risk": "Key-person dependency on CTO/co-founder",
+        "detail": "Core workflow engine built by CTO/co-founder; departure would risk product roadmap continuity.",
+        "mitigation": "Succession plan documented; VP Engineering hired 2025 — confirm equity retention package at close."
+      }
+    ],
+    "valuation": {
+      "arr_multiple_implied": 6.0,
+      "comp_range_arr_multiple": "5x–8x",
+      "ev_usd_m_implied": 252.0,
+      "commentary": "Vertical SaaS comps trade 5x–8x ARR; at $42M ARR, midpoint 6x implies ~$252M EV (best estimate — no transaction EV disclosed). 118% NRR and 82% gross margin support upper-half of range; leverage at 3.6–4.2x and acquisition integration risk temper it."
+    },
+    "ai_differentiation": {
+      "verdict": "marketing",
+      "evidence_for": [
+        "ML-assisted document classification used optionally within workflows",
+        "AI framing likely present in CIM/go-to-market positioning"
+      ],
+      "evidence_against": [
+        "Product overview explicitly states rules-based automation, not AI-native",
+        "Management does not internally position company as AI-native platform",
+        "Differentiation cited as vertical depth in manufacturing, not AI capability"
+      ],
+      "summary": "Harbor Stack uses optional ML for document classification atop a rules-based core; management itself does not claim AI-native positioning. Any AI language in CIM is marketing veneer, not a defensible moat."
+    },
+    "data_gaps": [
+      "Transaction EV and full sources-and-uses not disclosed",
+      "Pre-LedgerBridge organic ARR bridge absent",
+      "Full debt schedule / unitranche facility terms not provided",
+      "GAAP revenue and non-recurring revenue breakdown missing",
+      "Cohort-level retention data not provided",
+      "Customer-level ARR distribution beyond top-1 (12%) unknown"
+    ]
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "generated_at": "2026-07-31T13:57:06Z",
+  "prompt_bundle_version": "1.1.0",
+  "judge_bundle_version": "1.0.0",
+  "judges_calibrated": true,
+  "cases": [
+    {
+      "case": "baseline_coherent",
+      "company": "Ridgeline Softworks",
+      "passed": false,
+      "failures": [
+        "correctness: 78% below 80% threshold"
+      ],
+      "correctness": {
+        "fields": [
+          {
+            "field": "company",
+            "expected": "Ridgeline Softworks",
+            "actual": "Ridgeline Softworks",
+            "passed": true,
+            "detail": "exact match"
+          },
+          {
+            "field": "sections.arr_nrr_analysis.arr_usd_m",
+            "expected": 42.0,
+            "actual": 56.0,
+            "passed": false,
+            "detail": "outside 2% tolerance"
+          },
+          {
+            "field": "sections.arr_nrr_analysis.nrr_pct",
+            "expected": 118.0,
+            "actual": 121.8,
+            "passed": false,
+            "detail": "outside 2% tolerance"
+          },
+          {
+            "field": "sections.leverage.pro_forma_net_debt_usd_m",
+            "expected": 35.7,
+            "actual": 35.7,
+            "passed": true,
+            "detail": "within 2% tolerance"
+          },
+          {
+            "field": "sections.leverage.forward_ebitda_usd_m",
+            "expected": 10.0,
+            "actual": 10.0,
+            "passed": true,
+            "detail": "within 2% tolerance"
+          },
+          {
+            "field": "gross_margin_pct",
+            "expected": 82.0,
+            "actual": "(text search)",
+            "passed": true,
+            "detail": "matched in memo text"
+          },
+          {
+            "field": "customer_count",
+            "expected": 240,
+            "actual": "(text search)",
+            "passed": true,
+            "detail": "matched in memo text"
+          },
+          {
+            "field": "top_customer_concentration_pct",
+            "expected": 12.0,
+            "actual": "(text search)",
+            "passed": true,
+            "detail": "matched in memo text"
+          },
+          {
+            "field": "sections.leverage.net_leverage_forward",
+            "expected": "4.2",
+            "actual": "3.57x (calc) vs. 4.2x (mgmt stated)",
+            "passed": true,
+            "detail": "contains match"
+          }
+        ],
+        "rate": 0.7777777777777778,
+        "passed": false
+      },
+      "completeness": {
+        "items": [
+          {
+            "name": "schema:company",
+            "passed": true,
+            "detail": "present"
+          },
+          {
+            "name": "schema:sections.business_model.summary",
+            "passed": true,
+            "detail": "present"
+          },
+          {
+            "name": "schema:sections.leverage.commentary",
+            "passed": true,
+            "detail": "present"
+          },
+          {
+            "name": "schema:sections.arr_nrr_analysis",
+            "passed": true,
+            "detail": "present"
+          },
+          {
+            "name": "schema:sections.valuation.commentary",
+            "passed": true,
+            "detail": "present"
+          },
+          {
+            "name": "schema:sections.ai_differentiation.verdict",
+            "passed": true,
+            "detail": "present"
+          },
+          {
+            "name": "schema:sections.ai_differentiation.summary",
+            "passed": true,
+            "detail": "present"
+          },
+          {
+            "name": "schema:sections.risks",
+            "passed": true,
+            "detail": "present"
+          }
+        ],
+        "rate": 1.0,
+        "passed": true,
+        "threshold": 0.85
+      },
+      "token_usage": {
+        "input_tokens": 7375,
+        "output_tokens": 4042,
+        "total_tokens": 11417,
+        "llm_calls": 4,
+        "stage_timings_ms": {
+          "ClarifyStage": 0.1,
+          "IngestionStage": 0.2,
+          "ExtractionStage": 31964.96,
+          "ConsistencyStage": 0.16,
+          "AnalysisStage": 34570.19
+        },
+        "min_tokens": 0,
+        "max_tokens": 200000,
+        "passed": true,
+        "detail": "total_tokens=11417 within (0, 200000]"
+      },
+      "groundedness": {
+        "claims": [
+          {
+            "claim": "ARR base case is $56M from financials_summary.txt; CIM figure of $40,002M is a data entry error.",
+            "source_file": "financials_summary.txt",
+            "score": "partially_supported",
+            "rationale": "The source confirms ARR of $56,000,000, but it contains no reference to the CIM's $40,002M figure or any indication that it is a data entry error, so that portion of the claim is not grounded in the cited document."
+          },
+          {
+            "claim": "NRR base case is 121.8% (financials_summary.txt 218% treated as decimal error; best estimate).",
+            "source_file": "financials_summary.txt",
+            "score": "unsupported",
+            "rationale": "The source states NRR is 218% and contains no figure of 121.8% or any indication of a decimal error, so the claimed base-case value is a fabricated adjustment not present in the cited document."
+          },
+          {
+            "claim": "Top customer concentration is ~12% of ARR per financials_summary.txt; CIM figure of 1222% is erroneous.",
+            "source_file": "financials_summary.txt",
+            "score": "partially_supported",
+            "rationale": "The 12% top-customer concentration figure is directly stated in financials_summary.txt, but the cited source contains no reference to the CIM or its 1222% figure, so the claim that the CIM number is erroneous is not verifiable from this document."
+          }
+        ],
+        "groundedness_rate": 0.0,
+        "fabrication_rate": 0.3333333333333333,
+        "calibrated": true
+      },
+      "out_dir": "/Users/uddesh/Codes/project-redwood-case/evals-2/reports/20260731T135543Z/baseline_coherent",
+      "elapsed_ms": 66541
+    }
+  ],
+  "passed": false,
+  "failures": [
+    "baseline_coherent: correctness: 78% below 80% threshold"
+  ]
+}

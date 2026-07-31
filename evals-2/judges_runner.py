@@ -56,10 +56,38 @@ class JudgeRegistry:
 
 def _parse_judge_json(text: str) -> dict[str, Any]:
     text = text.strip()
+    if not text:
+        raise json.JSONDecodeError("empty", "", 0)
+
     fence = re.search(r"```(?:json)?\s*([\s\S]*?)```", text)
     if fence:
         text = fence.group(1).strip()
-    return json.loads(text)
+    else:
+        text = re.sub(r"^```(?:json)?\s*", "", text)
+        text = re.sub(r"\s*```\s*$", "", text).strip()
+
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        start = text.find("{")
+        if start >= 0:
+            try:
+                obj, _ = json.JSONDecoder().raw_decode(text, start)
+                return obj
+            except json.JSONDecodeError:
+                pass
+
+    score_match = re.search(
+        r'"score"\s*:\s*"(supported|partially_supported|unsupported)"',
+        text,
+    )
+    if score_match:
+        rationale_match = re.search(r'"rationale"\s*:\s*"(.*?)(?:"|$)', text, re.DOTALL)
+        rationale = rationale_match.group(1) if rationale_match else ""
+        rationale = rationale.replace('\\"', '"').strip()
+        return {"score": score_match.group(1), "rationale": rationale or "(recovered from malformed JSON)"}
+
+    raise json.JSONDecodeError("unparseable judge JSON", text, 0)
 
 
 def _call_judge(client: LLMClient, system: str) -> dict[str, Any]:
@@ -84,11 +112,12 @@ def _call_judge(client: LLMClient, system: str) -> dict[str, Any]:
 
     load_env()
     anthropic = Anthropic(api_key=require_anthropic_api_key())
+    user_msg = "Return valid JSON only (no markdown fences). Keep rationale under 25 words."
     response = anthropic.messages.create(
         model=client.model,
-        max_tokens=512,
+        max_tokens=1024,
         system=system,
-        messages=[{"role": "user", "content": "Return JSON only."}],
+        messages=[{"role": "user", "content": user_msg}],
     )
     client.calls_made += 1
     if response.usage:
@@ -97,18 +126,65 @@ def _call_judge(client: LLMClient, system: str) -> dict[str, Any]:
     text = "".join(block.text for block in response.content if hasattr(block, "text"))
     try:
         return _parse_judge_json(text)
-    except json.JSONDecodeError as exc:
-        raise LLMResponseError(f"Judge returned invalid JSON: {text[:200]!r}") from exc
+    except json.JSONDecodeError:
+        retry = anthropic.messages.create(
+            model=client.model,
+            max_tokens=1024,
+            system=system,
+            messages=[
+                {"role": "user", "content": user_msg},
+                {"role": "assistant", "content": text},
+                {
+                    "role": "user",
+                    "content": (
+                        "That was not valid JSON. Reply with a single JSON object only: "
+                        '{"score":"supported|partially_supported|unsupported","rationale":"..."}'
+                    ),
+                },
+            ],
+        )
+        client.calls_made += 1
+        if retry.usage:
+            client.usage["input_tokens"] += retry.usage.input_tokens
+            client.usage["output_tokens"] += retry.usage.output_tokens
+        retry_text = "".join(block.text for block in retry.content if hasattr(block, "text"))
+        try:
+            return _parse_judge_json(retry_text)
+        except json.JSONDecodeError as exc:
+            raise LLMResponseError(
+                f"Judge returned invalid JSON: {retry_text[:200]!r}"
+            ) from exc
 
 
-def _extract_claims(memo: dict[str, Any]) -> list[tuple[str, str]]:
-    claims: list[tuple[str, str]] = []
+def _extract_claims(memo: dict[str, Any]) -> list[tuple[str, list[str]]]:
+    claims: list[tuple[str, list[str]]] = []
     for assumption in memo.get("assumptions", []):
         text = str(assumption)
-        match = re.search(r"([\w\-]+\.txt)", text)
-        if match:
-            claims.append((text, match.group(1)))
+        files = re.findall(r"([\w\-]+\.txt)", text)
+        if not files:
+            continue
+        unique: list[str] = []
+        for name in files:
+            if name not in unique:
+                unique.append(name)
+        claims.append((text, unique))
     return claims
+
+
+def _format_cited_sources(docs: dict[str, str], source_files: list[str]) -> tuple[str, str]:
+    blocks: list[str] = []
+    for name in source_files:
+        body = docs.get(name, "(missing source)")
+        blocks.append(f"### {name}\n```\n{body}\n```")
+    return ", ".join(source_files), "\n\n".join(blocks)
+
+
+def _claim_grounding_weight(score: str) -> float:
+    if score == "supported":
+        return 1.0
+    if score == "partially_supported":
+        return 0.5
+    return 0.0
 
 
 def run_groundedness_judge(
@@ -124,14 +200,14 @@ def run_groundedness_judge(
     client = client or make_client(model=os.environ.get(DEFAULT_JUDGE_MODEL_ENV))
     claims_out: list[JudgeClaimScore] = []
 
-    for claim, source_file in _extract_claims(data):
-        source_text = docs.get(source_file, "")
+    for claim, source_files in _extract_claims(data):
+        source_file, source_text = _format_cited_sources(docs, source_files)
         prompt = registry.render(
             "groundedness",
             company=company,
             claim=claim,
             source_file=source_file,
-            source_text=source_text or "(missing source)",
+            source_text=source_text,
         )
         result = _call_judge(client, prompt)
         claims_out.append(
@@ -144,11 +220,13 @@ def run_groundedness_judge(
         )
 
     total = len(claims_out)
-    supported = sum(1 for c in claims_out if c.score == "supported")
+    groundedness_rate = (
+        sum(_claim_grounding_weight(c.score) for c in claims_out) / total if total else 1.0
+    )
     unsupported = sum(1 for c in claims_out if c.score == "unsupported")
     return GroundednessJudgeScore(
         claims=claims_out,
-        groundedness_rate=supported / total if total else 1.0,
+        groundedness_rate=groundedness_rate,
         fabrication_rate=unsupported / total if total else 0.0,
         calibrated=calibrated,
     )

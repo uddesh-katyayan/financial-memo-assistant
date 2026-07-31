@@ -26,7 +26,15 @@ sections.ai_differentiation.verdict MUST be exactly one of: real, marketing, mix
 
 Target ~800–1200 words of prose across the entire JSON. Prefer short strings and bullet phrases over paragraphs.
 
-- assumptions: max 5 items; each ≤ 1 sentence (≤ 25 words). Judgment calls and base-case choices only — not restated doc conflicts.
+- assumptions: max 5 items; each ≤ 1 sentence (≤ 30 words). Judgment calls and base-case choices only — not restated doc conflicts.
+
+## Assumptions sourcing (required)
+
+Every item in `assumptions` MUST cite at least one source document filename from the corpus.
+- Use the exact `.txt` filename as it appears in Extractions JSON (e.g. `per financials_summary.txt`, `from cim_excerpt.txt`).
+- Available source files: {source_files}
+- If a judgment spans documents, cite each relevant file in that assumption.
+- Do not cite filenames that are not in the corpus.
 - sections.business_model.summary: max 3 sentences (≤ 60 words total).
 - growth_drivers / one_off_flags: max 4 items each; each ≤ 15 words.
 - sections.leverage.commentary: max 3 sentences (≤ 75 words).

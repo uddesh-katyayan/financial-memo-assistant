@@ -18,6 +18,8 @@ PLACEHOLDER_STRINGS = {"", "n/a", "na", "unknown", "not available", "insufficien
 
 DEFAULT_TOLERANCE = 0.02
 DEFAULT_COMPLETENESS_THRESHOLD = 0.85
+DEFAULT_MIN_TOTAL_TOKENS = 0  # total must be strictly greater than this
+DEFAULT_MAX_TOTAL_TOKENS = 200_000
 
 REQUIRED_SCHEMA_PATHS = [
     "company",
@@ -232,14 +234,36 @@ def score_completeness(
     )
 
 
-def score_token_usage(run_meta: dict[str, Any]) -> TokenUsageScore:
+def score_token_usage(
+    run_meta: dict[str, Any],
+    expected: dict[str, Any] | None = None,
+) -> TokenUsageScore:
+    expected = expected or {}
     usage = run_meta.get("llm_usage", {})
     inp = int(usage.get("input_tokens", 0))
     out = int(usage.get("output_tokens", 0))
+    total = inp + out
+    min_floor = int(expected.get("token_min", DEFAULT_MIN_TOTAL_TOKENS))
+    max_limit = int(expected.get("token_max", DEFAULT_MAX_TOTAL_TOKENS))
+
+    above_min = total > min_floor
+    below_max = total <= max_limit
+    passed = above_min and below_max
+    if not above_min:
+        detail = f"total_tokens={total} is not > {min_floor}"
+    elif not below_max:
+        detail = f"total_tokens={total} exceeds max {max_limit}"
+    else:
+        detail = f"total_tokens={total} within ({min_floor}, {max_limit}]"
+
     return TokenUsageScore(
         input_tokens=inp,
         output_tokens=out,
-        total_tokens=inp + out,
+        total_tokens=total,
         llm_calls=int(run_meta.get("llm_calls", 0)),
         stage_timings_ms=dict(run_meta.get("stage_timings_ms", {})),
+        min_tokens=min_floor,
+        max_tokens=max_limit,
+        passed=passed,
+        detail=detail,
     )

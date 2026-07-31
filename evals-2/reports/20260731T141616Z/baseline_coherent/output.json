@@ -1,0 +1,101 @@
+{
+  "company": "Ridgeline Softworks",
+  "generated_at": "2025-07-15T08:00:00Z",
+  "assumptions": [
+    "ARR of $42.0M accepted as base case per cim_excerpt.txt and financials_summary.txt; product_overview.txt reference is a mix disclosure, not a conflicting ARR figure.",
+    "Pro-forma net debt of $35.7M used as base case; 4.2x forward leverage multiple is likely computed on a different EBITDA base — per financials_summary.txt.",
+    "No prior-period ARR provided; growth rate unverifiable from corpus per financials_summary.txt and cim_excerpt.txt.",
+    "EV implied by ARR multiple derived from public comp range applied to $42.0M ARR; no transaction EV stated in corpus per cim_excerpt.txt.",
+    "LedgerBridge acquisition (Q3 2025) treated as partially inorganic ARR contribution until cohort data confirms organic run-rate per cim_excerpt.txt."
+  ],
+  "sections": {
+    "business_model": {
+      "summary": "Vertical SaaS for mid-market manufacturers automating procurement approvals, inventory reconciliation, and supplier onboarding. Cloud-hosted, 6–10 week implementation, 82% gross margin. Expanded AP automation scope via LedgerBridge tuck-in (Q3 2025).",
+      "growth_drivers": [
+        "NRR of 118% driven by upsell/expansion within existing accounts",
+        "LedgerBridge acquisition adds AP automation module cross-sell",
+        "Healthcare manufacturing vertical depth drives stickiness and land-and-expand",
+        "Short implementation cycle (6–10 weeks) lowers adoption friction"
+      ],
+      "one_off_flags": [
+        "LedgerBridge ARR contribution may inflate organic growth rate",
+        "No prior-period revenue provided; growth rate unverifiable",
+        "Single-period snapshot only — cohort trends unavailable"
+      ]
+    },
+    "leverage": {
+      "current_net_debt_usd_m": null,
+      "pro_forma_net_debt_usd_m": 35.7,
+      "ltm_ebitda_usd_m": 8.5,
+      "forward_ebitda_usd_m": 10.0,
+      "net_leverage_ltm": "4.2x (implied: 35.7 / 8.5 = 4.2x — consistent)",
+      "net_leverage_forward": "3.57x (35.7 / 10.0); stated 4.2x in docs — ~$6.3M discrepancy flagged",
+      "commentary": "Pro-forma net debt $35.7M vs. LTM EBITDA $8.5M = 4.2x LTM leverage. Forward leverage at stated 4.2x implies ~$42M net debt, inconsistent with $35.7M figure — base-case forward leverage used as 3.57x. EBITDA expansion to $10M (mgmt case) is unaudited and unverified."
+    },
+    "arr_nrr_analysis": {
+      "arr_usd_m": 42.0,
+      "nrr_pct": 118.0,
+      "gross_logo_churn_pct": 7.5,
+      "red_flags": [
+        "LedgerBridge inorganic ARR inflates NRR comparability until restated",
+        "7.5% gross logo churn signals base attrition masked by heavy upsell",
+        "35% ARR concentration in healthcare manufacturing — vertical shock risk",
+        "No cohort vintage data provided to validate expansion durability"
+      ],
+      "data_inconsistencies": [
+        "Forward net leverage stated 4.2x but $35.7M / $10.0M = 3.57x — ~$6.3M gap; not reconciled in corpus (financials_summary.txt).",
+        "No prior-period ARR or revenue provided; YoY growth rate unverifiable (cim_excerpt.txt, financials_summary.txt).",
+        "product_overview.txt ARR reference (~35% from healthcare) is a vertical mix stat, not a conflicting ARR total."
+      ]
+    },
+    "risks": [
+      {
+        "risk": "Vertical concentration — healthcare manufacturing",
+        "detail": "~35% of ARR from healthcare manufacturing sub-verticals; regulatory or sector downturn could trigger outsized churn.",
+        "mitigation": "Confirm pipeline diversification into other manufacturing sub-verticals and review healthcare customer contract durations."
+      },
+      {
+        "risk": "Inorganic ARR / NRR inflation from LedgerBridge",
+        "detail": "Q3 2025 tuck-in acquisition may inflate ARR and distort NRR; organic growth rate is unverifiable from available data.",
+        "mitigation": "Require management to restate ARR and NRR on a pro-forma organic basis excluding LedgerBridge contribution."
+      },
+      {
+        "risk": "Leverage / EBITDA reconciliation gap",
+        "detail": "4.2x stated forward leverage implies ~$42M net debt vs. stated $35.7M — ~$6.3M unexplained discrepancy in financials_summary.txt.",
+        "mitigation": "Obtain audited debt schedule and confirm EBITDA definition (adjustments, add-backs) used in leverage covenant calculation."
+      },
+      {
+        "risk": "Key-person dependency — founder CTO",
+        "detail": "Engineering roadmap is founder/CTO-led; departure would disrupt product development and customer confidence.",
+        "mitigation": "Negotiate retention package, vesting cliff, and succession plan for CTO role at close."
+      }
+    ],
+    "valuation": {
+      "arr_multiple_implied": null,
+      "comp_range_arr_multiple": "6x–10x ARR (vertical SaaS comps, mid-market, ~80%+ gross margin)",
+      "ev_usd_m_implied": null,
+      "commentary": "At $42M ARR, comp range implies EV of ~$252M–$420M. No transaction EV disclosed in corpus; multiples should be stress-tested against forward EBITDA once leverage discrepancy is resolved."
+    },
+    "ai_differentiation": {
+      "verdict": "marketing",
+      "evidence_for": [
+        "ML-assisted document classification included as optional product feature",
+        "Rules-based automation can be marketed as AI-assisted workflow intelligence"
+      ],
+      "evidence_against": [
+        "Management explicitly does not position company as AI-native (product_overview.txt)",
+        "Differentiation cited as vertical workflow depth, not AI capability",
+        "AI features are optional add-ons, not core to the platform architecture"
+      ],
+      "summary": "AI positioning is marketing overlay, not core differentiation. Product relies on rules-based automation with optional ML document classification; competitive moat is vertical depth in manufacturing workflows."
+    },
+    "data_gaps": [
+      "Prior-period ARR and revenue for YoY growth verification",
+      "Audited debt schedule to resolve $6.3M net leverage discrepancy",
+      "Organic vs. inorganic ARR split post-LedgerBridge",
+      "Cohort-level NRR and logo retention by vintage year",
+      "Customer contract duration and renewal terms by vertical",
+      "Management EBITDA add-back schedule supporting $10M forward case"
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "agent": "AGENT_AUQUAN",
+  "company_name": "Harbor Stack Systems",
+  "model": "claude-sonnet-4-6",
+  "prompt_bundle_id": "memo-agent-prompts",
+  "prompt_bundle_version": "1.1.0",
+  "prompt_versions": {
+    "extract_document": "v1",
+    "analyze": "v2",
+    "repair_json": "v1"
+  },
+  "stage_timings_ms": {
+    "ClarifyStage": 0.11,
+    "IngestionStage": 0.23,
+    "ExtractionStage": 43265.34,
+    "ConsistencyStage": 0.16,
+    "AnalysisStage": 35538.49
+  },
+  "llm_calls": 5,
+  "llm_usage": {
+    "input_tokens": 8877,
+    "output_tokens": 5096
+  },
+  "truncated": false,
+  "files_ingested": [
+    "banker_call_notes.txt",
+    "cim_excerpt.txt",
+    "financials_summary.txt",
+    "product_overview.txt"
+  ],
+  "logs": [
+    "agent=AGENT_AUQUAN",
+    "company=Harbor Stack Systems",
+    "docs_dir=/Users/uddesh/Codes/project-redwood-case/evals-2/cases/conflict_arr_mismatch/docs",
+    "model=claude-sonnet-4-6",
+    "prompt_bundle=memo-agent-prompts@1.1.0",
+    "clarify: discovered 4 file(s): banker_call_notes.txt, cim_excerpt.txt, financials_summary.txt, product_overview.txt",
+    "ClarifyStage completed in 0ms",
+    "ingestion: loaded 4 document(s)",
+    "IngestionStage completed in 0ms",
+    "extraction: LLM call for banker_call_notes.txt",
+    "extraction: LLM call for cim_excerpt.txt",
+    "extraction: LLM call for financials_summary.txt",
+    "extraction: LLM call for product_overview.txt",
+    "extraction: merged 15 metric(s), 24 claim(s)",
+    "ExtractionStage completed in 43265ms",
+    "consistency: 7 issue(s) flagged",
+    "ConsistencyStage completed in 0ms",
+    "analysis: memo JSON validated",
+    "AnalysisStage completed in 35538ms"
+  ]
+}

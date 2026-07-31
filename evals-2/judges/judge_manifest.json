@@ -1,6 +1,6 @@
 {
   "bundle_id": "eval-judge-prompts",
-  "bundle_version": "1.0.0",
+  "bundle_version": "1.0.1",
   "judges": {
     "groundedness": {
       "default_version": "v1",

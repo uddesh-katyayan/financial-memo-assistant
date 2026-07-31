@@ -1,0 +1,84 @@
+IC CREDIT MEMO — Ridgeline Softworks
+Generated: 2025-07-14T08:00:00Z
+Agent: AGENT_AUQUAN
+
+ASSUMPTIONS
+  • ARR of $42.0M is accepted as base case; confirmed by two sources.
+  • Pro-forma net debt of $35.7M used as post-close debt basis.
+  • Forward EBITDA of $10.0M is management case; treated as best estimate, not stress case.
+  • 7.5% gross logo churn disclosed only in financials_summary.txt; accepted at face value.
+  • No transaction EV disclosed; ARR multiple estimated using pro-forma net debt as proxy for deal consideration.
+
+BUSINESS MODEL
+  Ridgeline Softworks sells vertical workflow SaaS to mid-market manufacturers covering procurement approvals, inventory reconciliation, and supplier onboarding. Revenue is subscription-based ARR at 82% gross margin. LedgerBridge acquisition (Q3 2025) expanded AP automation module.
+  Growth drivers:
+    - NRR of 118% driven by upsell within existing accounts
+    - LedgerBridge tuck-in adds AP automation cross-sell surface
+    - Healthcare manufacturing vertical depth supporting land-and-expand
+    - Cloud SaaS with 6–10 week onboarding lowers friction
+  One-off flags:
+    - LedgerBridge acquisition may inflate near-term ARR inorganically
+    - No historical ARR growth rate provided; trend unverifiable
+    - Revenue vs. ARR split unknown; deferred revenue contribution unclear
+
+LEVERAGE
+  Pro-forma net debt (USDm): 35.7
+  LTM EBITDA (USDm): 8.5
+  Forward EBITDA (USDm): 10.0
+  Net leverage (LTM): 4.2x
+  Net leverage (forward): 3.57x (implied; see inconsistency)
+  Pro-forma net debt $35.7M vs. LTM EBITDA $8.5M = 4.2x LTM leverage. Forward leverage on management EBITDA of $10.0M implies 3.57x, not the 4.2x stated in financials_summary.txt — discrepancy likely reflects a different gross debt figure or definition. Pre-deal net debt not separately disclosed.
+
+ARR / NRR
+  ARR (USDm): 42.0
+  NRR (%): 118.0
+  Gross logo churn (%): 7.5
+  Red flags:
+    - ~35% ARR concentration in single sub-vertical (healthcare manufacturing)
+    - Top customer = 12% of ARR; meaningful single-name exposure
+    - No historical cohort data; NRR trend unverifiable
+    - LedgerBridge inorganic ARR not carved out; organic growth overstated risk
+  Data inconsistencies:
+    - Forward net leverage: docs state 4.2x but $35.7M / $10.0M = 3.57x; debt basis unclear.
+    - Gross logo churn (7.5%) absent from cim_excerpt.txt; only in financials_summary.txt.
+    - No historical ARR periods provided; YoY growth rate cannot be verified.
+    - ARR ≠ revenue confirmed; deferred/non-recurring revenue contribution unknown.
+
+RISKS
+  1. Vertical & customer concentration
+     Healthcare manufacturing = ~35% ARR; top customer = 12% ARR — dual concentration creates outsized churn exposure.
+     Mitigation: Require diversification roadmap and MFN/clawback protections on top-3 customer contracts.
+  2. Leverage & EBITDA execution risk
+     4.2x LTM leverage on $8.5M EBITDA leaves limited headroom; forward case relies on ~18% EBITDA growth.
+     Mitigation: Stress-test at flat EBITDA; size revolver to cover 12 months of interest; require management case bridge.
+  3. Key-person / founder dependency
+     CTO is founder and sole technical roadmap owner; departure would impair product velocity.
+     Mitigation: Negotiate multi-year CTO retention package and accelerated equity vesting tied to close.
+  4. Inorganic ARR inflation (LedgerBridge)
+     Q3 2025 acquisition may embed acquired ARR in $42M figure, overstating organic growth.
+     Mitigation: Request organic vs. acquired ARR split and LedgerBridge standalone churn data pre-close.
+
+VALUATION
+  Implied ARR multiple: 0.85
+  Comp range: 3x–6x
+  Implied EV (USDm): None
+  No EV disclosed; using pro-forma net debt ($35.7M) as floor proxy implies <1x ARR — implausibly low, suggesting significant equity value not captured in the excerpt. Vertical mid-market SaaS comps trade 3x–6x ARR; full EV required for proper sanity check.
+
+AI DIFFERENTIATION
+  Verdict: marketing
+  AI is an incidental feature layer, not a product foundation. Positioning as 'AI-native' would be a marketing stretch unsupported by product documentation.
+  Evidence for:
+    - ML-assisted document classification included in product
+    - Rules-based automation reduces manual workflow steps
+  Evidence against:
+    - Management explicitly does NOT position as AI-native platform
+    - Differentiation is vertical workflow depth, not AI capability
+    - AI features are add-on / optional, not core architecture
+
+DATA GAPS
+  • Transaction EV and equity purchase price not disclosed
+  • Organic vs. LedgerBridge-acquired ARR breakdown
+  • Historical ARR (2023–2024) for growth rate verification
+  • Gross debt quantum and debt instrument terms
+  • Cohort-level NRR and logo churn by vintage
+  • Total GAAP revenue vs. ARR reconciliation

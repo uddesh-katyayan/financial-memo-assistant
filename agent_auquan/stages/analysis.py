@@ -31,6 +31,9 @@ class AnalysisStage:
         if context.config.verbose:
             print("[AGENT_AUQUAN] analysis: synthesizing memo JSON (calling API…)…", flush=True)
 
+        files = clarify.files_discovered if clarify else []
+        source_files = ", ".join(files) if files else "(see Extractions JSON)"
+
         rendered = self.prompts.render(
             "analyze",
             company_name=company,
@@ -38,6 +41,7 @@ class AnalysisStage:
             clarify_assumptions=assumptions,
             inconsistencies=inc_lines or "(none detected)",
             extractions_json=extractions_json,
+            source_files=source_files,
         )
 
         report = self._synthesize_report(context, rendered, company)

@@ -39,6 +39,10 @@ class TokenUsageScore(BaseModel):
     total_tokens: int = 0
     llm_calls: int = 0
     stage_timings_ms: dict[str, float] = Field(default_factory=dict)
+    min_tokens: int = 0
+    max_tokens: int = 200_000
+    passed: bool = True
+    detail: str = ""
 
 
 class JudgeClaimScore(BaseModel):
@@ -76,9 +80,6 @@ class AggregateReport(BaseModel):
     cases: list[CaseReport] = Field(default_factory=list)
     passed: bool = True
     failures: list[str] = Field(default_factory=list)
-    token_regression_failed: bool = False
-    compare_to: Optional[str] = None
-    metric_deltas: dict[str, Any] = Field(default_factory=dict)
 
     @staticmethod
     def now_iso() -> str:

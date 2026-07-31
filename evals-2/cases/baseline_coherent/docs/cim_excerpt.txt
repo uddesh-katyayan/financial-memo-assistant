@@ -3,10 +3,11 @@ Ridgeline Softworks — Confidential Information Memorandum (Excerpt)
 Ridgeline Softworks provides vertical workflow software for mid-market manufacturers. The platform automates procurement approvals, inventory reconciliation, and supplier onboarding.
 
 Key metrics (as of December 31, 2025):
-- Annual recurring revenue (ARR): $40002.0 million
-- Net revenue retention (NRR): 1218%
-- Gross margin: 182%
+- Annual recurring revenue (ARR): $42.0 million
+- Net revenue retention (NRR): 118%
+- Gross margin: 82%
 - Active customers: 240 enterprise accounts
-- Largest customer represents 1222% of ARR
+- Largest customer represents 12% of ARR
+- Healthcare vertical represents approximately 35% of ARR
 
-The company completed a small tuck-in acquisition in Q3 2025 (LedgerBridge) to add AP automation modules.
+The company completed a small tuck-in acquisition in Q3 2025 (LedgerBridge) to add AP automation modules. Engineering remains founder-led; the CTO is a key technical leader.

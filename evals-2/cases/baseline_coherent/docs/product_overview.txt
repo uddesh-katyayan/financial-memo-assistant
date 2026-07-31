@@ -7,4 +7,6 @@ Core product modules:
 
 Deployment: cloud-hosted SaaS, typical implementation 6–10 weeks.
 
+Customer mix skews toward healthcare manufacturing sub-verticals (~35% of ARR). Engineering is founder-led with the CTO remaining central to product roadmap.
+
 AI features: rules-based automation with optional ML-assisted document classification. Management does not position the company as an AI-native platform; differentiation is vertical depth in manufacturing workflows.

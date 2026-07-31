@@ -1,0 +1,188 @@
+{
+  "generated_at": "2026-07-31T14:11:20Z",
+  "prompt_bundle_version": "1.1.0",
+  "judge_bundle_version": "1.0.0",
+  "judges_calibrated": true,
+  "cases": [
+    {
+      "case": "baseline_coherent",
+      "company": "Ridgeline Softworks",
+      "passed": true,
+      "failures": [],
+      "correctness": {
+        "fields": [
+          {
+            "field": "company",
+            "expected": "Ridgeline Softworks",
+            "actual": "Ridgeline Softworks",
+            "passed": true,
+            "detail": "exact match"
+          },
+          {
+            "field": "sections.arr_nrr_analysis.arr_usd_m",
+            "expected": 42.0,
+            "actual": 42.0,
+            "passed": true,
+            "detail": "within 2% tolerance"
+          },
+          {
+            "field": "sections.arr_nrr_analysis.nrr_pct",
+            "expected": 118.0,
+            "actual": 118.0,
+            "passed": true,
+            "detail": "within 2% tolerance"
+          },
+          {
+            "field": "sections.leverage.pro_forma_net_debt_usd_m",
+            "expected": 35.7,
+            "actual": 35.7,
+            "passed": true,
+            "detail": "within 2% tolerance"
+          },
+          {
+            "field": "sections.leverage.forward_ebitda_usd_m",
+            "expected": 10.0,
+            "actual": 10.0,
+            "passed": true,
+            "detail": "within 2% tolerance"
+          },
+          {
+            "field": "gross_margin_pct",
+            "expected": 82.0,
+            "actual": "(text search)",
+            "passed": true,
+            "detail": "matched in memo text"
+          },
+          {
+            "field": "customer_count",
+            "expected": 240,
+            "actual": "(text search)",
+            "passed": true,
+            "detail": "matched in memo text"
+          },
+          {
+            "field": "top_customer_concentration_pct",
+            "expected": 12.0,
+            "actual": "(text search)",
+            "passed": true,
+            "detail": "matched in memo text"
+          },
+          {
+            "field": "sections.leverage.net_leverage_forward",
+            "expected": "4.2",
+            "actual": "3.57x (arithmetic); source states 4.2x — conflict flagged",
+            "passed": true,
+            "detail": "contains match"
+          }
+        ],
+        "rate": 1.0,
+        "passed": true
+      },
+      "completeness": {
+        "items": [
+          {
+            "name": "schema:company",
+            "passed": true,
+            "detail": "present"
+          },
+          {
+            "name": "schema:sections.business_model.summary",
+            "passed": true,
+            "detail": "present"
+          },
+          {
+            "name": "schema:sections.leverage.commentary",
+            "passed": true,
+            "detail": "present"
+          },
+          {
+            "name": "schema:sections.arr_nrr_analysis",
+            "passed": true,
+            "detail": "present"
+          },
+          {
+            "name": "schema:sections.valuation.commentary",
+            "passed": true,
+            "detail": "present"
+          },
+          {
+            "name": "schema:sections.ai_differentiation.verdict",
+            "passed": true,
+            "detail": "present"
+          },
+          {
+            "name": "schema:sections.ai_differentiation.summary",
+            "passed": true,
+            "detail": "present"
+          },
+          {
+            "name": "schema:sections.risks",
+            "passed": true,
+            "detail": "present"
+          }
+        ],
+        "rate": 1.0,
+        "passed": true,
+        "threshold": 0.85
+      },
+      "token_usage": {
+        "input_tokens": 7606,
+        "output_tokens": 4279,
+        "total_tokens": 11885,
+        "llm_calls": 4,
+        "stage_timings_ms": {
+          "ClarifyStage": 0.1,
+          "IngestionStage": 0.18,
+          "ExtractionStage": 32532.0,
+          "ConsistencyStage": 0.11,
+          "AnalysisStage": 34715.7
+        },
+        "min_tokens": 0,
+        "max_tokens": 200000,
+        "passed": true,
+        "detail": "total_tokens=11885 within (0, 200000]"
+      },
+      "groundedness": {
+        "claims": [
+          {
+            "claim": "ARR of $42.0M adopted as base case; consistent across cim_excerpt.txt and financials_summary.txt.",
+            "source_file": "cim_excerpt.txt",
+            "score": "partially_supported",
+            "rationale": "Cited CIM confirms $42.0M ARR, but says nothing about financials_summary.txt, so the cross-document consistency claim is unverified here."
+          },
+          {
+            "claim": "Pro-forma net debt of $35.7M treated as post-deal figure per financials_summary.txt; pre-deal debt not separately disclosed.",
+            "source_file": "financials_summary.txt",
+            "score": "partially_supported",
+            "rationale": "The $35.7M pro-forma net debt figure matches, but the source never labels it post-deal; that characterization is inferred."
+          },
+          {
+            "claim": "Forward net leverage taken as 3.57x ($35.7M / $10.0M) rather than stated 4.2x; arithmetic conflict flagged per financials_summary.txt.",
+            "source_file": "financials_summary.txt",
+            "score": "supported",
+            "rationale": "Source lists net debt $35.7M, forward EBITDA $10.0M, and 4.2x; the 3.57x recomputation and conflict follow directly."
+          },
+          {
+            "claim": "No ARR growth rate disclosed; trajectory inferred from 118% NRR and LedgerBridge tuck-in per cim_excerpt.txt and financials_summary.txt.",
+            "source_file": "cim_excerpt.txt",
+            "score": "supported",
+            "rationale": "CIM excerpt gives NRR of 118% and the LedgerBridge Q3 2025 tuck-in, and indeed discloses no ARR growth rate."
+          },
+          {
+            "claim": "EV implied from ARR multiple midpoint of comp range applied to $42M ARR per cim_excerpt.txt; no independent EV figure provided.",
+            "source_file": "cim_excerpt.txt",
+            "score": "partially_supported",
+            "rationale": "Source confirms $42.0M ARR and lacks any EV figure, but contains no comp range or ARR multiple to support the derivation."
+          }
+        ],
+        "groundedness_rate": 0.4,
+        "fabrication_rate": 0.0,
+        "calibrated": true
+      },
+      "out_dir": "/Users/uddesh/Codes/project-redwood-case/evals-2/reports/20260731T140952Z/baseline_coherent",
+      "elapsed_ms": 67254
+    }
+  ],
+  "passed": true,
+  "failures": []
+}

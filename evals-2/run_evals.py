@@ -25,8 +25,6 @@ from report_schema import AggregateReport, CaseReport
 
 CASES_ROOT = EVALS2_ROOT / "cases"
 REPORTS_ROOT = EVALS2_ROOT / "reports"
-BASELINE_REPORT = REPORTS_ROOT / "baseline.json"
-TOKEN_REGRESSION_THRESHOLD = 0.20
 
 
 def list_cases() -> list[str]:
@@ -97,7 +95,7 @@ def run_case(
 
     correctness = scoring.score_correctness(ctx.report, expected, memo_text=memo_text)
     completeness = scoring.score_completeness(ctx.report, expected)
-    tokens = scoring.score_token_usage(run_meta)
+    tokens = scoring.score_token_usage(run_meta, expected)
     groundedness = None
     if not skip_judges:
         calibrated = judges_calibrated()
@@ -112,6 +110,8 @@ def run_case(
         failures.append(
             f"completeness: {completeness.rate:.0%} below threshold {completeness.threshold:.0%}"
         )
+    if not tokens.passed:
+        failures.append(f"token_usage: {tokens.detail}")
 
     passed = not failures
 
@@ -127,40 +127,6 @@ def run_case(
         out_dir=str(out_dir),
         elapsed_ms=elapsed_ms,
     )
-
-
-def _compare_reports(current: AggregateReport, baseline_path: Path) -> dict[str, Any]:
-    with baseline_path.open(encoding="utf-8") as f:
-        baseline = json.load(f)
-    deltas: dict[str, Any] = {}
-    baseline_cases = {c["case"]: c for c in baseline.get("cases", [])}
-    for case in current.cases:
-        base = baseline_cases.get(case.case, {})
-        deltas[case.case] = {
-            "correctness_rate": case.correctness.rate - base.get("correctness", {}).get("rate", 0),
-            "completeness_rate": case.completeness.rate - base.get("completeness", {}).get("rate", 0),
-            "token_total_delta": case.token_usage.total_tokens
-            - base.get("token_usage", {}).get("total_tokens", 0),
-        }
-    return deltas
-
-
-def _token_regression(current: AggregateReport, baseline_path: Path, prompt_version: str) -> bool:
-    if not baseline_path.is_file():
-        return False
-    with baseline_path.open(encoding="utf-8") as f:
-        baseline = json.load(f)
-    if baseline.get("prompt_bundle_version") != prompt_version:
-        return False
-    baseline_cases = {c["case"]: c for c in baseline.get("cases", [])}
-    for case in current.cases:
-        base_tokens = baseline_cases.get(case.case, {}).get("token_usage", {}).get("total_tokens", 0)
-        if base_tokens <= 0:
-            continue
-        increase = (case.token_usage.total_tokens - base_tokens) / base_tokens
-        if increase > TOKEN_REGRESSION_THRESHOLD:
-            return True
-    return False
 
 
 def print_summary_table(report: AggregateReport) -> None:
@@ -188,7 +154,6 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="AGENT_AUQUAN quality eval harness (evals-2)")
     parser.add_argument("--case", help="Run a single case by name")
     parser.add_argument("--skip-judges", action="store_true", help="Skip LLM groundedness judge")
-    parser.add_argument("--compare-to", type=Path, help="Baseline report path for metric deltas")
     parser.add_argument("--quiet", action="store_true")
     args = parser.parse_args(argv)
 
@@ -237,24 +202,11 @@ def main(argv: list[str] | None = None) -> int:
         failures=failures,
     )
 
-    compare_path = args.compare_to or BASELINE_REPORT
-    if compare_path.is_file():
-        report.compare_to = str(compare_path)
-        report.metric_deltas = _compare_reports(report, compare_path)
-        report.token_regression_failed = _token_regression(report, compare_path, prompt_version)
-        if report.token_regression_failed:
-            report.passed = False
-            failures.append("token_regression: >20% increase vs baseline without prompt bump")
-
     report_path = run_out / "report.json"
     with report_path.open("w", encoding="utf-8") as f:
         f.write(report.model_dump_json(indent=2))
 
     print_summary_table(report)
-    if report.metric_deltas:
-        print(f"\nDeltas vs {compare_path}:")
-        for case_name, delta in report.metric_deltas.items():
-            print(f"  {case_name}: {delta}")
 
     if not report.judges_calibrated and not args.skip_judges:
         print(

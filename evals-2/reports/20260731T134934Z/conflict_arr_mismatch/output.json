@@ -1,0 +1,102 @@
+{
+  "company": "Harbor Stack Systems",
+  "generated_at": "2025-07-14T09:00:00Z",
+  "assumptions": [
+    "Base-case ARR is $42M (CIM/banker); $39M in financials_summary likely pre-LedgerBridge close-date cut.",
+    "Stated 4.2x forward leverage used as-is; implied 3.57x (35.7/10.0) flagged in data_inconsistencies only.",
+    "No organic/inorganic ARR split available; LedgerBridge contribution assumed included in $42M.",
+    "Forward EBITDA of $10.0M is management case; no independent scrub performed.",
+    "EV implied at ~$176M assumes ~4.2x ARR multiple on $42M ARR as market-rate anchor."
+  ],
+  "sections": {
+    "business_model": {
+      "summary": "Vertical SaaS for mid-market manufacturers covering procurement approvals, inventory reconciliation, and supplier onboarding. Revenue is subscription ARR; 82% gross margins. LedgerBridge tuck-in (Q3 2025) added AP automation modules.",
+      "growth_drivers": [
+        "NRR of 118% driven by upsell/cross-sell within 240-customer base",
+        "LedgerBridge acquisition expands TAM into AP automation",
+        "Multi-year contracts with healthcare distributor accounts",
+        "6–10 week implementation enables fast land-and-expand"
+      ],
+      "one_off_flags": [
+        "LedgerBridge ARR contribution not isolated; inorganic lift unquantified",
+        "Healthcare vertical (35% ARR) secured via multi-year deals — renewal cliff risk",
+        "18% EBITDA growth ($8.5M→$10M) embedded in mgmt plan — not independently verified"
+      ]
+    },
+    "leverage": {
+      "current_net_debt_usd_m": null,
+      "pro_forma_net_debt_usd_m": 35.7,
+      "ltm_ebitda_usd_m": 8.5,
+      "forward_ebitda_usd_m": 10.0,
+      "net_leverage_ltm": "4.2x (stated; 35.7/8.5 = 4.2x — consistent)",
+      "net_leverage_forward": "4.2x (stated); math on disclosed figures yields 3.57x — see data_inconsistencies",
+      "commentary": "Pro-forma net debt of $35.7M against LTM EBITDA of $8.5M yields 4.2x — consistent. Forward leverage stated as 4.2x but $35.7M/$10.0M = 3.57x; gap implies undisclosed debt items or transaction fees. Unitranche structure sought; covenant headroom unclear without full debt schedule."
+    },
+    "arr_nrr_analysis": {
+      "arr_usd_m": 42.0,
+      "nrr_pct": 118.0,
+      "gross_logo_churn_pct": 7.5,
+      "red_flags": [
+        "ARR $42M (CIM/banker) vs. $39M (financials_summary) — $3M gap unexplained",
+        "No organic vs. LedgerBridge ARR split; inorganic inflation unquantified",
+        "7.5% gross logo churn on 240 customers ≈ 18 logos/yr — elevated for mid-market SaaS",
+        "Healthcare (35% ARR) on multi-year terms — renewal cliff concentration"
+      ],
+      "data_inconsistencies": [
+        "ARR: $42M (banker_call_notes, cim_excerpt) vs. $39M (financials_summary) — likely LedgerBridge timing difference; using $42M as base.",
+        "Forward net leverage: stated 4.2x vs. implied 3.57x ($35.7M/$10.0M) — undisclosed debt or fees suspected.",
+        "Pro-forma net debt adjustments not itemised; cannot independently reconcile to stated multiple.",
+        "Gross logo churn disclosed only in financials_summary (7.5%); absent from CIM and banker notes."
+      ]
+    },
+    "risks": [
+      {
+        "risk": "ARR inorganic inflation / LedgerBridge integration",
+        "detail": "LedgerBridge adds unquantified ARR; combined product roadmap still in progress raising churn and retention uncertainty.",
+        "mitigation": "Request organic/inorganic ARR bridge; validate integration PMO milestones and LedgerBridge engineer retention."
+      },
+      {
+        "risk": "Leverage math gap and covenant unknowns",
+        "detail": "4.2x stated forward leverage is inconsistent with disclosed figures; full debt schedule and fee load not provided.",
+        "mitigation": "Require itemised pro-forma debt schedule and covenant package before credit approval."
+      },
+      {
+        "risk": "Healthcare vertical concentration (35% ARR)",
+        "detail": "Single-vertical concentration with multi-year renewal cliffs; regulatory or budget shifts could trigger simultaneous churn.",
+        "mitigation": "Confirm contract terms, renewal dates, and diversification pipeline; stress-test 10–15% healthcare churn scenario."
+      },
+      {
+        "risk": "Key-person dependency — CTO/co-founder",
+        "detail": "Core workflow engine built by CTO/co-founder; departure would impair product roadmap and customer confidence.",
+        "mitigation": "Validate succession plan quality, VP Engineering tenure, and include standard key-man covenant in credit docs."
+      }
+    ],
+    "valuation": {
+      "arr_multiple_implied": 4.2,
+      "comp_range_arr_multiple": "3.5x–6.0x",
+      "ev_usd_m_implied": 176.0,
+      "commentary": "Implied ~4.2x ARR ($176M EV on $42M ARR) sits at the low end of vertical SaaS comps (3.5–6.0x), appropriate given 4.2x leverage and integration risk. Upside to mid-range comps contingent on clean organic ARR confirmation and LedgerBridge synergy realisation."
+    },
+    "ai_differentiation": {
+      "verdict": "marketing",
+      "evidence_for": [
+        "ML-assisted document classification included as optional feature",
+        "Automation of procurement and AP workflows marketed as intelligent"
+      ],
+      "evidence_against": [
+        "Product overview explicitly states rules-based automation, not AI-native",
+        "Management does not position company as an AI-native platform",
+        "Differentiation is vertical manufacturing depth, not ML/AI capability"
+      ],
+      "summary": "Harbor Stack uses rules-based automation with optional ML document classification; management itself does not claim AI-native status. 'AI' positioning, if present in marketing materials, is not substantiated by the product architecture."
+    },
+    "data_gaps": [
+      "Organic vs. LedgerBridge ARR bridge (pre/post acquisition split)",
+      "Full pro-forma debt schedule and fee itemisation",
+      "Covenant package and headroom analysis",
+      "Customer-level cohort data and logo churn by vintage",
+      "Healthcare contract renewal schedule and key terms",
+      "GAAP revenue reconciliation to ARR (deferred revenue, one-time items)"
+    ]
+  }
+}

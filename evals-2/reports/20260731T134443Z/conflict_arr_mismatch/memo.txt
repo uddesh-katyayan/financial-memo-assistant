@@ -1,0 +1,84 @@
+IC CREDIT MEMO — Harbor Stack Systems
+Generated: 2025-07-15T09:00:00Z
+Agent: AGENT_AUQUAN
+
+ASSUMPTIONS
+  • Base-case ARR is $42M (CIM/banker consensus); $39M financials_summary figure treated as year-end 2025 snapshot, likely pre-close ARR.
+  • Forward net leverage taken as 3.57x ($35.7M / $10.0M); banker's 4.2x figure assumed to include undisclosed adjustments.
+  • Gross logo churn of 7.5% sourced solely from financials_summary.txt; no corroborating document available.
+  • GAAP revenue assumed to be substantially ARR-equivalent; non-recurring revenue assumed immaterial absent disclosure.
+  • EV implied at ~$252M based on $42M ARR at 6.0x midpoint comp multiple (best estimate; no transaction EV disclosed).
+
+BUSINESS MODEL
+  Vertical SaaS for mid-market manufacturers automating procurement approvals, inventory reconciliation, and supplier onboarding. Revenue is subscription-based (ARR $42M, 82% gross margin). LedgerBridge tuck-in (Q3 2025) added AP automation module.
+  Growth drivers:
+    - Net expansion within existing 240-customer base (NRR 118%)
+    - LedgerBridge AP automation expanding platform TAM
+    - New logo growth in manufacturing vertical
+    - Upsell of additional workflow modules to existing accounts
+  One-off flags:
+    - LedgerBridge acquisition ARR may inflate organic growth rate
+    - Healthcare vertical (35% ARR) growth partly contract-locked, not market-driven
+    - ARR step-up from $39M (YE2025) to $42M may include acquired ARR
+
+LEVERAGE
+  Pro-forma net debt (USDm): 35.7
+  LTM EBITDA (USDm): 8.5
+  Forward EBITDA (USDm): 10.0
+  Net leverage (LTM): 4.2x
+  Net leverage (forward): 3.57x
+  Pro-forma net debt of $35.7M vs. LTM EBITDA of $8.5M = 4.2x LTM; vs. forward EBITDA of $10.0M = 3.57x (see data_inconsistencies for banker's conflicting 4.2x forward claim). Transaction is a growth recapitalization via unitranche. Deleveraging path depends on management EBITDA case holding.
+
+ARR / NRR
+  ARR (USDm): 42.0
+  NRR (%): 118.0
+  Gross logo churn (%): 7.5
+  Red flags:
+    - ARR discrepancy ($39M vs $42M) raises organic vs. acquired ARR question
+    - Gross logo churn 7.5% not confirmed outside financials_summary; no cohort detail provided
+    - Healthcare concentration (35% ARR) creates vertical churn cliff if sector softens
+    - No GAAP revenue disclosure; non-recurring revenue mix unknown
+  Data inconsistencies:
+    - ARR: $42M (CIM, banker) vs $39M (financials_summary YE2025) — likely timing/acquisition gap; $42M used as base case.
+    - Forward net leverage: banker states 4.2x, but $35.7M / $10.0M = 3.57x; possible undisclosed debt or add-backs — needs IC clarification.
+    - Gross logo churn (7.5%) stated only in financials_summary; absent from CIM and banker notes.
+    - Forward EBITDA $10M consistent across banker and financials_summary; no conflict, but LTM EBITDA only in financials_summary.
+
+RISKS
+  1. ARR / organic growth opacity post-acquisition
+     LedgerBridge acquisition inflates ARR to $42M; organic growth rate and standalone NRR pre-acquisition are undisclosed.
+     Mitigation: Request pre-acquisition ARR bridge and LedgerBridge standalone ARR schedule before IC approval.
+  2. Healthcare vertical concentration
+     35% of ARR tied to healthcare distributors; regulatory or budget shifts could trigger simultaneous churn across segment.
+     Mitigation: Top accounts on multi-year contracts; confirm renewal schedule and concentration within sub-segment.
+  3. Leverage math inconsistency / undisclosed debt
+     Banker's 4.2x forward leverage implies ~$42M net debt vs. stated $35.7M; gap of ~$6.3M unexplained.
+     Mitigation: Require full debt schedule and sources-and-uses table pre-close; reconcile with unitranche facility terms.
+  4. Key-person dependency on CTO/co-founder
+     Core workflow engine built by CTO/co-founder; departure would risk product roadmap continuity.
+     Mitigation: Succession plan documented; VP Engineering hired 2025 — confirm equity retention package at close.
+
+VALUATION
+  Implied ARR multiple: 6.0
+  Comp range: 5x–8x
+  Implied EV (USDm): 252.0
+  Vertical SaaS comps trade 5x–8x ARR; at $42M ARR, midpoint 6x implies ~$252M EV (best estimate — no transaction EV disclosed). 118% NRR and 82% gross margin support upper-half of range; leverage at 3.6–4.2x and acquisition integration risk temper it.
+
+AI DIFFERENTIATION
+  Verdict: marketing
+  Harbor Stack uses optional ML for document classification atop a rules-based core; management itself does not claim AI-native positioning. Any AI language in CIM is marketing veneer, not a defensible moat.
+  Evidence for:
+    - ML-assisted document classification used optionally within workflows
+    - AI framing likely present in CIM/go-to-market positioning
+  Evidence against:
+    - Product overview explicitly states rules-based automation, not AI-native
+    - Management does not internally position company as AI-native platform
+    - Differentiation cited as vertical depth in manufacturing, not AI capability
+
+DATA GAPS
+  • Transaction EV and full sources-and-uses not disclosed
+  • Pre-LedgerBridge organic ARR bridge absent
+  • Full debt schedule / unitranche facility terms not provided
+  • GAAP revenue and non-recurring revenue breakdown missing
+  • Cohort-level retention data not provided
+  • Customer-level ARR distribution beyond top-1 (12%) unknown

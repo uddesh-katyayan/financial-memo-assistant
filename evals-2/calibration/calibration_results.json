@@ -1,7 +1,7 @@
 {
-  "calibration_run_at": "2026-07-31T13:21:26Z",
+  "calibration_run_at": "2026-07-31T14:15:48Z",
   "judge": "groundedness",
-  "judge_bundle_version": "1.0.0",
+  "judge_bundle_version": "1.0.1",
   "agreement_rate": 1.0,
   "agreements": 5,
   "total": 5,

@@ -1,0 +1,50 @@
+{
+  "agent": "AGENT_AUQUAN",
+  "company_name": "Ridgeline Softworks",
+  "model": "claude-sonnet-4-6",
+  "prompt_bundle_id": "memo-agent-prompts",
+  "prompt_bundle_version": "1.1.0",
+  "prompt_versions": {
+    "extract_document": "v1",
+    "analyze": "v2",
+    "repair_json": "v1"
+  },
+  "stage_timings_ms": {
+    "ClarifyStage": 0.1,
+    "IngestionStage": 0.19,
+    "ExtractionStage": 34392.97,
+    "ConsistencyStage": 0.3,
+    "AnalysisStage": 33786.31
+  },
+  "llm_calls": 4,
+  "llm_usage": {
+    "input_tokens": 7657,
+    "output_tokens": 4274
+  },
+  "truncated": false,
+  "files_ingested": [
+    "cim_excerpt.txt",
+    "financials_summary.txt",
+    "product_overview.txt"
+  ],
+  "logs": [
+    "agent=AGENT_AUQUAN",
+    "company=Ridgeline Softworks",
+    "docs_dir=/Users/uddesh/Codes/project-redwood-case/evals-2/cases/baseline_coherent/docs",
+    "model=claude-sonnet-4-6",
+    "prompt_bundle=memo-agent-prompts@1.1.0",
+    "clarify: discovered 3 file(s): cim_excerpt.txt, financials_summary.txt, product_overview.txt",
+    "ClarifyStage completed in 0ms",
+    "ingestion: loaded 3 document(s)",
+    "IngestionStage completed in 0ms",
+    "extraction: LLM call for cim_excerpt.txt",
+    "extraction: LLM call for financials_summary.txt",
+    "extraction: LLM call for product_overview.txt",
+    "extraction: merged 11 metric(s), 20 claim(s)",
+    "ExtractionStage completed in 34393ms",
+    "consistency: 5 issue(s) flagged",
+    "ConsistencyStage completed in 0ms",
+    "analysis: memo JSON validated",
+    "AnalysisStage completed in 33786ms"
+  ]
+}

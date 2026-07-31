@@ -73,10 +73,83 @@ def test_score_completeness_fails_on_missing_section():
     assert result.rate < expected["completeness_threshold"]
 
 
+def test_score_token_usage_within_bounds():
+    result = scoring.score_token_usage(
+        {"llm_usage": {"input_tokens": 10_000, "output_tokens": 2_000}, "llm_calls": 5}
+    )
+    assert result.passed
+    assert result.total_tokens == 12_000
+
+
+def test_score_token_usage_fails_when_zero():
+    result = scoring.score_token_usage(
+        {"llm_usage": {"input_tokens": 0, "output_tokens": 0}, "llm_calls": 0}
+    )
+    assert not result.passed
+    assert result.total_tokens == 0
+
+
+def test_score_token_usage_fails_when_extreme():
+    result = scoring.score_token_usage(
+        {"llm_usage": {"input_tokens": 250_000, "output_tokens": 0}, "llm_calls": 1},
+        {"token_max": 200_000},
+    )
+    assert not result.passed
+    assert result.total_tokens == 250_000
+
+
 def test_case_configs_match_expected_company():
     for name in list_cases():
         case = load_case(name)
         assert case["expected"]["company"] == case["company"], name
+
+
+def test_extract_claims_collects_all_cited_sources():
+    from judges_runner import _extract_claims, _format_cited_sources
+
+    memo = {
+        "assumptions": [
+            "ARR consistent across cim_excerpt.txt and financials_summary.txt.",
+            "Leverage per financials_summary.txt only.",
+        ]
+    }
+    claims = _extract_claims(memo)
+    assert claims[0][1] == ["cim_excerpt.txt", "financials_summary.txt"]
+    assert claims[1][1] == ["financials_summary.txt"]
+
+    label, body = _format_cited_sources(
+        {"cim_excerpt.txt": "cim body", "financials_summary.txt": "fin body"},
+        ["cim_excerpt.txt", "financials_summary.txt"],
+    )
+    assert label == "cim_excerpt.txt, financials_summary.txt"
+    assert "### cim_excerpt.txt" in body
+    assert "### financials_summary.txt" in body
+
+
+def test_groundedness_rate_counts_partial_credit():
+    from judges_runner import _claim_grounding_weight
+
+    assert _claim_grounding_weight("supported") == 1.0
+    assert _claim_grounding_weight("partially_supported") == 0.5
+    assert _claim_grounding_weight("unsupported") == 0.0
+
+
+def test_parse_judge_json_handles_fenced_and_truncated():
+    from judges_runner import _parse_judge_json
+
+    fenced = '```json\n{"score": "supported", "rationale": "Matches source."}\n```'
+    assert _parse_judge_json(fenced)["score"] == "supported"
+
+    unclosed_fence = '```json\n{"score": "partially_supported", "rationale": "Ambiguous."}'
+    assert _parse_judge_json(unclosed_fence)["score"] == "partially_supported"
+
+    truncated = (
+        '{"score": "supported", "rationale": "The source explicitly states \\"Gross logo churn: 7.5%\\", '
+        "directly entailing the claim's figure; the accompanying note about sole disclosure and face-v"
+    )
+    result = _parse_judge_json(truncated)
+    assert result["score"] == "supported"
+    assert result["rationale"]
 
 
 def test_judges_calibrated_after_mock_calibration(tmp_path, monkeypatch):

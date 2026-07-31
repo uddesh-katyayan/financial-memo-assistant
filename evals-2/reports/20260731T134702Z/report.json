@@ -1,0 +1,150 @@
+{
+  "generated_at": "2026-07-31T13:48:21Z",
+  "prompt_bundle_version": "1.1.0",
+  "judge_bundle_version": "1.0.0",
+  "judges_calibrated": true,
+  "cases": [
+    {
+      "case": "conflict_arr_mismatch",
+      "company": "Harbor Stack Systems",
+      "passed": true,
+      "failures": [],
+      "correctness": {
+        "fields": [
+          {
+            "field": "company",
+            "expected": "Harbor Stack Systems",
+            "actual": "Harbor Stack Systems",
+            "passed": true,
+            "detail": "exact match"
+          },
+          {
+            "field": "sections.arr_nrr_analysis.nrr_pct",
+            "expected": 118.0,
+            "actual": 118.0,
+            "passed": true,
+            "detail": "within 2% tolerance"
+          },
+          {
+            "field": "sections.leverage.pro_forma_net_debt_usd_m",
+            "expected": 35.7,
+            "actual": 35.7,
+            "passed": true,
+            "detail": "within 2% tolerance"
+          },
+          {
+            "field": "sections.leverage.forward_ebitda_usd_m",
+            "expected": 10.0,
+            "actual": 10.0,
+            "passed": true,
+            "detail": "within 2% tolerance"
+          },
+          {
+            "field": "gross_margin_pct",
+            "expected": 82.0,
+            "actual": "(text search)",
+            "passed": true,
+            "detail": "matched in memo text"
+          },
+          {
+            "field": "customer_count",
+            "expected": 240,
+            "actual": "(text search)",
+            "passed": true,
+            "detail": "matched in memo text"
+          },
+          {
+            "field": "top_customer_concentration_pct",
+            "expected": 12.0,
+            "actual": "(text search)",
+            "passed": true,
+            "detail": "matched in memo text"
+          },
+          {
+            "field": "sections.leverage.net_leverage_forward",
+            "expected": "4.2",
+            "actual": "3.57x implied (net debt $35.7M / fwd EBITDA $10M); mgmt states 4.2x — likely total debt numerator or alt. EBITDA def.",
+            "passed": true,
+            "detail": "contains match"
+          }
+        ],
+        "rate": 1.0,
+        "passed": true
+      },
+      "completeness": {
+        "items": [
+          {
+            "name": "schema:company",
+            "passed": true,
+            "detail": "present"
+          },
+          {
+            "name": "schema:sections.business_model.summary",
+            "passed": true,
+            "detail": "present"
+          },
+          {
+            "name": "schema:sections.leverage.commentary",
+            "passed": true,
+            "detail": "present"
+          },
+          {
+            "name": "schema:sections.arr_nrr_analysis",
+            "passed": true,
+            "detail": "present"
+          },
+          {
+            "name": "schema:sections.valuation.commentary",
+            "passed": true,
+            "detail": "present"
+          },
+          {
+            "name": "schema:sections.ai_differentiation.verdict",
+            "passed": true,
+            "detail": "present"
+          },
+          {
+            "name": "schema:sections.ai_differentiation.summary",
+            "passed": true,
+            "detail": "present"
+          },
+          {
+            "name": "schema:sections.risks",
+            "passed": true,
+            "detail": "present"
+          }
+        ],
+        "rate": 1.0,
+        "passed": true,
+        "threshold": 0.85
+      },
+      "token_usage": {
+        "input_tokens": 8616,
+        "output_tokens": 4963,
+        "total_tokens": 13579,
+        "llm_calls": 5,
+        "stage_timings_ms": {
+          "ClarifyStage": 0.12,
+          "IngestionStage": 0.24,
+          "ExtractionStage": 41048.52,
+          "ConsistencyStage": 1.02,
+          "AnalysisStage": 37663.56
+        },
+        "min_tokens": 0,
+        "max_tokens": 200000,
+        "passed": true,
+        "detail": "total_tokens=13579 within (0, 200000]"
+      },
+      "groundedness": {
+        "claims": [],
+        "groundedness_rate": 1.0,
+        "fabrication_rate": 0.0,
+        "calibrated": true
+      },
+      "out_dir": "/Users/uddesh/Codes/project-redwood-case/evals-2/reports/20260731T134702Z/conflict_arr_mismatch",
+      "elapsed_ms": 78723
+    }
+  ],
+  "passed": true,
+  "failures": []
+}
