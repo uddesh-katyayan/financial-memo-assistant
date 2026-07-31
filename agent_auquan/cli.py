@@ -15,6 +15,8 @@ from agent_auquan.stages.clarify import ClarifyStage
 from agent_auquan.stages.consistency import ConsistencyStage
 from agent_auquan.stages.extraction import ExtractionStage
 from agent_auquan.stages.ingestion import IngestionStage
+from agent_auquan.formats import available_formats, get_exporter
+from agent_auquan.stages.export import ExportStage
 from agent_auquan.stages.render import RenderStage
 
 
@@ -26,6 +28,7 @@ def build_orchestrator(llm: LLMClient, prompts: PromptRegistry) -> PipelineOrche
         ConsistencyStage(),
         AnalysisStage(llm, prompts),
         RenderStage(),
+        ExportStage(),
     ]
     return PipelineOrchestrator(stages)
 
@@ -90,6 +93,17 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Suppress progress messages while running",
     )
+    run_p.add_argument(
+        "--format",
+        action="append",
+        dest="output_formats",
+        metavar="FORMAT",
+        choices=available_formats(),
+        help=(
+            "Additional memo output format (repeatable). "
+            f"Supported: {', '.join(available_formats()) or 'none'}"
+        ),
+    )
 
     args = parser.parse_args(argv)
 
@@ -116,11 +130,14 @@ def main(argv: list[str] | None = None) -> int:
             assume_defaults=args.assume_defaults,
             model=args.model,
             verbose=not args.quiet,
+            output_formats=tuple(args.output_formats or ()),
         )
         context = run_pipeline(config)
         out = config.out_dir
         print(f"Wrote {out / 'output.json'}")
         print(f"Wrote {out / 'memo.txt'}")
+        for format_id in config.output_formats:
+            print(f"Wrote {out / get_exporter(format_id).filename}")
         print(f"Wrote {out / 'run_meta.json'}")
         print(f"Wrote {out / 'pipeline.log'}")
         if context.inconsistencies:

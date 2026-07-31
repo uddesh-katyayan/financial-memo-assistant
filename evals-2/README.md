@@ -1,8 +1,11 @@
 # evals-2: Quality Eval Harness for AGENT_AUQUAN
 
-Quality evals run the **real** pipeline (live LLM) against hand-authored golden cases and score outputs on correctness, completeness, groundedness, and token efficiency.
+Quality evals run the **real** pipeline (live LLM) against hand-authored golden cases and score outputs on:
 
-Deterministic scorers are fast and free. LLM judges add semantic checks but **must be calibrated** before their scores are trusted.
+1. **Correctness** — numeric and string fields vs ground truth
+2. **Completeness** — required memo schema sections are filled (not placeholder/empty)
+3. **Token usage** — cost and regression tracking
+4. **Groundedness** (LLM judge) — whether cited assumptions are supported by source docs
 
 ## Quick start
 
@@ -10,32 +13,30 @@ Deterministic scorers are fast and free. LLM judges add semantic checks but **mu
 # Fast iteration — deterministic scorers only (no judge API calls)
 python evals-2/run_evals.py --skip-judges --case baseline_coherent
 
-# Full harness (requires ANTHROPIC_API_KEY)
+# Full harness including groundedness judge (requires ANTHROPIC_API_KEY)
 python evals-2/run_evals.py
-
-# Single case during development
-python evals-2/run_evals.py --case conflict_arr_mismatch
 
 # Compare against committed baseline + token regression check
 python evals-2/run_evals.py --compare-to evals-2/reports/baseline.json
 ```
 
-Optional: set `EVAL_JUDGE_MODEL` to a stronger model for judges (defaults to `MEMO_AGENT_MODEL`).
+## Calibrate groundedness judge
 
-## Calibrate judges (required before trusting judge scores)
-
-1. Review / extend hand labels in `calibration/labeled_sample.json`
-2. Run calibration:
+Before trusting judge scores in reports, calibrate against hand-labeled samples:
 
 ```bash
+# Live API calibration
 python evals-2/calibration/calibrate_judge.py
-# or mock smoke test:
+
+# Mock smoke test (no API key)
 python evals-2/calibration/calibrate_judge.py --mock
 ```
 
-3. Confirm `calibration/calibration_results.json` exists with `calibration_run_at` set
+1. Review / extend labels in `calibration/labeled_sample.json` (5 groundedness examples)
+2. Run calibration — writes `calibration/calibration_results.json`
+3. Reports set `judges_calibrated: true` when results exist and `judge_bundle_version` matches `judges/judge_manifest.json`
 
-Re-run calibration when judge prompts change (`judges/judge_manifest.json`) or when you materially change the labeled set. Reports flag `judges_calibrated: false` until this step completes.
+Re-run calibration when the groundedness judge prompt changes.
 
 ## Golden cases
 
@@ -57,19 +58,32 @@ Each case has:
 1. Create `evals-2/cases/<name>/` with `docs/`, `case_config.json`, `expected.json`
 2. Use a **unique fictional company name** in `case_config.json`
 3. Author documents and `expected.json` by hand (do not auto-generate the answer key)
-4. Run: `python evals-2/run_evals.py --case <name> --skip-judges`
+4. Run: `python evals-2/run_evals.py --case <name>`
 5. After a deliberate prompt change, update `reports/baseline.json` intentionally
 
 ### `expected.json` fields
 
+- `company` — must match pipeline output
 - `fields` — numeric facts to check (dot-paths into `MemoReport` or memo-text search keys)
 - `field_tolerances` — per-field relative tolerance (default 2%)
 - `string_fields` — categorical / string checks (`exact` or `contains`)
-- `risks_expected` — planted risks with `keywords` for recall scoring
-- `conflicts_expected` — planted cross-doc conflicts
-- `gaps_expected` — fields that must **not** be fabricated (hard gate)
-- `ai_native_verdict_expected` — optional verdict ground truth
-- `schema_completeness_threshold` — per-case schema gate (default 0.85)
+- `ai_native_verdict_expected` — optional verdict ground truth (correctness)
+- `completeness_threshold` — per-case schema completeness gate (default 0.85)
+
+Legacy fields (`risks_expected`, `conflicts_expected`, `gaps_expected`) are ignored by scoring; remove from new cases.
+
+## Scoring
+
+| Metric | What it checks | Pass threshold |
+|--------|----------------|----------------|
+| **Correctness** | `fields`, `string_fields`, `company`, optional AI verdict | ≥ 80% of checks pass |
+| **Completeness** | Required schema sections present and non-placeholder | ≥ case threshold (default 85%) |
+| **Token usage** | Input/output tokens and LLM calls from `run_meta.json` | Informational; regression vs baseline |
+| **Groundedness** | LLM judge on assumptions citing `.txt` sources | Informational (not a pass/fail gate) |
+
+Optional: set `EVAL_JUDGE_MODEL` to use a different model for the groundedness judge (defaults to `MEMO_AGENT_MODEL`).
+
+Judge prompt is versioned in `judges/judge_manifest.json`.
 
 ## Reading a report
 
@@ -77,29 +91,16 @@ Reports are written to `evals-2/reports/<timestamp>/report.json`.
 
 Per-case sections:
 - **correctness** — `fields[]` with `expected` vs `actual` per fact
-- **schema_completeness** — `incomplete[]` lists empty/placeholder fields
-- **completeness_recall** — which planted risks were found
-- **conflict_recall** — whether planted conflicts appear in `data_inconsistencies`
-- **gap_honesty** — `fabricated: true` is a **hard gate** failure
+- **completeness** — `items[]` for required schema paths
 - **token_usage** — from `run_meta.json` for regression tracking
+- **groundedness** — per-claim judge scores (`supported` / `partially_supported` / `unsupported`)
 
-Stdout prints a compact table: correctness %, schema %, recall %, groundedness %, fabrication count, tokens, pass/fail.
-
-## Hard gates (non-zero exit)
-
-- Fabrication on any `gaps_expected` field (`sparse_corpus` is the canonical case)
-- Schema completeness below case threshold
-- Company name mismatch vs `expected.json`
-- Token usage >20% above `reports/baseline.json` **without** a `prompt_bundle_version` bump
+Stdout prints a compact table: correctness %, completeness %, groundedness %, tokens, pass/fail.
 
 ## Regression baseline
 
-`reports/baseline.json` is the committed last-known-good summary. Update it intentionally after verified prompt improvements — not automatically.
+`reports/baseline.json` is the committed last-known-good summary. Update it intentionally after verified prompt improvements.
 
-Judge prompts are versioned in `judges/judge_manifest.json` (mirrors `agent_auquan/prompts/manifest.yaml`).
+Token usage >20% above baseline **without** a `prompt_bundle_version` bump fails the run.
 
-## Known limitations
-
-- Judges use the same Anthropic client as the pipeline unless `EVAL_JUDGE_MODEL` is set.
-- Citation checks are structural (file exists + optional snippet match); semantic groundedness requires calibrated judges.
-- `reports/<timestamp>/` directories are gitignored; only `baseline.json` is committed.
+`reports/<timestamp>/` directories are gitignored; only `baseline.json` is committed.

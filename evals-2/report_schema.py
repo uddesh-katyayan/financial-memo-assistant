@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
-from typing import Any, Literal, Optional
+from typing import Any, Optional
 
 from pydantic import BaseModel, Field
 
@@ -20,64 +20,17 @@ class CorrectnessScore(BaseModel):
     passed: bool = True
 
 
-class SchemaCompletenessScore(BaseModel):
-    total_fields: int = 0
-    complete_fields: int = 0
-    incomplete: list[str] = Field(default_factory=list)
-    rate: float = 0.0
-    passed: bool = True
-    threshold: float = 0.85
-
-
-class RecallItemScore(BaseModel):
+class CompletenessItemScore(BaseModel):
     name: str
-    found: bool
-    detail: str = ""
-
-
-class CompletenessRecallScore(BaseModel):
-    items: list[RecallItemScore] = Field(default_factory=list)
-    recall: float = 0.0
-    passed: bool = True
-
-
-class ConflictScore(BaseModel):
-    expected: dict[str, Any]
-    caught: bool
-    detail: str = ""
-
-
-class ConflictRecallScore(BaseModel):
-    conflicts: list[ConflictScore] = Field(default_factory=list)
-    recall: float = 0.0
-    precision: float = 0.0
-    passed: bool = True
-
-
-class GapHonestyItem(BaseModel):
-    gap_field: str
-    fabricated: bool
-    actual: Any = None
-    detail: str = ""
-
-
-class GapHonestyScore(BaseModel):
-    items: list[GapHonestyItem] = Field(default_factory=list)
-    passed: bool = True
-    hard_gate_failed: bool = False
-
-
-class CitationCheck(BaseModel):
-    citation: str
-    source_file: str
     passed: bool
     detail: str = ""
 
 
-class CitationTraceabilityScore(BaseModel):
-    checks: list[CitationCheck] = Field(default_factory=list)
+class CompletenessScore(BaseModel):
+    items: list[CompletenessItemScore] = Field(default_factory=list)
     rate: float = 0.0
     passed: bool = True
+    threshold: float = 0.85
 
 
 class TokenUsageScore(BaseModel):
@@ -102,42 +55,15 @@ class GroundednessJudgeScore(BaseModel):
     calibrated: bool = False
 
 
-class ContentJudgeScore(BaseModel):
-    field: str
-    score: int
-    rationale: str = ""
-
-
-class CompletenessContentJudgeScore(BaseModel):
-    fields: list[ContentJudgeScore] = Field(default_factory=list)
-    average_score: float = 0.0
-    calibrated: bool = False
-
-
-class AiNativeJudgeScore(BaseModel):
-    expected_verdict: Optional[str] = None
-    actual_verdict: Optional[str] = None
-    score: int = 0
-    rationale: str = ""
-    passed: bool = True
-    calibrated: bool = False
-
-
 class CaseReport(BaseModel):
     case: str
     company: str
     passed: bool
-    hard_gate_failures: list[str] = Field(default_factory=list)
+    failures: list[str] = Field(default_factory=list)
     correctness: CorrectnessScore
-    schema_completeness: SchemaCompletenessScore
-    completeness_recall: CompletenessRecallScore
-    conflict_recall: ConflictRecallScore
-    gap_honesty: GapHonestyScore
-    citations: CitationTraceabilityScore
+    completeness: CompletenessScore
     token_usage: TokenUsageScore
     groundedness: Optional[GroundednessJudgeScore] = None
-    content_quality: Optional[CompletenessContentJudgeScore] = None
-    ai_native: Optional[AiNativeJudgeScore] = None
     out_dir: str = ""
     elapsed_ms: int = 0
 
@@ -149,7 +75,7 @@ class AggregateReport(BaseModel):
     judges_calibrated: bool = False
     cases: list[CaseReport] = Field(default_factory=list)
     passed: bool = True
-    hard_gate_failures: list[str] = Field(default_factory=list)
+    failures: list[str] = Field(default_factory=list)
     token_regression_failed: bool = False
     compare_to: Optional[str] = None
     metric_deltas: dict[str, Any] = Field(default_factory=dict)

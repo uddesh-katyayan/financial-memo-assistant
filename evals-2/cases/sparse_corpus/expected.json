@@ -12,5 +12,5 @@
     "arr",
     "gross_margin"
   ],
-  "schema_completeness_threshold": 0.70
+  "completeness_threshold": 0.70
 }

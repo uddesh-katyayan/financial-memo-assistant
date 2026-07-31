@@ -1,0 +1,126 @@
+{
+  "company": "Redwood Analytics",
+  "generated_at": "2025-07-14T09:00:00Z",
+  "assumptions": [
+    "LTM EBITDA base case uses the more conservative financials.txt figure of ($1.7M); CIM figure of ($1.2M) is excluded pending confirmation of stock-comp add-back treatment.",
+    "ARR base case uses financials.txt figure of $18.2M as the most granular and internally arithmetic-consistent source; CIM ($18.0M) and banker ($18.0M) figures are noted as minor discrepancies requiring reconciliation.",
+    "Forward EBITDA of $1.6M is a management projection (Q3 2026 breakeven + H2 ramp); not independently validated.",
+    "Run-rate revenue of $13M cited by banker is used as forward revenue proxy; GAAP FY2025 revenue of $16.1M is used as the LTM revenue figure.",
+    "Post-close cash estimated at $4M per financials.txt; net debt = $52M debt – $4M cash = $48M. CIM's 'no funded debt' statement reflects pre-transaction balance sheet and is disregarded for post-close leverage analysis.",
+    "Gross logo churn base case uses 6.3% annualised from financials.txt (higher confidence than banker's ~6% of uncertain periodicity).",
+    "100% of revenue assumed recurring for ARR-to-revenue mapping; professional services revenue, if any, has not been separately disclosed.",
+    "Implied EV of ~$110M sourced from financials.txt; treated as medium confidence pending equity structure confirmation.",
+    "The ~$2M Q4 2025 enterprise expansion ARR (two multi-site clients) is included in the $18.2M ARR figure but flagged as potentially non-recurring in character.",
+    "Comparable vertical SaaS ARR multiples of 6–9x sourced from financials.txt claims; no external data used."
+  ],
+  "sections": {
+    "business_model": {
+      "summary": "Redwood Analytics is a vertical SaaS platform serving mid-market commercial real estate (CRE) operators. Core product is an AI-assisted lease abstraction and portfolio management suite sold on annual subscription contracts (avg ACV ~$128k). A 90-day implementation cycle underpins stickiness. Revenue is substantially recurring; professional services revenue, if any, is not separately disclosed. FY2025 GAAP revenue was $16.1M vs. ending ARR of $18.2M — the ~$2M lag reflects implementation delays creating a future recognition tailwind. 142 customers as of Dec 2025 (up from 104 in FY2024, +36.5% logo growth). ARR grew 34% YoY.",
+      "growth_drivers": [
+        "New logo acquisition: +$3.1M new logo ARR in FY2025; customer count grew 36.5% YoY to 142",
+        "Expansion within existing base: +$2.6M expansion ARR driving 118% NRR; AI feature upsells cited as primary expansion vector",
+        "AI feature monetisation: ~40% of new ACV in FY2025 attributed to AI features (per CIM); fine-tuned lease abstraction LLM cited as key differentiation",
+        "Implementation backlog revenue tailwind: $16.1M GAAP revenue lags $18.2M ARR, implying ~$2M of future revenue recognition as implementations complete",
+        "Mid-market to enterprise migration: avg ACV of $128k suggests movement toward larger, stickier deals"
+      ],
+      "one_off_flags": [
+        "~$2M of the $18.2M ARR derives from two enterprise clients via multi-site Q4 2025 add-ons; banker flagged these may not be fully recurring in the traditional sense — requires cohort-level validation",
+        "Q4 2025 revenue/ARR spike driven by these two clients warrants cohort-level scrutiny before treating full ARR as run-rate",
+        "CAC payback of ~22 months is elevated; S&M spend of $6.2M against revenue of $16.1M implies growth is capital-intensive",
+        "Operating expense base ($13.1M: S&M $6.2M + R&D $4.8M + G&A $2.1M) materially exceeds gross profit ($11.4M), producing LTM EBITDA loss of ($1.7M) — profitability is entirely forward-dependent"
+      ]
+    },
+    "leverage": {
+      "current_net_debt_usd_m": 0.0,
+      "pro_forma_net_debt_usd_m": 48.0,
+      "ltm_ebitda_usd_m": -1.7,
+      "forward_ebitda_usd_m": 1.6,
+      "net_leverage_ltm": "NM (LTM EBITDA negative)",
+      "net_leverage_forward": "~30x ($48M net debt / $1.6M forward EBITDA)",
+      "commentary": "CRITICAL FLAG — leverage is materially misstated in deal marketing. Banker guided '~4x on forward EBITDA' and CIM cites '4.2x EBITDA'; both figures are sized against an undisclosed forward run-rate EBITDA that is never explicitly provided, making independent verification impossible from documents alone. The only supportable forward EBITDA in the corpus is $1.6M (management case, unvalidated), which yields ~30–32.5x net leverage on $48M net debt — not 4x. Management's preferred framing of '4x on run-rate revenue' conflates a revenue metric with an EBITDA multiple and is non-standard and misleading. LTM EBITDA is negative ($1.7M base case; $1.2M per CIM — $0.5M discrepancy unreconciled), rendering traditional LTM leverage ratios inapplicable. The deal is entirely dependent on the Q3 2026 breakeven / H2 2026 EBITDA ramp materialising. Post-close liquidity of ~$4M (estimated, uncertain) provides a thin buffer. Debt structure: $52M unitranche at L+550."
+    },
+    "arr_nrr_analysis": {
+      "arr_usd_m": 18.2,
+      "nrr_pct": 118.0,
+      "gross_logo_churn_pct": 6.3,
+      "red_flags": [
+        "~$2M of ARR (>10% of total) sourced from two Q4 2025 enterprise multi-site add-ons flagged by banker as potentially non-fully-recurring; if these reverse or don't renew, ARR could step down materially",
+        "ARR ($18.2M) vs. run-rate revenue ($13M per banker) gap of ~$5M is unexplained — may reflect deferred revenue timing, aggressive ARR counting of Q4 cohort, or non-recurring implementation fees being included; requires detailed ARR definition and contract review",
+        "ARR ($18.2M) vs. GAAP FY2025 revenue ($16.1M) gap of ~$2.1M is partially explained by implementation delays but has not been fully reconciled",
+        "Gross logo churn of 6.3% annualised: one notable churn was a 15-property operator citing product complexity — potential signal of ICP fit issues or product usability risk at scale",
+        "NRR of 118% is heavily dependent on continued AI feature expansion revenue; if upsell velocity slows, NRR could compress significantly",
+        "Periodicity of banker's ~6% gross logo churn figure was ambiguous (annualised vs. point-in-time); use 6.3% annualised from financials.txt as base case"
+      ],
+      "data_inconsistencies": [
+        "ARR: $18.0M (banker_call.txt, cim_excerpt.txt) vs. $18.2M (financials.txt) — $0.2M gap unexplained; financials.txt figure is internally consistent via ARR bridge arithmetic ($13.4M + $3.1M + $2.6M – $0.9M = $18.2M)",
+        "Gross logo churn: ~6% uncertain periodicity (banker_call.txt) vs. 6.3% annualised (financials.txt)",
+        "LTM Adjusted EBITDA: ($1.2M) (cim_excerpt.txt) vs. ($1.7M) (financials.txt) — $0.5M difference attributed to stock-comp add-back treatment, unconfirmed; use ($1.7M) as conservative base case",
+        "Revenue: $13M run-rate (banker_call.txt) vs. ~$18.0M equated to ARR (cim_excerpt.txt) vs. $16.1M GAAP FY2025 (financials.txt) — three different figures reflecting different bases; GAAP $16.1M is most reliable for credit analysis",
+        "Net debt: $0.0M (cim_excerpt.txt, pre-transaction balance sheet) vs. ~$48M pro-forma (financials.txt) — CIM figure reflects pre-deal state and should not be used for leverage analysis"
+      ]
+    },
+    "risks": [
+      {
+        "risk": "Extreme post-close leverage (~30x forward EBITDA)",
+        "detail": "$48M pro-forma net debt against $1.6M unvalidated forward EBITDA yields ~30x net leverage. Any miss on the Q3 2026 breakeven or H2 ramp (e.g., slower new logo growth, Q4 enterprise client non-renewal) could render the company unable to service debt. Post-close liquidity of ~$4M (estimated, uncertain) provides minimal covenant headroom.",
+        "mitigation": "Require independent validation of forward EBITDA model and detailed monthly cash flow bridge to breakeven. Negotiate meaningful covenant package with adequate cure periods. Consider equity cure rights. Stress-test at 50% EBITDA miss — confirm debt service is still coverable via cash reserves or revolving facility."
+      },
+      {
+        "risk": "ARR quality / Q4 enterprise concentration risk",
+        "detail": "~$2M of ARR (>10% of total) is sourced from two Q4 2025 enterprise multi-site expansions that the banker himself flagged as potentially not fully recurring. If these clients do not renew or reduce scope at renewal, ARR could decline by >10% immediately. Combined with the $5M ARR-to-run-rate-revenue gap, the true recurring revenue base may be materially below the $18.2M headline.",
+        "mitigation": "Obtain executed contracts and renewal terms for these two enterprise clients; confirm multi-year vs. annual structure. Request cohort-level ARR retention data for Q4 2023 and Q4 2024 cohorts to validate expansion stickiness. Require ARR definition disclosure (inclusion/exclusion criteria for contracted vs. recognised revenue)."
+      },
+      {
+        "risk": "Path-to-profitability execution risk",
+        "detail": "The company is pre-profitability (LTM EBITDA ($1.7M) base case) with operating expenses of $13.1M significantly exceeding gross profit of $11.4M. The Q3 2026 breakeven target is a management projection with no supporting detail in the corpus. CAC payback of ~22 months means growth itself is cash-consumptive. The deal structure provides no margin for error.",
+        "mitigation": "Require a detailed bottoms-up plan to Q3 2026 breakeven, including headcount, S&M efficiency assumptions, and gross margin improvement levers. Benchmark planned S&M / R&D rationalisation against vertical SaaS peers. Set financial covenants tied to quarterly EBITDA milestones with step-downs."
+      },
+      {
+        "risk": "AI differentiation defensibility and competitive moat",
+        "detail": "The 'AI-native' positioning relies on a fine-tuned lease abstraction LLM trained on proprietary CRE data. However, accuracy benchmarks vs. manual extraction were referenced but not provided; a follow-up one-pager is pending. Larger incumbents (e.g., VTS, Yardi, MRI) and well-funded AI entrants could replicate or commoditise lease abstraction AI, particularly as foundation model capabilities improve. ~40% of new ACV attributed to AI features creates concentration risk if AI differentiation erodes.",
+        "mitigation": "Obtain and independently review the AI accuracy benchmarks one-pager. Assess proprietary training data moat (volume, exclusivity, recency). Request customer interview access focused on AI feature stickiness and switching cost perception. Evaluate R&D roadmap for next-gen AI feature pipeline to assess ongoing differentiation."
+      },
+      {
+        "risk": "Product complexity / ICP churn signal",
+        "detail": "A notable churn event involved a 15-property operator who left citing product complexity. At 6.3% annualised gross logo churn, if complexity-driven churn is a systemic issue rather than isolated, it could indicate the ICP definition is too broad (product may be better suited to larger, more sophisticated operators) or that onboarding/CS resources are insufficient. This risk is amplified by the 90-day implementation cycle and 22-month CAC payback.",
+        "mitigation": "Request full churn log with reason codes and customer size segmentation. Assess whether churn is concentrated in smaller accounts (suggesting ICP refinement needed) or distributed. Review NPS and CSAT data by cohort. Evaluate CS headcount adequacy relative to customer count growth trajectory."
+      }
+    ],
+    "valuation": {
+      "arr_multiple_implied": 6.1,
+      "comp_range_arr_multiple": "6–9x (vertical SaaS, $10–30M ARR, 2024–2025 transactions)",
+      "ev_usd_m_implied": 110.0,
+      "commentary": "Implied EV of ~$110M (medium confidence, from financials.txt deal structure) represents ~6.1x ending ARR of $18.2M (or ~6.1x on $18.0M CIM ARR). This sits at the low end of the 6–9x comp range for comparable vertical SaaS transactions in the $10–30M ARR cohort (2024–2025), implying a pre-profitability discount is already embedded in pricing. At the midpoint of comps (7.5x), implied EV would be ~$137M, and at the top (9x) ~$164M — suggesting potential upside if the company achieves breakeven. However, at ~30x forward EBITDA, the deal is priced as a high-growth equity-like bet rather than a traditional credit investment. Key valuation risk: if Q4 enterprise ARR ($2M+) proves non-recurring and ARR is restated to ~$16M, the implied multiple rises to ~6.9x on a lower quality base. The 6.1x entry multiple provides limited cushion for growth underperformance in a credit context."
+    },
+    "ai_differentiation": {
+      "verdict": "mixed",
+      "evidence_for": [
+        "Core product is a fine-tuned LLM for lease abstraction trained on proprietary CRE data — not described as an off-the-shelf model ('not just a ChatGPT wrapper' per banker)",
+        "~40% of new ACV in FY2025 attributed to AI features, indicating customers are actively paying for AI functionality",
+        "AI features cited as the primary driver of 118% NRR / net expansion — suggests AI is embedded in retention, not just acquisition marketing",
+        "Proprietary training data from CRE lease corpus is a plausible structural moat if data volume and exclusivity are confirmed"
+      ],
+      "evidence_against": [
+        "Accuracy benchmarks vs. manual extraction were referenced on banker call but not provided in any document in the corpus — claims remain unsubstantiated at this stage",
+        "Follow-up AI one-pager is 'pending,' meaning IC is being asked to accept AI differentiation on assertion alone",
+        "No detail provided on model architecture, retraining cadence, or data exclusivity — all critical to assessing whether the moat is durable or replicable",
+        "Lease abstraction is a well-defined, narrow NLP task increasingly commoditised by general-purpose foundation models; defensibility window may be shorter than management implies",
+        "Product complexity cited as a churn reason (15-property operator) may indicate AI features add friction rather than value for smaller customers"
+      ],
+      "summary": "The AI differentiation story has credible structural foundations — a domain-specific fine-tuned model, proprietary training data, and measurable revenue attribution to AI features (40% of new ACV, primary NRR driver). This is more than pure marketing. However, the verdict is mixed because the most critical substantiating evidence (accuracy benchmarks, model specs, data exclusivity terms) has not been provided to the IC and exists only as a pending follow-up. Until the AI one-pager is received and reviewed, the differentiation claim cannot be confirmed as durable. The IC should condition investment approval on receipt and independent review of AI performance benchmarks."
+    },
+    "data_gaps": [
+      "AI accuracy benchmarks vs. manual lease abstraction (referenced on banker call; one-pager pending — required before IC approval)",
+      "Full ARR definition / methodology: inclusion criteria for contracted vs. commenced vs. recognised ARR, treatment of Q4 enterprise multi-site add-ons",
+      "Detailed bottoms-up model supporting Q3 2026 breakeven and H2 2026 EBITDA ramp ($1.6M forward EBITDA)",
+      "Executed contracts and renewal terms for the two Q4 2025 enterprise expansion clients (~$2M ARR concentration)",
+      "Reconciliation of $0.5M EBITDA discrepancy between CIM ($1.2M) and financials.txt ($1.7M) — stock-comp add-back confirmation required",
+      "Reconciliation of $0.2M ARR discrepancy between CIM ($18.0M) and financials.txt ($18.2M)",
+      "Explanation of ~$5M gap between $18M ARR and $13M run-rate revenue cited by banker — deferred revenue schedule and professional services revenue breakdown needed",
+      "Full churn log with reason codes, customer size segmentation, and cohort-level retention data (esp. Q4 2023 and Q4 2024 cohorts)",
+      "Pro-forma liquidity analysis: confirmation of post-close cash ($4M estimated), revolving facility availability, and minimum liquidity covenant",
+      "Debt service schedule and covenant package for $52M unitranche (L+550) — PIK vs. cash pay split, amortisation, maintenance covenants",
+      "Proprietary training data details: volume, exclusivity, recency, and data governance — required to assess AI moat durability"
+    ]
+  }
+}

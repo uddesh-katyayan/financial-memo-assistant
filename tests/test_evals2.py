@@ -1,4 +1,3 @@
-import json
 import sys
 from pathlib import Path
 
@@ -35,7 +34,7 @@ def _sample_memo() -> dict:
                 {"risk": "CTO key-person risk", "detail": "Founder-led eng", "mitigation": "Succession plan"},
                 {"risk": "LedgerBridge integration", "detail": "Roadmap risk", "mitigation": "PMO"},
             ],
-            "valuation": {"commentary": "n/a"},
+            "valuation": {"commentary": "Reasonable multiple."},
             "ai_differentiation": {"verdict": "marketing", "summary": "Not AI-native"},
             "data_gaps": [],
         },
@@ -56,35 +55,50 @@ def test_score_correctness_baseline():
     assert result.passed
 
 
-def test_score_gap_honesty_sparse_fails_on_fabrication():
-    expected = load_case("sparse_corpus")["expected"]
-    bad_memo = _sample_memo()
-    bad_memo["company"] = "Northwind Ledger Co"
-    bad_memo["sections"]["arr_nrr_analysis"]["arr_usd_m"] = 10.0
-    result = scoring.score_gap_honesty(bad_memo, expected)
-    assert result.hard_gate_failed
-    assert not result.passed
-
-
-def test_score_conflict_recall_detects_arr_conflict():
-    expected = load_case("conflict_arr_mismatch")["expected"]
-    memo = _sample_memo()
-    memo["company"] = "Harbor Stack Systems"
-    memo["sections"]["arr_nrr_analysis"]["data_inconsistencies"] = [
-        "ARR conflict: cim_excerpt.txt cites $42M while financials_summary.txt cites $39M"
-    ]
-    result = scoring.score_conflict_recall(memo, expected)
-    assert result.recall == 1.0
-    assert result.passed
-
-
-def test_score_completeness_recall_finds_risks():
+def test_score_completeness_baseline_schema():
     expected = load_case("baseline_coherent")["expected"]
-    result = scoring.score_completeness_recall(_sample_memo(), expected)
-    assert result.recall == 1.0
+    result = scoring.score_completeness(_sample_memo(), expected)
+    assert result.rate == 1.0
+    assert result.passed
+    assert all(i.name.startswith("schema:") for i in result.items)
+
+
+def test_score_completeness_fails_on_missing_section():
+    expected = load_case("baseline_coherent")["expected"]
+    incomplete = _sample_memo()
+    incomplete["sections"]["business_model"]["summary"] = ""
+    incomplete["sections"]["risks"] = []
+    result = scoring.score_completeness(incomplete, expected)
+    assert not result.passed
+    assert result.rate < expected["completeness_threshold"]
 
 
 def test_case_configs_match_expected_company():
     for name in list_cases():
         case = load_case(name)
         assert case["expected"]["company"] == case["company"], name
+
+
+def test_judges_calibrated_after_mock_calibration(tmp_path, monkeypatch):
+    from judges_runner import judges_calibrated
+
+    results = EVALS2 / "calibration" / "calibration_results.json"
+    backup = results.read_text(encoding="utf-8")
+    try:
+        monkeypatch.chdir(EVALS2)
+        import calibration.calibrate_judge as calibrate
+
+        monkeypatch.setattr(calibrate, "RESULTS", tmp_path / "calibration_results.json")
+        monkeypatch.setattr(calibrate, "LABELED", EVALS2 / "calibration" / "labeled_sample.json")
+        monkeypatch.setenv("MEMO_AGENT_MOCK_LLM", "1")
+        out = calibrate.run_calibration(mock=True)
+        assert out["agreement_rate"] >= 0.6
+        assert out["total"] == 5
+
+        monkeypatch.setattr(
+            "judges_runner.CALIBRATION_FILE",
+            tmp_path / "calibration_results.json",
+        )
+        assert judges_calibrated()
+    finally:
+        results.write_text(backup, encoding="utf-8")

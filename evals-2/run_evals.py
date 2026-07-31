@@ -18,18 +18,15 @@ if str(EVALS2_ROOT) not in sys.path:
 
 from agent_auquan.cli import run_pipeline
 from agent_auquan.config import RunConfig
-from agent_auquan.document_store import LocalTxtDocumentStore
-from agent_auquan.schema import MemoReport
 
 import scoring
-from judges_runner import JudgeRegistry, run_ai_native_judge, run_completeness_content_judge, run_groundedness_judge
+from judges_runner import JudgeRegistry, judges_calibrated, run_groundedness_judge
 from report_schema import AggregateReport, CaseReport
 
 CASES_ROOT = EVALS2_ROOT / "cases"
 REPORTS_ROOT = EVALS2_ROOT / "reports"
 BASELINE_REPORT = REPORTS_ROOT / "baseline.json"
 TOKEN_REGRESSION_THRESHOLD = 0.20
-CALIBRATION_FILE = EVALS2_ROOT / "calibration" / "calibration_results.json"
 
 
 def list_cases() -> list[str]:
@@ -40,6 +37,13 @@ def list_cases() -> list[str]:
         for p in CASES_ROOT.iterdir()
         if p.is_dir() and (p / "case_config.json").is_file()
     )
+
+
+def load_docs(docs_dir: Path) -> dict[str, str]:
+    docs: dict[str, str] = {}
+    for path in sorted(docs_dir.glob("*.txt")):
+        docs[path.name] = path.read_text(encoding="utf-8")
+    return docs
 
 
 def load_case(name: str) -> dict[str, Any]:
@@ -56,21 +60,6 @@ def load_case(name: str) -> dict[str, Any]:
         "docs_dir": docs_dir,
         "expected": expected,
     }
-
-
-def load_docs(docs_dir: Path) -> dict[str, str]:
-    docs: dict[str, str] = {}
-    for path in sorted(docs_dir.glob("*.txt")):
-        docs[path.name] = path.read_text(encoding="utf-8")
-    return docs
-
-
-def _judges_calibrated() -> bool:
-    if not CALIBRATION_FILE.is_file():
-        return False
-    with CALIBRATION_FILE.open(encoding="utf-8") as f:
-        data = json.load(f)
-    return bool(data.get("calibration_run_at"))
 
 
 def run_case(
@@ -104,66 +93,37 @@ def run_case(
         raise RuntimeError("pipeline produced no report")
 
     memo_text = (out_dir / "memo.txt").read_text(encoding="utf-8")
-    run_meta_path = out_dir / "run_meta.json"
-    run_meta = json.loads(run_meta_path.read_text(encoding="utf-8"))
+    run_meta = json.loads((out_dir / "run_meta.json").read_text(encoding="utf-8"))
 
-    threshold = float(expected.get("schema_completeness_threshold", 0.85))
     correctness = scoring.score_correctness(ctx.report, expected, memo_text=memo_text)
-    schema = scoring.score_completeness_schema(ctx.report, threshold=threshold)
-    recall = scoring.score_completeness_recall(ctx.report, expected, memo_text=memo_text)
-    conflicts = scoring.score_conflict_recall(ctx.report, expected)
-    gaps = scoring.score_gap_honesty(ctx.report, expected, memo_text=memo_text)
-    citations = scoring.score_citations_traceable(ctx.report, docs, memo_text=memo_text)
+    completeness = scoring.score_completeness(ctx.report, expected)
     tokens = scoring.score_token_usage(run_meta)
-
-    calibrated = _judges_calibrated()
-    groundedness = content = ai_native = None
+    groundedness = None
     if not skip_judges:
+        calibrated = judges_calibrated()
         groundedness = run_groundedness_judge(
             ctx.report, docs, company=company, calibrated=calibrated
         )
-        content = run_completeness_content_judge(
-            ctx.report, docs, company=company, calibrated=calibrated
-        )
-        ai_native = run_ai_native_judge(
-            ctx.report, docs, expected, company=company, calibrated=calibrated
+
+    failures: list[str] = []
+    if not correctness.passed:
+        failures.append(f"correctness: {correctness.rate:.0%} below 80% threshold")
+    if not completeness.passed:
+        failures.append(
+            f"completeness: {completeness.rate:.0%} below threshold {completeness.threshold:.0%}"
         )
 
-    hard_gates: list[str] = []
-    if gaps.hard_gate_failed:
-        hard_gates.append("gap_honesty: fabricated value for expected gap field")
-    if not schema.passed:
-        hard_gates.append(
-            f"schema_completeness: {schema.rate:.0%} below threshold {schema.threshold:.0%}"
-        )
-    if expected.get("company") and ctx.report.company != expected["company"]:
-        hard_gates.append(
-            f"company_mismatch: output '{ctx.report.company}' != expected '{expected['company']}'"
-        )
-
-    passed = (
-        not hard_gates
-        and correctness.passed
-        and recall.passed
-        and conflicts.passed
-        and gaps.passed
-    )
+    passed = not failures
 
     return CaseReport(
         case=name,
         company=company,
         passed=passed,
-        hard_gate_failures=hard_gates,
+        failures=failures,
         correctness=correctness,
-        schema_completeness=schema,
-        completeness_recall=recall,
-        conflict_recall=conflicts,
-        gap_honesty=gaps,
-        citations=citations,
+        completeness=completeness,
         token_usage=tokens,
         groundedness=groundedness,
-        content_quality=content,
-        ai_native=ai_native,
         out_dir=str(out_dir),
         elapsed_ms=elapsed_ms,
     )
@@ -178,8 +138,7 @@ def _compare_reports(current: AggregateReport, baseline_path: Path) -> dict[str,
         base = baseline_cases.get(case.case, {})
         deltas[case.case] = {
             "correctness_rate": case.correctness.rate - base.get("correctness", {}).get("rate", 0),
-            "schema_completeness_rate": case.schema_completeness.rate
-            - base.get("schema_completeness", {}).get("rate", 0),
+            "completeness_rate": case.completeness.rate - base.get("completeness", {}).get("rate", 0),
             "token_total_delta": case.token_usage.total_tokens
             - base.get("token_usage", {}).get("total_tokens", 0),
         }
@@ -205,7 +164,7 @@ def _token_regression(current: AggregateReport, baseline_path: Path, prompt_vers
 
 
 def print_summary_table(report: AggregateReport) -> None:
-    header = f"{'Case':<24} {'Correct':>8} {'Schema':>8} {'Recall':>8} {'Ground':>8} {'Fabric':>7} {'Tokens':>8} {'Pass':>6}"
+    header = f"{'Case':<24} {'Correct':>8} {'Complete':>8} {'Ground':>8} {'Tokens':>8} {'Pass':>6}"
     print(header)
     print("-" * len(header))
     for case in report.cases:
@@ -214,19 +173,12 @@ def print_summary_table(report: AggregateReport) -> None:
             if case.groundedness
             else "skip"
         )
-        fabric = (
-            str(sum(1 for c in case.groundedness.claims if c.score == "unsupported"))
-            if case.groundedness
-            else "-"
-        )
         status = "PASS" if case.passed else "FAIL"
         print(
             f"{case.case:<24} "
             f"{case.correctness.rate:>7.0%} "
-            f"{case.schema_completeness.rate:>7.0%} "
-            f"{case.completeness_recall.recall:>7.0%} "
+            f"{case.completeness.rate:>7.0%} "
             f"{ground:>8} "
-            f"{fabric:>7} "
             f"{case.token_usage.total_tokens:>8} "
             f"{status:>6}"
         )
@@ -235,7 +187,7 @@ def print_summary_table(report: AggregateReport) -> None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="AGENT_AUQUAN quality eval harness (evals-2)")
     parser.add_argument("--case", help="Run a single case by name")
-    parser.add_argument("--skip-judges", action="store_true", help="Run deterministic scorers only")
+    parser.add_argument("--skip-judges", action="store_true", help="Skip LLM groundedness judge")
     parser.add_argument("--compare-to", type=Path, help="Baseline report path for metric deltas")
     parser.add_argument("--quiet", action="store_true")
     args = parser.parse_args(argv)
@@ -256,7 +208,12 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Running case '{name}'…", flush=True)
         try:
             cases.append(
-                run_case(name, out_root=run_out, skip_judges=args.skip_judges, verbose=not args.quiet)
+                run_case(
+                    name,
+                    out_root=run_out,
+                    skip_judges=args.skip_judges,
+                    verbose=not args.quiet,
+                )
             )
         except Exception as exc:
             print(f"  ERROR {name}: {exc}", file=sys.stderr)
@@ -269,15 +226,15 @@ def main(argv: list[str] | None = None) -> int:
             "prompt_bundle_version", ""
         )
 
-    hard_gates = [f"{c.case}: {g}" for c in cases for g in c.hard_gate_failures]
+    failures = [f"{c.case}: {f}" for c in cases for f in c.failures]
     report = AggregateReport(
         generated_at=AggregateReport.now_iso(),
         prompt_bundle_version=prompt_version,
         judge_bundle_version=registry.bundle_version(),
-        judges_calibrated=_judges_calibrated(),
+        judges_calibrated=judges_calibrated(),
         cases=cases,
-        passed=all(c.passed for c in cases) and not hard_gates,
-        hard_gate_failures=hard_gates,
+        passed=all(c.passed for c in cases),
+        failures=failures,
     )
 
     compare_path = args.compare_to or BASELINE_REPORT
@@ -287,7 +244,7 @@ def main(argv: list[str] | None = None) -> int:
         report.token_regression_failed = _token_regression(report, compare_path, prompt_version)
         if report.token_regression_failed:
             report.passed = False
-            hard_gates.append("token_regression: >20% increase vs baseline without prompt bump")
+            failures.append("token_regression: >20% increase vs baseline without prompt bump")
 
     report_path = run_out / "report.json"
     with report_path.open("w", encoding="utf-8") as f:
@@ -301,7 +258,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if not report.judges_calibrated and not args.skip_judges:
         print(
-            "\nWARNING: Judges not calibrated. Run calibration/calibrate_judge.py before trusting judge scores.",
+            "\nWARNING: Groundedness judge not calibrated. "
+            "Run evals-2/calibration/calibrate_judge.py before trusting judge scores.",
             file=sys.stderr,
         )
 

@@ -1,0 +1,19 @@
+# AGENT_AUQUAN pipeline log — 2026-07-30T22:46:58Z
+agent=AGENT_AUQUAN
+company=Redwood Analytics
+docs_dir=/Users/uddesh/Codes/project-redwood-case/docs
+model=claude-sonnet-4-6
+prompt_bundle=memo-agent-prompts@1.1.0
+clarify: discovered 3 file(s): banker_call.txt, cim_excerpt.txt, financials.txt
+ClarifyStage completed in 0ms
+ingestion: loaded 3 document(s)
+IngestionStage completed in 0ms
+extraction: LLM call for banker_call.txt
+extraction: LLM call for cim_excerpt.txt
+extraction: LLM call for financials.txt
+extraction: merged 23 metric(s), 23 claim(s)
+ExtractionStage completed in 63907ms
+consistency: 16 issue(s) flagged
+ConsistencyStage completed in 0ms
+analysis: memo JSON validated
+AnalysisStage completed in 38902ms

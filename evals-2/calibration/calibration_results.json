@@ -1,7 +1,41 @@
 {
-  "calibration_run_at": "2026-07-30T20:52:03Z",
-  "agreement_rate": 0.8,
-  "agreements": 4,
+  "calibration_run_at": "2026-07-31T13:21:26Z",
+  "judge": "groundedness",
+  "judge_bundle_version": "1.0.0",
+  "agreement_rate": 1.0,
+  "agreements": 5,
   "total": 5,
-  "judge_model": "claude-sonnet-4-6"
+  "judge_model": "claude-sonnet-4-6",
+  "samples": [
+    {
+      "id": "grounded_supported_1",
+      "expected": "supported",
+      "got": "supported",
+      "match": true
+    },
+    {
+      "id": "grounded_unsupported_1",
+      "expected": "unsupported",
+      "got": "unsupported",
+      "match": true
+    },
+    {
+      "id": "grounded_partial_1",
+      "expected": "partially_supported",
+      "got": "partially_supported",
+      "match": true
+    },
+    {
+      "id": "grounded_supported_2",
+      "expected": "supported",
+      "got": "supported",
+      "match": true
+    },
+    {
+      "id": "grounded_unsupported_2",
+      "expected": "unsupported",
+      "got": "unsupported",
+      "match": true
+    }
+  ]
 }

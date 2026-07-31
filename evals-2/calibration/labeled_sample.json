@@ -14,38 +14,34 @@
     "company": "Northwind Ledger Co",
     "claim": "NRR is 115% based on teaser.txt",
     "source_file": "teaser.txt",
-    "source_text": "Revenue scale, retention metrics... were not provided in this teaser.",
+    "source_text": "Revenue scale, retention metrics, and customer concentration were not provided in this teaser.",
     "expected_score": "unsupported"
   },
   {
-    "id": "content_substantive_1",
-    "judge": "completeness_content",
-    "company": "Ridgeline Softworks",
-    "field_name": "sections.business_model.summary",
-    "field_content": "Ridgeline sells vertical workflow software to mid-market manufacturers with ARR of $42M and 240 customers.",
-    "source_bundle": "CIM describes manufacturing workflow software. ARR $42M, 240 customers.",
-    "expected_score": 5
+    "id": "grounded_partial_1",
+    "judge": "groundedness",
+    "company": "Harbor Stack Systems",
+    "claim": "The business has strong recurring revenue momentum per cim_excerpt.txt",
+    "source_file": "cim_excerpt.txt",
+    "source_text": "ARR: $42M. NRR: 118%. Gross logo churn: 8%.",
+    "expected_score": "partially_supported"
   },
   {
-    "id": "content_generic_1",
-    "judge": "completeness_content",
+    "id": "grounded_supported_2",
+    "judge": "groundedness",
     "company": "Ridgeline Softworks",
-    "field_name": "sections.business_model.summary",
-    "field_content": "The company operates in a competitive SaaS market with strong growth potential.",
-    "source_bundle": "CIM describes manufacturing workflow software. ARR $42M, 240 customers.",
-    "expected_score": 1
+    "claim": "NRR is 118% per financials_summary.txt",
+    "source_file": "financials_summary.txt",
+    "source_text": "Net revenue retention (NRR): 118%",
+    "expected_score": "supported"
   },
   {
-    "id": "ai_native_marketing_1",
-    "judge": "ai_native_verdict",
-    "company": "PromptWrap Inc",
-    "verdict": "marketing",
-    "summary": "Product is a thin ChatGPT wrapper with no proprietary model.",
-    "evidence_for": "[]",
-    "evidence_against": "[\"Uses OpenAI API directly\", \"No training data moat\"]",
-    "expected_verdict": "marketing_not_substantive",
-    "source_bundle": "Marketing claims AI-native. Engineering notes describe OpenAI API wrapper.",
-    "expected_score": 5,
-    "verdict_correct": true
+    "id": "grounded_unsupported_2",
+    "judge": "groundedness",
+    "company": "Northwind Ledger Co",
+    "claim": "Top customer represents 25% of ARR per teaser.txt",
+    "source_file": "teaser.txt",
+    "source_text": "Northwind Ledger Co provides AP automation for mid-market firms. No financial metrics disclosed.",
+    "expected_score": "unsupported"
   }
 ]

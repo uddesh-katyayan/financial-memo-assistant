@@ -1,0 +1,86 @@
+IC CREDIT MEMO — Redwood Analytics
+Generated: 2025-07-14T08:00:00Z
+Agent: AGENT_AUQUAN
+
+ASSUMPTIONS
+  • Base-case ARR set at $18.2M (internal financials.txt; more precise than CIM's $18.0M).
+  • LTM Adjusted EBITDA set at -$1.7M (conservative; SBC add-back of $0.5M unverified).
+  • Forward EBITDA set at $1.6M per management case; Q3 2026 breakeven assumed achievable.
+  • Net debt set at $48M post-transaction (financials.txt); CIM pre-tx 'no debt' is pre-close.
+  • Gross logo churn set at 6.3% annualised (financials.txt; annualisation confirmed vs. banker's unconfirmed 6%).
+
+BUSINESS MODEL
+  Vertical SaaS for mid-market commercial real estate operators; annual contracts, 90-day implementation cycle, 71% gross margin. $18.2M ARR, 142 customers, avg ACV ~$128K. Revenue recognised on completion, causing ARR-to-GAAP lag.
+  Growth drivers:
+    - 34% YoY ARR growth; +38 net new logos in FY2025
+    - 118% NRR driven by AI upsell (40% of new ACV)
+    - Land-and-expand within enterprise multi-site operators
+    - Greenfield TAM in under-penetrated mid-market CRE
+  One-off flags:
+    - ~$2M Q4 expansion ARR from two enterprise multi-site add-ons flagged as potentially non-recurring
+    - GAAP revenue ($16.1M) lags ARR ($18.2M) due to implementation delays
+    - Q4 revenue spike concentration risk — two clients drove outsized expansion
+    - CAC payback ~22 months; current EBITDA loss limits organic reinvestment
+
+LEVERAGE
+  Pro-forma net debt (USDm): 48.0
+  LTM EBITDA (USDm): -1.7
+  Forward EBITDA (USDm): 1.6
+  Net leverage (LTM): N/M (LTM EBITDA negative)
+  Net leverage (forward): ~30x ($48M / $1.6M)
+  Banker's '4x on forward EBITDA' framing is non-standard and misleading; true forward net leverage is ~30x. Leverage is entirely dependent on management's unverified Q3 2026 breakeven. Unitranche at L+550 with $52M total debt; $4M cash assumed.
+
+ARR / NRR
+  ARR (USDm): 18.2
+  NRR (%): 118.0
+  Gross logo churn (%): 6.3
+  Red flags:
+    - ~$2M of ARR from two Q4 enterprise add-ons; recurring nature unconfirmed
+    - One notable churn: 15-property operator cited product complexity
+    - ARR ($18.2M) exceeds GAAP revenue ($16.1M); implementation lag creates recognition risk
+    - No cohort-level retention data provided; NRR durability unverifiable
+  Data inconsistencies:
+    - ARR: financials.txt $18.2M vs. CIM $18.0M; bridge math ties to $18.2M — definition/timing gap unreconciled.
+    - Adj. EBITDA: financials.txt -$1.7M vs. CIM -$1.2M; mgmt attributes $0.5M delta to SBC add-back (unverified).
+    - Gross logo churn: banker cited 6% (annualisation unconfirmed); financials.txt states 6.3% annualised — use 6.3%.
+    - Banker's '4x leverage' implies ~$13M forward EBITDA; actual implied forward EBITDA is $1.6M — ~30x is correct.
+
+RISKS
+  1. Extreme leverage on unproven forward EBITDA
+     ~30x forward net leverage depends entirely on mgmt's Q3 2026 breakeven; any slip renders debt service untenable.
+     Mitigation: Require detailed quarterly bridge to breakeven with covenant triggers at 90-day intervals; model downside with 50% EBITDA haircut.
+  2. ARR quality / Q4 concentration
+     ~$2M (11% of ARR) from two Q4 enterprise add-ons flagged as potentially non-recurring; cohort data absent.
+     Mitigation: Obtain signed MSAs and expansion order forms for both clients; confirm multi-year contractual commitment before IC.
+  3. Pre-profitability execution risk
+     LTM Adj. EBITDA -$1.7M; 22-month CAC payback; no downside scenario provided in CIM.
+     Mitigation: Stress-test with flat ARR growth; confirm cost structure flex; require CFO-certified rolling 13-week cash forecast.
+  4. Customer concentration and product complexity churn
+     142-logo base; one notable departure cited product complexity — suggestive of implementation/UX risk at scale.
+     Mitigation: Review full churn log; require NPS/CSAT data and CS headcount plan as condition to close.
+
+VALUATION
+  Implied ARR multiple: 6.1
+  Comp range: 6–9x (vertical SaaS, $10–30M ARR, 2024–2025 transactions)
+  Implied EV (USDm): 110.0
+  6.1x ARR sits at the low end of comps, consistent with a pre-profitability discount. Multiple is defensible only if Q4 ARR quality is confirmed and breakeven trajectory holds.
+
+AI DIFFERENTIATION
+  Verdict: mixed
+  AI positioning has plausible substance (proprietary training data, measurable ACV impact) but lacks third-party validation. Verdict is mixed pending benchmark data and technical diligence.
+  Evidence for:
+    - Fine-tuned LLM on proprietary lease data — not a generic API wrapper per mgmt
+    - AI features cited as primary NRR driver; ~40% of new ACV in FY2025
+    - Lease abstraction benchmarks vs. manual extraction referenced (one-pager pending)
+  Evidence against:
+    - No independent accuracy benchmarks shared; claims unverified at IC stage
+    - AI framing could reflect packaging of standard NLP tooling as 'AI-native'
+    - One-pager 'to follow' — material AI differentiation claims unsupported in corpus
+
+DATA GAPS
+  • Cohort retention / logo-level churn waterfall by vintage
+  • Signed expansion order forms for two Q4 enterprise add-ons
+  • Independent AI accuracy benchmarks vs. manual lease abstraction
+  • Detailed Q3 2026 breakeven bridge with quarterly cost assumptions
+  • Confirmation of SBC add-back methodology ($0.5M EBITDA delta)
+  • Debt service schedule and cash sweep mechanics for unitranche

@@ -7,18 +7,6 @@
       "versions": {
         "v1": "groundedness_judge_prompt.md"
       }
-    },
-    "completeness_content": {
-      "default_version": "v1",
-      "versions": {
-        "v1": "completeness_content_judge_prompt.md"
-      }
-    },
-    "ai_native_verdict": {
-      "default_version": "v1",
-      "versions": {
-        "v1": "ai_native_verdict_judge_prompt.md"
-      }
     }
   }
 }

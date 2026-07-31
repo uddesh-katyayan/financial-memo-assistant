@@ -44,5 +44,5 @@
     }
   ],
   "gaps_expected": [],
-  "schema_completeness_threshold": 0.85
+  "completeness_threshold": 0.85
 }

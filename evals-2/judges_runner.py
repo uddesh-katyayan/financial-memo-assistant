@@ -10,16 +10,23 @@ from typing import Any
 from agent_auquan.llm import LLMClient, LLMResponseError, make_client
 from agent_auquan.schema import MemoReport
 
-from report_schema import (
-    AiNativeJudgeScore,
-    CompletenessContentJudgeScore,
-    ContentJudgeScore,
-    GroundednessJudgeScore,
-    JudgeClaimScore,
-)
+from report_schema import GroundednessJudgeScore, JudgeClaimScore
 
 JUDGES_ROOT = Path(__file__).resolve().parent / "judges"
+CALIBRATION_FILE = Path(__file__).resolve().parent / "calibration" / "calibration_results.json"
 DEFAULT_JUDGE_MODEL_ENV = "EVAL_JUDGE_MODEL"
+
+
+def judges_calibrated() -> bool:
+    if not CALIBRATION_FILE.is_file():
+        return False
+    with CALIBRATION_FILE.open(encoding="utf-8") as f:
+        data = json.load(f)
+    if not data.get("calibration_run_at"):
+        return False
+    registry = JudgeRegistry()
+    recorded = str(data.get("judge_bundle_version", ""))
+    return recorded == registry.bundle_version()
 
 
 @dataclass
@@ -66,13 +73,10 @@ def _call_judge(client: LLMClient, system: str) -> dict[str, Any]:
     )
     if os.environ.get("MEMO_AGENT_MOCK_LLM") == "1":
         system_lower = system.lower()
-        if "ai-native verdict judge" in system_lower:
-            return {"score": 5, "rationale": "mock judge", "verdict_correct": True}
-        if "completeness content judge" in system_lower:
-            score = 1 if "competitive saas market" in system_lower else 5
-            return {"score": score, "rationale": "mock judge"}
-        if "not provided" in system_lower or "were not provided" in system_lower:
+        if "not provided" in system_lower or "no financial metrics disclosed" in system_lower:
             return {"score": "unsupported", "rationale": "mock judge"}
+        if "strong recurring revenue momentum" in system_lower:
+            return {"score": "partially_supported", "rationale": "mock judge"}
         return {"score": "supported", "rationale": "mock judge"}
 
     from anthropic import Anthropic
@@ -105,20 +109,6 @@ def _extract_claims(memo: dict[str, Any]) -> list[tuple[str, str]]:
         if match:
             claims.append((text, match.group(1)))
     return claims
-
-
-def _source_bundle(docs: dict[str, str], max_chars: int = 12000) -> str:
-    parts: list[str] = []
-    remaining = max_chars
-    for name, content in sorted(docs.items()):
-        chunk = f"--- {name} ---\n{content}\n"
-        if len(chunk) > remaining:
-            chunk = chunk[:remaining]
-        parts.append(chunk)
-        remaining -= len(chunk)
-        if remaining <= 0:
-            break
-    return "\n".join(parts)
 
 
 def run_groundedness_judge(
@@ -160,87 +150,5 @@ def run_groundedness_judge(
         claims=claims_out,
         groundedness_rate=supported / total if total else 1.0,
         fabrication_rate=unsupported / total if total else 0.0,
-        calibrated=calibrated,
-    )
-
-
-def run_completeness_content_judge(
-    memo: MemoReport | dict[str, Any],
-    docs: dict[str, str],
-    *,
-    company: str,
-    client: LLMClient | None = None,
-    calibrated: bool = False,
-) -> CompletenessContentJudgeScore:
-    data = memo.model_dump() if isinstance(memo, MemoReport) else memo
-    registry = JudgeRegistry()
-    client = client or make_client(model=os.environ.get(DEFAULT_JUDGE_MODEL_ENV))
-    bundle = _source_bundle(docs)
-    fields_to_grade = [
-        ("sections.business_model.summary", data.get("sections", {}).get("business_model", {}).get("summary", "")),
-        ("sections.risks", json.dumps(data.get("sections", {}).get("risks", []))[:3000]),
-    ]
-    scored: list[ContentJudgeScore] = []
-    for field_name, content in fields_to_grade:
-        if not content:
-            continue
-        prompt = registry.render(
-            "completeness_content",
-            company=company,
-            field_name=field_name,
-            field_content=content,
-            source_bundle=bundle,
-        )
-        result = _call_judge(client, prompt)
-        scored.append(
-            ContentJudgeScore(
-                field=field_name,
-                score=int(result.get("score", 1)),
-                rationale=str(result.get("rationale", "")),
-            )
-        )
-
-    avg = sum(s.score for s in scored) / len(scored) if scored else 0.0
-    return CompletenessContentJudgeScore(fields=scored, average_score=avg, calibrated=calibrated)
-
-
-def run_ai_native_judge(
-    memo: MemoReport | dict[str, Any],
-    docs: dict[str, str],
-    expected: dict[str, Any],
-    *,
-    company: str,
-    client: LLMClient | None = None,
-    calibrated: bool = False,
-) -> AiNativeJudgeScore | None:
-    expected_verdict = expected.get("ai_native_verdict_expected")
-    if not expected_verdict:
-        return None
-
-    data = memo.model_dump() if isinstance(memo, MemoReport) else memo
-    ai = data.get("sections", {}).get("ai_differentiation", {})
-    registry = JudgeRegistry()
-    client = client or make_client(model=os.environ.get(DEFAULT_JUDGE_MODEL_ENV))
-    prompt = registry.render(
-        "ai_native_verdict",
-        company=company,
-        verdict=str(ai.get("verdict", "")),
-        summary=str(ai.get("summary", "")),
-        evidence_for=json.dumps(ai.get("evidence_for", [])),
-        evidence_against=json.dumps(ai.get("evidence_against", [])),
-        expected_verdict=expected_verdict,
-        source_bundle=_source_bundle(docs),
-    )
-    result = _call_judge(client, prompt)
-    actual = ai.get("verdict")
-    passed = bool(result.get("verdict_correct", False)) or (
-        expected_verdict == "marketing_not_substantive" and actual == "marketing"
-    )
-    return AiNativeJudgeScore(
-        expected_verdict=expected_verdict,
-        actual_verdict=actual,
-        score=int(result.get("score", 1)),
-        rationale=str(result.get("rationale", "")),
-        passed=passed,
         calibrated=calibrated,
     )

@@ -24,9 +24,13 @@ class RunConfig:
     max_output_tokens: int = DEFAULT_MAX_OUTPUT_TOKENS
     max_llm_calls: int | None = DEFAULT_MAX_LLM_CALLS_INT
     verbose: bool = True
+    output_formats: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         if not self.company_name.strip():
             raise ValueError("--company is required")
         self.docs_dir = Path(self.docs_dir)
         self.out_dir = Path(self.out_dir)
+        self.output_formats = tuple(
+            dict.fromkeys(fmt.strip().lower() for fmt in self.output_formats if fmt.strip())
+        )
