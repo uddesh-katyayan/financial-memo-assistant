@@ -1,0 +1,103 @@
+{
+  "company": "Redwood",
+  "generated_at": "2025-01-27T06:00:00Z",
+  "assumptions": [
+    "ARR base-cased at ~$18.2M per financials.txt; CIM rounds to $18.0M — immaterial delta.",
+    "Forward EBITDA of $1.6M assumes Q3 2026 breakeven + H2 ramp per financials.txt and banker_call.txt.",
+    "Pro-forma net debt of ~$48M ($52M unitranche less ~$4M cash) per financials.txt.",
+    "Gross logo churn treated as 6.3% annualized per financials.txt; banker_call.txt was ambiguous on annualization.",
+    "~$2M of Q4 ARR expansion from two enterprise add-ons treated as potentially non-recurring per banker_call.txt."
+  ],
+  "sections": {
+    "business_model": {
+      "summary": "Vertical SaaS for mid-market CRE operators. Annual contracts, ~90-day implementation, 71% gross margin. Pre-profitability; management targets Q3 2026 breakeven.",
+      "growth_drivers": [
+        "New logo acquisition (104→142 customers, +37% YoY)",
+        "Net expansion within base (NRR 118%)",
+        "AI-driven lease abstraction increasing ACV",
+        "Multi-site enterprise upsells"
+      ],
+      "one_off_flags": [
+        "~$2M Q4 ARR from two enterprise multi-site add-ons",
+        "GAAP revenue ($16.1M) lags ARR due to implementation delays",
+        "Banker flagged Q4 spike warrants cohort review"
+      ]
+    },
+    "leverage": {
+      "current_net_debt_usd_m": 0.0,
+      "pro_forma_net_debt_usd_m": 48.0,
+      "ltm_ebitda_usd_m": -1.7,
+      "forward_ebitda_usd_m": 1.6,
+      "net_leverage_ltm": "NM (negative EBITDA)",
+      "net_leverage_forward": "~30x on $1.6M fwd EBITDA; banker/CIM claim ~4x is internally inconsistent",
+      "commentary": "Debt sized at $52M unitranche (L+550). Banker's 4x leverage claim requires ~$12M+ EBITDA, far above any disclosed figure. Actual forward leverage is ~30x on mgmt-case $1.6M EBITDA. Deal is an ARR-based leverage play, not cash-flow supported."
+    },
+    "arr_nrr_analysis": {
+      "arr_usd_m": 18.2,
+      "nrr_pct": 118.0,
+      "gross_logo_churn_pct": 6.3,
+      "red_flags": [
+        "~$2M Q4 expansion from two clients; sustainability uncertain",
+        "No cohort-level retention data provided",
+        "Banker vague on churn annualization methodology",
+        "CAC payback ~22mo vs negative EBITDA raises burn concern"
+      ],
+      "data_inconsistencies": [
+        "ARR: $18.0M (CIM) vs $18.2M (financials.txt) vs $18M (banker_call.txt)",
+        "LTM EBITDA: -$1.2M (CIM) vs -$1.7M (financials.txt); likely SBC add-back diff",
+        "Revenue: $13M run-rate (banker) vs $16.1M GAAP (financials) vs $18M ARR-implied (CIM)",
+        "Duplicate ARR bridge in financials.txt ($18.2M vs $28.2M); first bridge appears operative"
+      ]
+    },
+    "risks": [
+      {
+        "risk": "Extreme pro-forma leverage on thin EBITDA",
+        "detail": "~30x net leverage on $1.6M forward EBITDA; business is pre-profit with negative LTM EBITDA.",
+        "mitigation": "Underwrite to ARR coverage (~2.6x debt/ARR); require liquidity covenant and ARR-based maintenance test."
+      },
+      {
+        "risk": "Profitability path unproven",
+        "detail": "Management targets Q3 2026 breakeven but no detailed bridge or cost reduction plan disclosed.",
+        "mitigation": "Request granular opex build and monthly P&L forecasts; negotiate EBITDA milestone ratchets in docs."
+      },
+      {
+        "risk": "Customer concentration / lumpy expansion",
+        "detail": "~$2M Q4 ARR from two enterprise clients; a 15-property operator already churned citing complexity.",
+        "mitigation": "Obtain top-20 customer cohort data; stress-test ARR for loss of top 5 accounts."
+      },
+      {
+        "risk": "Data reliability across deal materials",
+        "detail": "Revenue, EBITDA, and leverage figures are inconsistent across banker call, CIM, and financials pack.",
+        "mitigation": "Require QoE with reconciled ARR-to-revenue bridge and normalized EBITDA walk before commitment."
+      }
+    ],
+    "valuation": {
+      "arr_multiple_implied": 6.1,
+      "comp_range_arr_multiple": "6x–9x (vertical SaaS, $10-30M ARR, 2024-25 transactions)",
+      "ev_usd_m_implied": 110.0,
+      "commentary": "6.1x ARR is low end of comp range, reflecting pre-profitability discount. At mid-range (7.5x), EV would be ~$136M — current pricing offers cushion if growth sustains."
+    },
+    "ai_differentiation": {
+      "verdict": "mixed",
+      "evidence_for": [
+        "Fine-tuned LLM for lease abstraction on proprietary data",
+        "AI features drive ~40% of new ACV in FY25",
+        "Banker stated 'not just a ChatGPT wrapper'"
+      ],
+      "evidence_against": [
+        "No accuracy benchmarks or third-party validation provided",
+        "AI retention-driver claim unsupported by cohort data",
+        "Competitive moat vs general LLM commoditization unclear"
+      ],
+      "summary": "AI positioning has substance (proprietary training data, meaningful ACV contribution) but lacks verification. Without benchmarks or cohort proof, differentiation vs. competitors using off-the-shelf LLMs is unconfirmed."
+    },
+    "data_gaps": [
+      "Cohort-level retention and expansion data",
+      "Detailed EBITDA bridge to breakeven",
+      "AI accuracy benchmarks / third-party validation",
+      "Top-20 customer concentration schedule",
+      "Reconciled ARR-to-GAAP revenue waterfall",
+      "Competitive landscape and win/loss analysis"
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+IC CREDIT MEMO — Ridgeline Softworks
+Generated: 2025-01-21T00:00:00Z
+Agent: AGENT_AUQUAN
+
+ASSUMPTIONS
+  • EBITDA of ~$10M is treated as forward estimate; leverage math implies a different LTM figure (per lender_call.txt).
+  • Stated 4.2x leverage used as management's pro-forma view despite arithmetic yielding 3.57x (per lender_call.txt).
+  • CIM and financials_summary.txt pertain to Summit Ledger Systems; only lender_call.txt provides Ridgeline data.
+  • Gross logo churn estimated at ~10% given 118% NRR and 240 customers, no explicit disclosure (per lender_call.txt).
+  • No cash balance disclosed; net debt assumed equal to total debt of $35.7M (per lender_call.txt).
+
+BUSINESS MODEL
+  Ridgeline is a B2B SaaS workflow-automation platform with 240 customers and $42M ARR. Revenue is subscription-based with strong NRR of 118%, concentrated in healthcare vertical.
+  Growth drivers:
+    - NRR-driven seat/module expansion at 118%
+    - LedgerBridge acquisition cross-sell opportunity
+    - Healthcare vertical deepening
+    - New logo additions across mid-market
+  One-off flags:
+    - LedgerBridge integration still in progress
+    - No breakout of organic vs acquired ARR
+
+LEVERAGE
+  Pro-forma net debt (USDm): 35.7
+  LTM EBITDA (USDm): None
+  Forward EBITDA (USDm): 10.0
+  Net leverage (LTM): None
+  Net leverage (forward): 3.6x–4.2x
+  Debt is $35.7M; management quotes 4.2x but math on $10M EBITDA yields 3.57x. Discrepancy may reflect LTM vs forward EBITDA or add-backs. No cash disclosed, so net debt assumed equal to gross debt.
+
+ARR / NRR
+  ARR (USDm): 42.0
+  NRR (%): 118.0
+  Gross logo churn (%): None
+  Red flags:
+    - Top customer = 12% of ARR; concentration risk
+    - Healthcare vertical concentration flagged
+    - No cohort-level retention data provided
+    - Gross churn not disclosed
+  Data inconsistencies:
+    - Leverage stated 4.2x but $35.7M/$10M = 3.57x; EBITDA basis unclear (lender_call.txt)
+    - CIM and financials_summary.txt are for Summit Ledger Systems, not Ridgeline
+    - No organic vs acquired ARR split available
+
+RISKS
+  1. Customer & vertical concentration
+     Top customer is 12% of ARR and healthcare vertical is dominant, creating revenue fragility.
+     Mitigation: Negotiate diversification covenants; diligence pipeline outside healthcare and top-10 account dependency.
+  2. LedgerBridge integration execution
+     Integration is ongoing; delays could impair cross-sell thesis and distract management.
+     Mitigation: Milestone-linked earn-out or holdback; require quarterly integration KPI reporting.
+  3. Key person risk around CTO
+     CTO identified as critical to product roadmap; departure could stall development.
+     Mitigation: Require retention package, key-man insurance, and succession planning as closing condition.
+  4. Limited data transparency
+     Only one source file pertains to Ridgeline; cohort, churn, and EBITDA detail are missing.
+     Mitigation: Request full cohort retention schedules, audited financials, and EBITDA bridge before commitment.
+
+VALUATION
+  Implied ARR multiple: 8.5
+  Comp range: 6x–12x
+  Implied EV (USDm): 357.0
+  At $42M ARR an 8.5x multiple implies ~$357M EV, mid-range for vertical SaaS with 118% NRR. Validate against public comps given healthcare focus.
+
+AI DIFFERENTIATION
+  Verdict: marketing
+  AI-native positioning appears to be marketing. Lender call notes product is workflow automation, not genuinely AI-driven. No proprietary AI IP was cited.
+  Evidence for:
+    - Company markets itself as AI-native platform
+    - Workflow automation could embed ML models
+  Evidence against:
+    - Lender call explicitly says 'not really AI-native'
+    - Core product is rule-based workflow automation
+    - No proprietary model or AI IP disclosed
+
+DATA GAPS
+  • Cohort-level retention and churn schedules
+  • Audited financial statements for Ridgeline
+  • EBITDA bridge and add-back detail
+  • Organic vs acquired ARR breakdown
+  • Cash balance and net debt reconciliation
+  • Customer contract term and renewal profile

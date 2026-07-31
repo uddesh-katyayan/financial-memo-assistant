@@ -28,7 +28,6 @@ class Document:
 class ClarifyResult:
     ready: bool
     assumptions: list[str] = field(default_factory=list)
-    questions: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
     files_discovered: list[str] = field(default_factory=list)
 

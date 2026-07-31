@@ -1,0 +1,99 @@
+{
+  "company": "Ridgeline Softworks",
+  "generated_at": "2025-01-15T12:00:00Z",
+  "assumptions": [
+    "ARR treated as $42M; trivial rounding difference across sources (per cim_excerpt.txt, financials_summary.txt).",
+    "Forward net leverage assumed 3.57x (math on stated figures); 4.2x likely includes unfunded commitments or is a typo (per financials_summary.txt).",
+    "LedgerBridge tuck-in contribution not separately disclosed; assumed immaterial to LTM EBITDA (per cim_excerpt.txt).",
+    "No current net debt figure provided; pro-forma net debt of $35.7M used as post-deal baseline (per financials_summary.txt).",
+    "AI capabilities are rules-based with optional ML; not treated as AI-native (per product_overview.txt)."
+  ],
+  "sections": {
+    "business_model": {
+      "summary": "Vertical SaaS platform for mid-market manufacturers automating procurement, inventory reconciliation, and supplier onboarding. Cloud-hosted, 6–10 week implementation, 82% gross margin. Expanded AP automation via LedgerBridge acquisition in Q3 2025.",
+      "growth_drivers": [
+        "118% NRR—strong upsell/expansion within base",
+        "LedgerBridge tuck-in adds AP automation cross-sell",
+        "Deepening vertical penetration in manufacturing",
+        "Mgmt-case ~18% EBITDA growth YoY"
+      ],
+      "one_off_flags": [
+        "LedgerBridge acquisition may inflate recent ARR adds",
+        "No disclosure of organic vs inorganic ARR split"
+      ]
+    },
+    "leverage": {
+      "current_net_debt_usd_m": null,
+      "pro_forma_net_debt_usd_m": 35.7,
+      "ltm_ebitda_usd_m": 8.5,
+      "forward_ebitda_usd_m": 10.0,
+      "net_leverage_ltm": "4.2x",
+      "net_leverage_forward": "3.57x (calculated); 4.2x (stated)",
+      "commentary": "LTM leverage is 4.2x ($35.7M / $8.5M). Stated forward leverage of 4.2x is inconsistent with $35.7M / $10.0M = 3.57x. Gap may reflect additional debt facilities or a typo; diligence needed on final debt quantum."
+    },
+    "arr_nrr_analysis": {
+      "arr_usd_m": 42.0,
+      "nrr_pct": 118.0,
+      "gross_logo_churn_pct": 7.5,
+      "red_flags": [
+        "7.5% logo churn is above-average for vertical SaaS",
+        "No cohort-level or vintage retention data provided",
+        "Top customer = 12% ARR; meaningful single-name risk",
+        "Healthcare vertical = 35% ARR; sector concentration"
+      ],
+      "data_inconsistencies": [
+        "Forward leverage stated 4.2x vs calculated 3.57x ($35.7M/$10.0M); see financials_summary.txt",
+        "ARR shown as $42.0M (CIM) vs $42M (financials); immaterial rounding"
+      ]
+    },
+    "risks": [
+      {
+        "risk": "Customer concentration",
+        "detail": "Top customer is 12% of ARR; loss would materially impact revenue and covenant headroom.",
+        "mitigation": "Verify contract tenor/renewal dates; model downside with top-3 loss scenario."
+      },
+      {
+        "risk": "Healthcare vertical concentration (~35% ARR)",
+        "detail": "Regulatory or reimbursement shifts in healthcare manufacturing could pressure a large ARR cohort.",
+        "mitigation": "Assess pipeline diversification into other manufacturing sub-verticals; track vertical mix trend."
+      },
+      {
+        "risk": "Key-person / CTO dependency",
+        "detail": "Engineering is founder-led; CTO is central to product roadmap and technical direction.",
+        "mitigation": "Negotiate key-man provisions; evaluate depth of engineering bench and succession plan."
+      },
+      {
+        "risk": "Leverage math discrepancy / hidden debt",
+        "detail": "Stated 4.2x forward leverage doesn't reconcile to disclosed figures, suggesting possible undisclosed obligations.",
+        "mitigation": "Request full pro-forma debt schedule including revolver draws, earn-outs, and unfunded commitments."
+      }
+    ],
+    "valuation": {
+      "arr_multiple_implied": null,
+      "comp_range_arr_multiple": "5x–9x",
+      "ev_usd_m_implied": null,
+      "commentary": "Vertical SaaS comps for mid-market manufacturing trade 5x–9x ARR. At $42M ARR, implied EV range is $210M–$378M; position within range depends on leverage clarity and NRR durability."
+    },
+    "ai_differentiation": {
+      "verdict": "marketing",
+      "evidence_for": [
+        "Optional ML-assisted document classification feature",
+        "Automation of procurement approvals and workflows"
+      ],
+      "evidence_against": [
+        "Product overview: rules-based, not AI-native",
+        "Management does not position as AI-native platform",
+        "Differentiation is vertical workflow depth, not AI"
+      ],
+      "summary": "AI positioning is thin; core automation is rules-based with a lightweight ML add-on. True moat is vertical manufacturing workflow depth, not proprietary AI."
+    },
+    "data_gaps": [
+      "Organic vs inorganic ARR breakdown",
+      "Cohort / vintage retention data",
+      "Full pro-forma debt schedule",
+      "Current (pre-deal) net debt figure",
+      "LedgerBridge revenue and cost contribution",
+      "Contract duration / renewal schedule detail"
+    ]
+  }
+}

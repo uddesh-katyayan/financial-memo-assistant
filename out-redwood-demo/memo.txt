@@ -1,0 +1,85 @@
+IC CREDIT MEMO — Redwood
+Generated: 2025-01-27T06:00:00Z
+Agent: AGENT_AUQUAN
+
+ASSUMPTIONS
+  • ARR base-cased at $18.2M per financials.txt; CIM rounds to $18.0M (immaterial delta).
+  • LTM Adj. EBITDA of ($1.7M) per financials.txt used; CIM's ($1.2M) likely excludes SBC add-back per financials.txt.
+  • Forward EBITDA of $1.6M assumes Q3 2026 breakeven and H2 ramp per financials.txt and banker_call.txt.
+  • Pro-forma net debt of ~$48M ($52M debt less ~$4M cash) per financials.txt; CIM shows no pre-deal debt per cim_excerpt.txt.
+  • Gross logo churn of 6.3% annualized per financials.txt; banker_call.txt figure (~6%) was vague on annualization.
+
+BUSINESS MODEL
+  Vertical SaaS for mid-market CRE operators: AI-assisted lease abstraction, portfolio analytics, tenant comms. Annual contracts, ~90-day implementation, 71% gross margin. 142 customers, avg ACV ~$128k.
+  Growth drivers:
+    - 34% YoY revenue growth (FY25)
+    - Customer count up 37% (104→142)
+    - NRR of 118% driving organic expansion
+    - AI features ~40% of new ACV in FY25
+  One-off flags:
+    - ~$2M Q4 ARR from two enterprise add-ons
+    - Banker flagged Q4 spike as potentially non-recurring
+    - GAAP revenue ($16.1M) lags ARR due to impl. delays
+
+LEVERAGE
+  Pro-forma net debt (USDm): 48.0
+  LTM EBITDA (USDm): -1.7
+  Forward EBITDA (USDm): 1.6
+  Net leverage (LTM): NM (negative EBITDA)
+  Net leverage (forward): ~30x on $1.6M fwd EBITDA
+  Company is unlevered pre-deal; $52M unitranche (L+550) creates ~$48M net debt post-close. Banker/CIM claim '4x leverage' is framed on run-rate revenue, not EBITDA — actual forward EBITDA leverage is ~30x. Debt serviceability depends entirely on achieving breakeven by Q3 2026.
+
+ARR / NRR
+  ARR (USDm): 18.2
+  NRR (%): 118.0
+  Gross logo churn (%): 6.3
+  Red flags:
+    - ~$2M of ARR from Q4 enterprise add-ons may be one-time
+    - 15-property operator churned citing product complexity
+    - CAC payback ~22 months; S&M is 38% of revenue
+    - GAAP revenue trails ARR by $2.1M (impl. delays)
+  Data inconsistencies:
+    - ARR: $18.0M (CIM) vs $18.2M (financials) vs $18M (banker)
+    - Adj. EBITDA: ($1.2M) CIM vs ($1.7M) financials — SBC add-back treatment
+    - Banker cited $13M run-rate revenue vs $16.1M GAAP; may exclude Q4 cohort
+    - CIM shows $0 debt pre-deal; financials show $52M pro-forma — CIM is pre-transaction
+
+RISKS
+  1. Extreme forward leverage on unproven EBITDA
+     ~30x net leverage on $1.6M forward EBITDA that assumes breakeven by Q3 2026, which has not been achieved yet.
+     Mitigation: Negotiate covenants tied to quarterly EBITDA milestones; require cash sweep if breakeven target slips.
+  2. ARR concentration and Q4 one-off risk
+     ~$2M (~11% of ARR) from two Q4 enterprise deals flagged by banker as potentially non-recurring.
+     Mitigation: Diligence contract terms of the two deals; confirm multi-year commitments and renewal clauses.
+  3. Pre-profitability with high S&M burn
+     S&M of $6.2M (38% of revenue) with 22-month CAC payback; negative EBITDA and no clear cost reduction plan.
+     Mitigation: Model downside with flat S&M spend; stress-test cash runway under delayed breakeven scenarios.
+  4. Customer churn and product complexity
+     6.3% gross logo churn with a notable loss citing product complexity; mid-market CRE base may be fickle.
+     Mitigation: Request cohort-level retention data and customer satisfaction scores; assess implementation support capacity.
+
+VALUATION
+  Implied ARR multiple: 6.1
+  Comp range: 6–9x (vertical SaaS $10–30M ARR, 2024–2025 deals)
+  Implied EV (USDm): 110.0
+  6.1x ARR sits at the low end of comps, reflecting pre-profitability discount. Justifiable only if NRR sustains >115% and breakeven is credibly achievable.
+
+AI DIFFERENTIATION
+  Verdict: mixed
+  Proprietary training data and 40% ACV contribution suggest real product value, but absent benchmarks and competitive analysis, the moat remains unproven. Verdict: plausible but unverified.
+  Evidence for:
+    - Fine-tuned LLM on proprietary lease data, not a wrapper
+    - AI features drove ~40% of new ACV in FY25
+    - AI cited as primary retention driver by CIM
+  Evidence against:
+    - No accuracy benchmarks provided; one-pager pending
+    - Differentiation claim unverified by third party
+    - Unclear moat if competitors adopt similar LLMs
+
+DATA GAPS
+  • AI accuracy benchmarks / one-pager
+  • Cohort-level retention and expansion data
+  • Detailed path-to-profitability model
+  • Contract terms for two Q4 enterprise deals
+  • Forward EBITDA bridge and cost reduction plan
+  • Customer concentration (top 10 % of ARR)

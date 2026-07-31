@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IC Credit Memo — Redwood</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f4ef;
+      --paper: #ffffff;
+      --ink: #1f2933;
+      --muted: #5f6c7b;
+      --accent: #0f4c5c;
+      --border: #d9e2ec;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    main {
+      max-width: 920px;
+      margin: 2rem auto;
+      padding: 2.5rem;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 40px rgba(15, 76, 92, 0.08);
+    }
+    header {
+      border-bottom: 3px solid var(--accent);
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+    }
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: 1.9rem;
+      color: var(--accent);
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+    }
+    section {
+      margin: 2rem 0;
+    }
+    h2 {
+      font-size: 1.15rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.35rem;
+      margin-bottom: 1rem;
+    }
+    h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1rem;
+    }
+    p { margin: 0.5rem 0; }
+    ul {
+      margin: 0.5rem 0 0.5rem 1.25rem;
+      padding: 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.95rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      width: 38%;
+      background: #f0f4f8;
+      font-weight: 600;
+    }
+    .risk {
+      border-left: 3px solid var(--accent);
+      padding: 0.25rem 0 0.25rem 1rem;
+      margin: 1rem 0;
+    }
+    .verdict {
+      display: inline-block;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background: #e3f2f5;
+      color: var(--accent);
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .muted { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>IC Credit Memo — Redwood</h1>
+      <p class="meta">Generated: 2025-01-27T06:00:00Z · Agent: AGENT_AUQUAN</p>
+    </header>
+
+    <section>
+      <h2>Assumptions</h2>
+      <ul><li>ARR base-cased at ~$18.2M per financials.txt; CIM rounds to $18.0M — immaterial delta.</li><li>Forward EBITDA of $1.6M assumes Q3 2026 breakeven + H2 ramp per financials.txt and banker_call.txt.</li><li>Pro-forma net debt of ~$48M ($52M unitranche less ~$4M cash) per financials.txt.</li><li>Gross logo churn treated as 6.3% annualized per financials.txt; banker_call.txt was ambiguous on annualization.</li><li>~$2M of Q4 ARR expansion from two enterprise add-ons treated as potentially non-recurring per banker_call.txt.</li></ul>
+    </section>
+
+    <section>
+      <h2>Business Model</h2>
+      <p>Vertical SaaS for mid-market CRE operators. Annual contracts, ~90-day implementation, 71% gross margin. Pre-profitability; management targets Q3 2026 breakeven.</p>
+      <h3>Growth drivers</h3>
+      <ul><li>New logo acquisition (104→142 customers, +37% YoY)</li><li>Net expansion within base (NRR 118%)</li><li>AI-driven lease abstraction increasing ACV</li><li>Multi-site enterprise upsells</li></ul>
+      <h3>One-off flags</h3>
+      <ul><li>~$2M Q4 ARR from two enterprise multi-site add-ons</li><li>GAAP revenue ($16.1M) lags ARR due to implementation delays</li><li>Banker flagged Q4 spike warrants cohort review</li></ul>
+    </section>
+
+    <section>
+      <h2>Leverage</h2>
+      <table>
+        <tr><th scope="row">Pro-forma net debt (USDm)</th><td>48.0</td></tr>
+        <tr><th scope="row">LTM EBITDA (USDm)</th><td>-1.7</td></tr>
+        <tr><th scope="row">Forward EBITDA (USDm)</th><td>1.6</td></tr>
+        <tr><th scope="row">Net leverage (LTM)</th><td>NM (negative EBITDA)</td></tr>
+        <tr><th scope="row">Net leverage (forward)</th><td>~30x on $1.6M fwd EBITDA; banker/CIM claim ~4x is internally inconsistent</td></tr>
+      </table>
+      <p>Debt sized at $52M unitranche (L+550). Banker&#x27;s 4x leverage claim requires ~$12M+ EBITDA, far above any disclosed figure. Actual forward leverage is ~30x on mgmt-case $1.6M EBITDA. Deal is an ARR-based leverage play, not cash-flow supported.</p>
+    </section>
+
+    <section>
+      <h2>ARR / NRR</h2>
+      <table>
+        <tr><th scope="row">ARR (USDm)</th><td>18.2</td></tr>
+        <tr><th scope="row">NRR (%)</th><td>118.0</td></tr>
+        <tr><th scope="row">Gross logo churn (%)</th><td>6.3</td></tr>
+      </table>
+      <h3>Red flags</h3>
+      <ul><li>~$2M Q4 expansion from two clients; sustainability uncertain</li><li>No cohort-level retention data provided</li><li>Banker vague on churn annualization methodology</li><li>CAC payback ~22mo vs negative EBITDA raises burn concern</li></ul>
+      <h3>Data inconsistencies</h3>
+      <ul><li>ARR: $18.0M (CIM) vs $18.2M (financials.txt) vs $18M (banker_call.txt)</li><li>LTM EBITDA: -$1.2M (CIM) vs -$1.7M (financials.txt); likely SBC add-back diff</li><li>Revenue: $13M run-rate (banker) vs $16.1M GAAP (financials) vs $18M ARR-implied (CIM)</li><li>Duplicate ARR bridge in financials.txt ($18.2M vs $28.2M); first bridge appears operative</li></ul>
+    </section>
+
+    <section>
+      <h2>Risks</h2>
+      <article class="risk"><h3>1. Extreme pro-forma leverage on thin EBITDA</h3><p>~30x net leverage on $1.6M forward EBITDA; business is pre-profit with negative LTM EBITDA.</p><p><strong>Mitigation:</strong> Underwrite to ARR coverage (~2.6x debt/ARR); require liquidity covenant and ARR-based maintenance test.</p></article>
+<article class="risk"><h3>2. Profitability path unproven</h3><p>Management targets Q3 2026 breakeven but no detailed bridge or cost reduction plan disclosed.</p><p><strong>Mitigation:</strong> Request granular opex build and monthly P&amp;L forecasts; negotiate EBITDA milestone ratchets in docs.</p></article>
+<article class="risk"><h3>3. Customer concentration / lumpy expansion</h3><p>~$2M Q4 ARR from two enterprise clients; a 15-property operator already churned citing complexity.</p><p><strong>Mitigation:</strong> Obtain top-20 customer cohort data; stress-test ARR for loss of top 5 accounts.</p></article>
+<article class="risk"><h3>4. Data reliability across deal materials</h3><p>Revenue, EBITDA, and leverage figures are inconsistent across banker call, CIM, and financials pack.</p><p><strong>Mitigation:</strong> Require QoE with reconciled ARR-to-revenue bridge and normalized EBITDA walk before commitment.</p></article>
+    </section>
+
+    <section>
+      <h2>Valuation</h2>
+      <table>
+        <tr><th scope="row">Implied ARR multiple</th><td>6.1</td></tr>
+        <tr><th scope="row">Comp range</th><td>6x–9x (vertical SaaS, $10-30M ARR, 2024-25 transactions)</td></tr>
+        <tr><th scope="row">Implied EV (USDm)</th><td>110.0</td></tr>
+      </table>
+      <p>6.1x ARR is low end of comp range, reflecting pre-profitability discount. At mid-range (7.5x), EV would be ~$136M — current pricing offers cushion if growth sustains.</p>
+    </section>
+
+    <section>
+      <h2>AI Differentiation</h2>
+      <p><span class="verdict">mixed</span></p>
+      <p>AI positioning has substance (proprietary training data, meaningful ACV contribution) but lacks verification. Without benchmarks or cohort proof, differentiation vs. competitors using off-the-shelf LLMs is unconfirmed.</p>
+      <h3>Evidence for</h3>
+      <ul><li>Fine-tuned LLM for lease abstraction on proprietary data</li><li>AI features drive ~40% of new ACV in FY25</li><li>Banker stated &#x27;not just a ChatGPT wrapper&#x27;</li></ul>
+      <h3>Evidence against</h3>
+      <ul><li>No accuracy benchmarks or third-party validation provided</li><li>AI retention-driver claim unsupported by cohort data</li><li>Competitive moat vs general LLM commoditization unclear</li></ul>
+    </section>
+
+    <section>
+      <h2>Data Gaps</h2>
+      <ul><li>Cohort-level retention and expansion data</li><li>Detailed EBITDA bridge to breakeven</li><li>AI accuracy benchmarks / third-party validation</li><li>Top-20 customer concentration schedule</li><li>Reconciled ARR-to-GAAP revenue waterfall</li><li>Competitive landscape and win/loss analysis</li></ul>
+    </section>
+  </main>
+</body>
+</html>

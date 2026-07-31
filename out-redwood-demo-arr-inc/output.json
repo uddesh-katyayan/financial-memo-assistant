@@ -1,0 +1,103 @@
+{
+  "company": "Redwood",
+  "generated_at": "2025-01-27T06:00:00Z",
+  "assumptions": [
+    "ARR base-cased at $18.2M per financials.txt; CIM rounds to $18.0M (per cim_excerpt.txt).",
+    "LTM Adj. EBITDA assumed ($1.7M) per financials.txt; CIM's ($1.2M) likely excludes SBC add-back (per cim_excerpt.txt).",
+    "First ARR bridge ($13.4M→$18.2M) used; second bridge ($18.4M→$28.2M) treated as erroneous duplicate (per financials.txt).",
+    "$52M debt is new transaction debt; pre-deal company is unlevered (per banker_call.txt, cim_excerpt.txt, financials.txt).",
+    "Forward EBITDA of $1.6M relies on mgmt breakeven by Q3 2026; not yet demonstrated (per financials.txt, banker_call.txt)."
+  ],
+  "sections": {
+    "business_model": {
+      "summary": "Redwood is a vertical SaaS platform for mid-market CRE operators. Annual contracts, ~$128k ACV, 71% gross margin, 90-day implementation cycle. Pre-profitability with negative EBITDA.",
+      "growth_drivers": [
+        "New logo adds: 104→142 customers (+37% YoY)",
+        "Net expansion within base (118% NRR)",
+        "AI lease-abstraction features driving ~40% of new ACV",
+        "Multi-site upsell / expansion motion"
+      ],
+      "one_off_flags": [
+        "~$2M Q4 expansion from two clients, possibly non-recurring",
+        "Revenue-ARR gap ($16.1M vs $18.2M) due to impl. delays",
+        "34% YoY growth unverifiable — no prior-year revenue disclosed"
+      ]
+    },
+    "leverage": {
+      "current_net_debt_usd_m": 0.0,
+      "pro_forma_net_debt_usd_m": 48.0,
+      "ltm_ebitda_usd_m": -1.7,
+      "forward_ebitda_usd_m": 1.6,
+      "net_leverage_ltm": "NM (negative EBITDA)",
+      "net_leverage_forward": "~30x on $1.6M fwd EBITDA; mgmt frames as '4x run-rate revenue'",
+      "commentary": "Pre-deal unlevered; $52M unitranche at L+550 sizes to ~30x forward EBITDA. Banker/CIM claim of ~4x is misleading — it requires an undisclosed ~$12M EBITDA figure or redefines denominator as revenue. Actual leverage only de-risks if Q3 2026 breakeven is achieved."
+    },
+    "arr_nrr_analysis": {
+      "arr_usd_m": 18.2,
+      "nrr_pct": 118.0,
+      "gross_logo_churn_pct": 6.3,
+      "red_flags": [
+        "~$2M Q4 expansion flagged as potentially non-recurring",
+        "Logo churn unclear if annualized or trailing (banker vague)",
+        "Notable churn: 15-property operator left citing product complexity",
+        "22-month CAC payback is long for sub-scale SaaS"
+      ],
+      "data_inconsistencies": [
+        "ARR: $18.0M (CIM) vs $18.2M (financials) vs $18M (banker)",
+        "Adj. EBITDA: ($1.2M) CIM vs ($1.7M) financials — SBC add-back diff",
+        "Duplicate ARR bridge in financials.txt: second bridge shows $28.2M ending ARR, contradicts first",
+        "Banker's $13M run-rate revenue unexplained vs $18M ARR / $16.1M GAAP rev"
+      ]
+    },
+    "risks": [
+      {
+        "risk": "Extreme pro-forma leverage on unproven EBITDA",
+        "detail": "~30x forward EBITDA; LTM EBITDA negative; breakeven projected Q3 2026 but undemonstrated.",
+        "mitigation": "Require liquidity covenant, cash reserve, and milestone-based draw to limit downside exposure."
+      },
+      {
+        "risk": "Path to profitability is mgmt projection only",
+        "detail": "Forward $1.6M EBITDA assumes 12% margin on $13M rev — well below current ARR, logic unclear.",
+        "mitigation": "Diligence bottoms-up cost model; tie funding tranches to quarterly EBITDA targets."
+      },
+      {
+        "risk": "Customer concentration / one-off expansion risk",
+        "detail": "~$2M (~11% of ARR) from two Q4 enterprise expansions that may not recur.",
+        "mitigation": "Request named-account cohort data and multi-year contract terms for those two clients."
+      },
+      {
+        "risk": "Small customer base with meaningful churn",
+        "detail": "142 customers at 6.3% logo churn = ~9 logos/yr lost; losing a few large accounts materially impacts ARR.",
+        "mitigation": "Analyze churn by ACV band; confirm no top-10 accounts are at renewal risk in next 12 months."
+      }
+    ],
+    "valuation": {
+      "arr_multiple_implied": 6.1,
+      "comp_range_arr_multiple": "6x–9x ARR (vertical SaaS comps)",
+      "ev_usd_m_implied": 110.0,
+      "commentary": "6.1x ARR sits at low end of vertical SaaS range, reflecting pre-profitability discount. Reasonable if growth sustains; stretched if Q4 expansion proves one-off."
+    },
+    "ai_differentiation": {
+      "verdict": "mixed",
+      "evidence_for": [
+        "Fine-tuned LLM on proprietary lease data, not a wrapper",
+        "AI features = ~40% of new ACV in FY25",
+        "AI cited as primary retention driver by CIM"
+      ],
+      "evidence_against": [
+        "No accuracy benchmarks provided; promised follow-up only",
+        "Positioning language is generic ('AI-native')",
+        "Unclear moat if competitors fine-tune similar models"
+      ],
+      "summary": "AI features drive meaningful ACV and retention, suggesting real product value. However, no benchmarks have been shared and competitive defensibility is unproven — verdict is mixed until data arrives."
+    },
+    "data_gaps": [
+      "AI accuracy benchmarks (promised one-pager)",
+      "Prior-year ARR and revenue to verify 34% growth",
+      "Cohort-level retention by vintage and ACV band",
+      "Detailed cost build supporting Q3 2026 breakeven",
+      "Top-10 customer contract terms and renewal dates",
+      "Forward EBITDA bridge backing CIM's 4.2x claim"
+    ]
+  }
+}

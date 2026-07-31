@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IC Credit Memo — Ridgeline Softworks</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f4ef;
+      --paper: #ffffff;
+      --ink: #1f2933;
+      --muted: #5f6c7b;
+      --accent: #0f4c5c;
+      --border: #d9e2ec;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    main {
+      max-width: 920px;
+      margin: 2rem auto;
+      padding: 2.5rem;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 40px rgba(15, 76, 92, 0.08);
+    }
+    header {
+      border-bottom: 3px solid var(--accent);
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+    }
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: 1.9rem;
+      color: var(--accent);
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+    }
+    section {
+      margin: 2rem 0;
+    }
+    h2 {
+      font-size: 1.15rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.35rem;
+      margin-bottom: 1rem;
+    }
+    h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1rem;
+    }
+    p { margin: 0.5rem 0; }
+    ul {
+      margin: 0.5rem 0 0.5rem 1.25rem;
+      padding: 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.95rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      width: 38%;
+      background: #f0f4f8;
+      font-weight: 600;
+    }
+    .risk {
+      border-left: 3px solid var(--accent);
+      padding: 0.25rem 0 0.25rem 1rem;
+      margin: 1rem 0;
+    }
+    .verdict {
+      display: inline-block;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background: #e3f2f5;
+      color: var(--accent);
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .muted { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>IC Credit Memo — Ridgeline Softworks</h1>
+      <p class="meta">Generated: 2025-01-21T00:00:00Z · Agent: AGENT_AUQUAN</p>
+    </header>
+
+    <section>
+      <h2>Assumptions</h2>
+      <ul><li>EBITDA of ~$10M is treated as forward estimate; leverage math implies a different LTM figure (per lender_call.txt).</li><li>Stated 4.2x leverage used as management&#x27;s pro-forma view despite arithmetic yielding 3.57x (per lender_call.txt).</li><li>CIM and financials_summary.txt pertain to Summit Ledger Systems; only lender_call.txt provides Ridgeline data.</li><li>Gross logo churn estimated at ~10% given 118% NRR and 240 customers, no explicit disclosure (per lender_call.txt).</li><li>No cash balance disclosed; net debt assumed equal to total debt of $35.7M (per lender_call.txt).</li></ul>
+    </section>
+
+    <section>
+      <h2>Business Model</h2>
+      <p>Ridgeline is a B2B SaaS workflow-automation platform with 240 customers and $42M ARR. Revenue is subscription-based with strong NRR of 118%, concentrated in healthcare vertical.</p>
+      <h3>Growth drivers</h3>
+      <ul><li>NRR-driven seat/module expansion at 118%</li><li>LedgerBridge acquisition cross-sell opportunity</li><li>Healthcare vertical deepening</li><li>New logo additions across mid-market</li></ul>
+      <h3>One-off flags</h3>
+      <ul><li>LedgerBridge integration still in progress</li><li>No breakout of organic vs acquired ARR</li></ul>
+    </section>
+
+    <section>
+      <h2>Leverage</h2>
+      <table>
+        <tr><th scope="row">Pro-forma net debt (USDm)</th><td>35.7</td></tr>
+        <tr><th scope="row">LTM EBITDA (USDm)</th><td>—</td></tr>
+        <tr><th scope="row">Forward EBITDA (USDm)</th><td>10.0</td></tr>
+        <tr><th scope="row">Net leverage (LTM)</th><td>—</td></tr>
+        <tr><th scope="row">Net leverage (forward)</th><td>3.6x–4.2x</td></tr>
+      </table>
+      <p>Debt is $35.7M; management quotes 4.2x but math on $10M EBITDA yields 3.57x. Discrepancy may reflect LTM vs forward EBITDA or add-backs. No cash disclosed, so net debt assumed equal to gross debt.</p>
+    </section>
+
+    <section>
+      <h2>ARR / NRR</h2>
+      <table>
+        <tr><th scope="row">ARR (USDm)</th><td>42.0</td></tr>
+        <tr><th scope="row">NRR (%)</th><td>118.0</td></tr>
+        <tr><th scope="row">Gross logo churn (%)</th><td>—</td></tr>
+      </table>
+      <h3>Red flags</h3>
+      <ul><li>Top customer = 12% of ARR; concentration risk</li><li>Healthcare vertical concentration flagged</li><li>No cohort-level retention data provided</li><li>Gross churn not disclosed</li></ul>
+      <h3>Data inconsistencies</h3>
+      <ul><li>Leverage stated 4.2x but $35.7M/$10M = 3.57x; EBITDA basis unclear (lender_call.txt)</li><li>CIM and financials_summary.txt are for Summit Ledger Systems, not Ridgeline</li><li>No organic vs acquired ARR split available</li></ul>
+    </section>
+
+    <section>
+      <h2>Risks</h2>
+      <article class="risk"><h3>1. Customer &amp; vertical concentration</h3><p>Top customer is 12% of ARR and healthcare vertical is dominant, creating revenue fragility.</p><p><strong>Mitigation:</strong> Negotiate diversification covenants; diligence pipeline outside healthcare and top-10 account dependency.</p></article>
+<article class="risk"><h3>2. LedgerBridge integration execution</h3><p>Integration is ongoing; delays could impair cross-sell thesis and distract management.</p><p><strong>Mitigation:</strong> Milestone-linked earn-out or holdback; require quarterly integration KPI reporting.</p></article>
+<article class="risk"><h3>3. Key person risk around CTO</h3><p>CTO identified as critical to product roadmap; departure could stall development.</p><p><strong>Mitigation:</strong> Require retention package, key-man insurance, and succession planning as closing condition.</p></article>
+<article class="risk"><h3>4. Limited data transparency</h3><p>Only one source file pertains to Ridgeline; cohort, churn, and EBITDA detail are missing.</p><p><strong>Mitigation:</strong> Request full cohort retention schedules, audited financials, and EBITDA bridge before commitment.</p></article>
+    </section>
+
+    <section>
+      <h2>Valuation</h2>
+      <table>
+        <tr><th scope="row">Implied ARR multiple</th><td>8.5</td></tr>
+        <tr><th scope="row">Comp range</th><td>6x–12x</td></tr>
+        <tr><th scope="row">Implied EV (USDm)</th><td>357.0</td></tr>
+      </table>
+      <p>At $42M ARR an 8.5x multiple implies ~$357M EV, mid-range for vertical SaaS with 118% NRR. Validate against public comps given healthcare focus.</p>
+    </section>
+
+    <section>
+      <h2>AI Differentiation</h2>
+      <p><span class="verdict">marketing</span></p>
+      <p>AI-native positioning appears to be marketing. Lender call notes product is workflow automation, not genuinely AI-driven. No proprietary AI IP was cited.</p>
+      <h3>Evidence for</h3>
+      <ul><li>Company markets itself as AI-native platform</li><li>Workflow automation could embed ML models</li></ul>
+      <h3>Evidence against</h3>
+      <ul><li>Lender call explicitly says &#x27;not really AI-native&#x27;</li><li>Core product is rule-based workflow automation</li><li>No proprietary model or AI IP disclosed</li></ul>
+    </section>
+
+    <section>
+      <h2>Data Gaps</h2>
+      <ul><li>Cohort-level retention and churn schedules</li><li>Audited financial statements for Ridgeline</li><li>EBITDA bridge and add-back detail</li><li>Organic vs acquired ARR breakdown</li><li>Cash balance and net debt reconciliation</li><li>Customer contract term and renewal profile</li></ul>
+    </section>
+  </main>
+</body>
+</html>

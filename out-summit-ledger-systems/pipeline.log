@@ -1,0 +1,19 @@
+# AGENT_AUQUAN pipeline log — 2026-07-31T15:48:14Z
+agent=AGENT_AUQUAN
+company=Ridgeline Softworks
+docs_dir=/Users/uddesh/Codes/project-redwood-case/evals-2/cases/messy_real_world/docs
+model=claude-opus-4-6
+prompt_bundle=memo-agent-prompts@1.1.0
+clarify: discovered 3 file(s): cim_MESSY.txt, financials_summary.txt, lender_call.txt
+ClarifyStage completed in 0ms
+ingestion: loaded 3 document(s)
+IngestionStage completed in 0ms
+extraction: LLM call for cim_MESSY.txt
+extraction: LLM call for financials_summary.txt
+extraction: LLM call for lender_call.txt
+extraction: merged 5 metric(s), 6 claim(s)
+ExtractionStage completed in 20369ms
+consistency: 3 issue(s) flagged
+ConsistencyStage completed in 0ms
+analysis: memo JSON validated
+AnalysisStage completed in 29599ms

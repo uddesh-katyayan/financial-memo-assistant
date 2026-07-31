@@ -33,7 +33,6 @@ class ClarifyStage:
         context.clarify_result = ClarifyResult(
             ready=True,
             assumptions=assumptions,
-            questions=[],
             warnings=warnings,
             files_discovered=files,
         )

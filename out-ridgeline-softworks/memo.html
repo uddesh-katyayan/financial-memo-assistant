@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IC Credit Memo — Ridgeline Softworks</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f4ef;
+      --paper: #ffffff;
+      --ink: #1f2933;
+      --muted: #5f6c7b;
+      --accent: #0f4c5c;
+      --border: #d9e2ec;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    main {
+      max-width: 920px;
+      margin: 2rem auto;
+      padding: 2.5rem;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 40px rgba(15, 76, 92, 0.08);
+    }
+    header {
+      border-bottom: 3px solid var(--accent);
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+    }
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: 1.9rem;
+      color: var(--accent);
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+    }
+    section {
+      margin: 2rem 0;
+    }
+    h2 {
+      font-size: 1.15rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.35rem;
+      margin-bottom: 1rem;
+    }
+    h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1rem;
+    }
+    p { margin: 0.5rem 0; }
+    ul {
+      margin: 0.5rem 0 0.5rem 1.25rem;
+      padding: 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.95rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      width: 38%;
+      background: #f0f4f8;
+      font-weight: 600;
+    }
+    .risk {
+      border-left: 3px solid var(--accent);
+      padding: 0.25rem 0 0.25rem 1rem;
+      margin: 1rem 0;
+    }
+    .verdict {
+      display: inline-block;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background: #e3f2f5;
+      color: var(--accent);
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .muted { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>IC Credit Memo — Ridgeline Softworks</h1>
+      <p class="meta">Generated: 2025-01-15T12:00:00Z · Agent: AGENT_AUQUAN</p>
+    </header>
+
+    <section>
+      <h2>Assumptions</h2>
+      <ul><li>ARR treated as $42M; trivial rounding difference across sources (per cim_excerpt.txt, financials_summary.txt).</li><li>Forward net leverage assumed 3.57x (math on stated figures); 4.2x likely includes unfunded commitments or is a typo (per financials_summary.txt).</li><li>LedgerBridge tuck-in contribution not separately disclosed; assumed immaterial to LTM EBITDA (per cim_excerpt.txt).</li><li>No current net debt figure provided; pro-forma net debt of $35.7M used as post-deal baseline (per financials_summary.txt).</li><li>AI capabilities are rules-based with optional ML; not treated as AI-native (per product_overview.txt).</li></ul>
+    </section>
+
+    <section>
+      <h2>Business Model</h2>
+      <p>Vertical SaaS platform for mid-market manufacturers automating procurement, inventory reconciliation, and supplier onboarding. Cloud-hosted, 6–10 week implementation, 82% gross margin. Expanded AP automation via LedgerBridge acquisition in Q3 2025.</p>
+      <h3>Growth drivers</h3>
+      <ul><li>118% NRR—strong upsell/expansion within base</li><li>LedgerBridge tuck-in adds AP automation cross-sell</li><li>Deepening vertical penetration in manufacturing</li><li>Mgmt-case ~18% EBITDA growth YoY</li></ul>
+      <h3>One-off flags</h3>
+      <ul><li>LedgerBridge acquisition may inflate recent ARR adds</li><li>No disclosure of organic vs inorganic ARR split</li></ul>
+    </section>
+
+    <section>
+      <h2>Leverage</h2>
+      <table>
+        <tr><th scope="row">Pro-forma net debt (USDm)</th><td>35.7</td></tr>
+        <tr><th scope="row">LTM EBITDA (USDm)</th><td>8.5</td></tr>
+        <tr><th scope="row">Forward EBITDA (USDm)</th><td>10.0</td></tr>
+        <tr><th scope="row">Net leverage (LTM)</th><td>4.2x</td></tr>
+        <tr><th scope="row">Net leverage (forward)</th><td>3.57x (calculated); 4.2x (stated)</td></tr>
+      </table>
+      <p>LTM leverage is 4.2x ($35.7M / $8.5M). Stated forward leverage of 4.2x is inconsistent with $35.7M / $10.0M = 3.57x. Gap may reflect additional debt facilities or a typo; diligence needed on final debt quantum.</p>
+    </section>
+
+    <section>
+      <h2>ARR / NRR</h2>
+      <table>
+        <tr><th scope="row">ARR (USDm)</th><td>42.0</td></tr>
+        <tr><th scope="row">NRR (%)</th><td>118.0</td></tr>
+        <tr><th scope="row">Gross logo churn (%)</th><td>7.5</td></tr>
+      </table>
+      <h3>Red flags</h3>
+      <ul><li>7.5% logo churn is above-average for vertical SaaS</li><li>No cohort-level or vintage retention data provided</li><li>Top customer = 12% ARR; meaningful single-name risk</li><li>Healthcare vertical = 35% ARR; sector concentration</li></ul>
+      <h3>Data inconsistencies</h3>
+      <ul><li>Forward leverage stated 4.2x vs calculated 3.57x ($35.7M/$10.0M); see financials_summary.txt</li><li>ARR shown as $42.0M (CIM) vs $42M (financials); immaterial rounding</li></ul>
+    </section>
+
+    <section>
+      <h2>Risks</h2>
+      <article class="risk"><h3>1. Customer concentration</h3><p>Top customer is 12% of ARR; loss would materially impact revenue and covenant headroom.</p><p><strong>Mitigation:</strong> Verify contract tenor/renewal dates; model downside with top-3 loss scenario.</p></article>
+<article class="risk"><h3>2. Healthcare vertical concentration (~35% ARR)</h3><p>Regulatory or reimbursement shifts in healthcare manufacturing could pressure a large ARR cohort.</p><p><strong>Mitigation:</strong> Assess pipeline diversification into other manufacturing sub-verticals; track vertical mix trend.</p></article>
+<article class="risk"><h3>3. Key-person / CTO dependency</h3><p>Engineering is founder-led; CTO is central to product roadmap and technical direction.</p><p><strong>Mitigation:</strong> Negotiate key-man provisions; evaluate depth of engineering bench and succession plan.</p></article>
+<article class="risk"><h3>4. Leverage math discrepancy / hidden debt</h3><p>Stated 4.2x forward leverage doesn&#x27;t reconcile to disclosed figures, suggesting possible undisclosed obligations.</p><p><strong>Mitigation:</strong> Request full pro-forma debt schedule including revolver draws, earn-outs, and unfunded commitments.</p></article>
+    </section>
+
+    <section>
+      <h2>Valuation</h2>
+      <table>
+        <tr><th scope="row">Implied ARR multiple</th><td>—</td></tr>
+        <tr><th scope="row">Comp range</th><td>5x–9x</td></tr>
+        <tr><th scope="row">Implied EV (USDm)</th><td>—</td></tr>
+      </table>
+      <p>Vertical SaaS comps for mid-market manufacturing trade 5x–9x ARR. At $42M ARR, implied EV range is $210M–$378M; position within range depends on leverage clarity and NRR durability.</p>
+    </section>
+
+    <section>
+      <h2>AI Differentiation</h2>
+      <p><span class="verdict">marketing</span></p>
+      <p>AI positioning is thin; core automation is rules-based with a lightweight ML add-on. True moat is vertical manufacturing workflow depth, not proprietary AI.</p>
+      <h3>Evidence for</h3>
+      <ul><li>Optional ML-assisted document classification feature</li><li>Automation of procurement approvals and workflows</li></ul>
+      <h3>Evidence against</h3>
+      <ul><li>Product overview: rules-based, not AI-native</li><li>Management does not position as AI-native platform</li><li>Differentiation is vertical workflow depth, not AI</li></ul>
+    </section>
+
+    <section>
+      <h2>Data Gaps</h2>
+      <ul><li>Organic vs inorganic ARR breakdown</li><li>Cohort / vintage retention data</li><li>Full pro-forma debt schedule</li><li>Current (pre-deal) net debt figure</li><li>LedgerBridge revenue and cost contribution</li><li>Contract duration / renewal schedule detail</li></ul>
+    </section>
+  </main>
+</body>
+</html>

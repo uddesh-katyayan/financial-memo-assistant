@@ -1,0 +1,81 @@
+IC CREDIT MEMO — Ridgeline Softworks
+Generated: 2025-01-15T12:00:00Z
+Agent: AGENT_AUQUAN
+
+ASSUMPTIONS
+  • ARR treated as $42M; trivial rounding difference across sources (per cim_excerpt.txt, financials_summary.txt).
+  • Forward net leverage assumed 3.57x (math on stated figures); 4.2x likely includes unfunded commitments or is a typo (per financials_summary.txt).
+  • LedgerBridge tuck-in contribution not separately disclosed; assumed immaterial to LTM EBITDA (per cim_excerpt.txt).
+  • No current net debt figure provided; pro-forma net debt of $35.7M used as post-deal baseline (per financials_summary.txt).
+  • AI capabilities are rules-based with optional ML; not treated as AI-native (per product_overview.txt).
+
+BUSINESS MODEL
+  Vertical SaaS platform for mid-market manufacturers automating procurement, inventory reconciliation, and supplier onboarding. Cloud-hosted, 6–10 week implementation, 82% gross margin. Expanded AP automation via LedgerBridge acquisition in Q3 2025.
+  Growth drivers:
+    - 118% NRR—strong upsell/expansion within base
+    - LedgerBridge tuck-in adds AP automation cross-sell
+    - Deepening vertical penetration in manufacturing
+    - Mgmt-case ~18% EBITDA growth YoY
+  One-off flags:
+    - LedgerBridge acquisition may inflate recent ARR adds
+    - No disclosure of organic vs inorganic ARR split
+
+LEVERAGE
+  Pro-forma net debt (USDm): 35.7
+  LTM EBITDA (USDm): 8.5
+  Forward EBITDA (USDm): 10.0
+  Net leverage (LTM): 4.2x
+  Net leverage (forward): 3.57x (calculated); 4.2x (stated)
+  LTM leverage is 4.2x ($35.7M / $8.5M). Stated forward leverage of 4.2x is inconsistent with $35.7M / $10.0M = 3.57x. Gap may reflect additional debt facilities or a typo; diligence needed on final debt quantum.
+
+ARR / NRR
+  ARR (USDm): 42.0
+  NRR (%): 118.0
+  Gross logo churn (%): 7.5
+  Red flags:
+    - 7.5% logo churn is above-average for vertical SaaS
+    - No cohort-level or vintage retention data provided
+    - Top customer = 12% ARR; meaningful single-name risk
+    - Healthcare vertical = 35% ARR; sector concentration
+  Data inconsistencies:
+    - Forward leverage stated 4.2x vs calculated 3.57x ($35.7M/$10.0M); see financials_summary.txt
+    - ARR shown as $42.0M (CIM) vs $42M (financials); immaterial rounding
+
+RISKS
+  1. Customer concentration
+     Top customer is 12% of ARR; loss would materially impact revenue and covenant headroom.
+     Mitigation: Verify contract tenor/renewal dates; model downside with top-3 loss scenario.
+  2. Healthcare vertical concentration (~35% ARR)
+     Regulatory or reimbursement shifts in healthcare manufacturing could pressure a large ARR cohort.
+     Mitigation: Assess pipeline diversification into other manufacturing sub-verticals; track vertical mix trend.
+  3. Key-person / CTO dependency
+     Engineering is founder-led; CTO is central to product roadmap and technical direction.
+     Mitigation: Negotiate key-man provisions; evaluate depth of engineering bench and succession plan.
+  4. Leverage math discrepancy / hidden debt
+     Stated 4.2x forward leverage doesn't reconcile to disclosed figures, suggesting possible undisclosed obligations.
+     Mitigation: Request full pro-forma debt schedule including revolver draws, earn-outs, and unfunded commitments.
+
+VALUATION
+  Implied ARR multiple: None
+  Comp range: 5x–9x
+  Implied EV (USDm): None
+  Vertical SaaS comps for mid-market manufacturing trade 5x–9x ARR. At $42M ARR, implied EV range is $210M–$378M; position within range depends on leverage clarity and NRR durability.
+
+AI DIFFERENTIATION
+  Verdict: marketing
+  AI positioning is thin; core automation is rules-based with a lightweight ML add-on. True moat is vertical manufacturing workflow depth, not proprietary AI.
+  Evidence for:
+    - Optional ML-assisted document classification feature
+    - Automation of procurement approvals and workflows
+  Evidence against:
+    - Product overview: rules-based, not AI-native
+    - Management does not position as AI-native platform
+    - Differentiation is vertical workflow depth, not AI
+
+DATA GAPS
+  • Organic vs inorganic ARR breakdown
+  • Cohort / vintage retention data
+  • Full pro-forma debt schedule
+  • Current (pre-deal) net debt figure
+  • LedgerBridge revenue and cost contribution
+  • Contract duration / renewal schedule detail
